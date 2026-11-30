@@ -23,6 +23,7 @@ def parse_args():
     parse.add_argument('--save_dir', default='./checkpoint/', type=str, help='path of model weight') 
     parse.add_argument('--results_dir', default='./results/demo/', type=str, help='path of results')  
     parse.add_argument('--skip_normalization', action='store_true', help='skip sc.pp.normalize_total/log1p; default is to apply them, matching upstream behaviour')
+    parse.add_argument('--target_sum', default=None, type=float, help='target_sum passed to sc.pp.normalize_total; default None keeps upstream behaviour (normalise to the median row sum of the loaded data)')
     args = parse.parse_args()  
     return args
 
@@ -38,7 +39,7 @@ if __name__ == "__main__":
     if args_train.skip_normalization:
         print('--skip_normalization: NOT applying sc.pp.normalize_total / sc.pp.log1p')
     else:
-        sc.pp.normalize_total(adata)
+        sc.pp.normalize_total(adata, target_sum=args_train.target_sum)
         sc.pp.log1p(adata)
 
     

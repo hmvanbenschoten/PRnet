@@ -1,0 +1,1044 @@
+# L1000 landmark gene list for PRnet (x_dimension = 978)
+#
+# ORDERING SOURCE (authoritative, established from PRnet repo contents only):
+#   Two independent files in the repo give the identical 978 symbols in the
+#   identical order; this file preserves that order verbatim.
+#     1. dataset/demo.h5ad  -> adata.var index (978 rows)
+#     2. dataset/l1000_data_w.csv -> header columns 3..980 (after the unnamed
+#        index column and the OFFSET column)
+#   Verified element-wise equal. SHA256 of the newline-joined gene_symbol list:
+#   db4d0c230c057bba371b929a267ce4ea501a7efb94823079a36ff7b05d0d184b
+#   Row order is UNCHANGED from the first version of this file.
+#
+# UPSTREAM PROVENANCE (from demo.h5ad adata.uns['cydata_pull']):
+#   FileName : GSE92742-GSE70138_Broad_LINCS_Level3_landmarks.h5ad
+#   Species  : human     Nvars: 978
+#   pr_gene_title / pr_is_lm / pr_is_bing are the GEO GSE92742 gene-info
+#   fields carried through. All 978 rows have pr_is_lm = 1.
+#
+# CHECKPOINT AGREEMENT (checkpoint/lincs_best_epoch_all.pt):
+#   encoder.FC.L0.weight           (128, 1042) = 978 genes + 64 comb_dimension
+#   decoder.recon_decoder.0.weight (1956, 128) = 978 * 2 (mean + variance)
+#   The checkpoint fixes the COUNT only; it cannot prove the ORDER. The order
+#   rests on the two repo files agreeing.
+#
+# IDENTIFIER MAPPING (ANNOTATION ONLY - not from the PRnet repo)
+#   Target: benchmark/ToxicoSet_TGGATES_human_CoreGx2.16.rds, whose rna
+#   assay has 19,939 Ensembl-keyed features (BrainArray-style custom CDF).
+#   Two passes:
+#     1. exact gene_symbol match against ToxicoSet rowData   -> 897 genes
+#     2. HGNC official rename (prev_symbol) for the remainder -> 28 genes
+#   TOTAL COVERED: 925 / 978   (53 absent)
+#
+#   HGNC rule: a mapping was accepted ONLY where the LINCS symbol appears in
+#   the target gene's HGNC prev_symbol field (an official symbol change),
+#   each hit re-fetched by hgnc_id to confirm. ALIAS matches were REJECTED:
+#   an alias often belongs to a DIFFERENT gene (e.g. "MIF" is an alias of
+#   S100A9, "EBP" of GLB1, "ALDOA" of LINC00632). An earlier mygene.info pass
+#   using alias scope produced 10 such false positives, which would have put
+#   the wrong gene's expression at those positions. Do not re-introduce them.
+#
+#   The 53 genes with in_toxicoset=0 are NOT naming problems: HGNC
+#   confirms their symbols are current and they have valid Ensembl IDs. They
+#   are genuinely not represented in the ToxicoSet's custom CDF (ribosomal,
+#   glycolytic, HLA and paralog-rich families are over-represented there).
+#   Three of them are renames whose current gene is still absent:
+#   WRB->GET1, HIST1H2BK->H2BC12, TMEM110->STIMATE.
+#
+# CAVEAT: renames were validated at the symbol level via HGNC. They were NOT
+#   verified against the probe-level identity of the 2017 LINCS measurement.
+#
+# COLUMNS
+#   position              0-indexed; column index into PRnet's X. DO NOT RE-SORT.
+#   gene_symbol           symbol as shipped by LINCS (authoritative)
+#   hgnc_current_symbol   current HGNC symbol where it has been renamed; blank
+#                         if gene_symbol is still the current symbol
+#   pr_gene_title         gene description from LINCS metadata
+#   pr_is_lm, pr_is_bing  LINCS landmark / BING flags (both 1 for all rows)
+#   entrez_id, ensembl_id best available identifiers (ToxicoSet rowData for
+#                         exact matches, HGNC otherwise); may be blank
+#   toxicoset_feature_id  rowname in the ToxicoSet rna assay (ENSG....._at);
+#                         blank if the gene is absent. JOIN ON THIS.
+#   in_toxicoset          1 if present in the ToxicoSet, else 0
+#   match_basis           exact_symbol | hgnc_rename | absent_from_toxicoset
+#
+# Generated 2026-11-30
+position,gene_symbol,hgnc_current_symbol,pr_gene_title,pr_is_lm,pr_is_bing,entrez_id,ensembl_id,toxicoset_feature_id,in_toxicoset,match_basis
+0,DDR1,,discoidin domain receptor tyrosine kinase 1,1,1,780,ENSG00000204580,ENSG00000204580_at,1,exact_symbol
+1,PAX8,,paired box 8,1,1,7849,ENSG00000125618,ENSG00000125618_at,1,exact_symbol
+2,RPS5,,ribosomal protein S5,1,1,6193.0,ENSG00000083845,,0,absent_from_toxicoset
+3,ABCF1,,ATP binding cassette subfamily F member 1,1,1,23,ENSG00000204574,ENSG00000204574_at,1,exact_symbol
+4,SPAG7,,sperm associated antigen 7,1,1,9552,ENSG00000091640,ENSG00000091640_at,1,exact_symbol
+5,RHOA,,ras homolog family member A,1,1,387,ENSG00000067560,ENSG00000067560_at,1,exact_symbol
+6,RNPS1,,"RNA binding protein S1, serine-rich domain",1,1,10921,ENSG00000205937,ENSG00000205937_at,1,exact_symbol
+7,SMNDC1,,survival motor neuron domain containing 1,1,1,10285,ENSG00000119953,ENSG00000119953_at,1,exact_symbol
+8,ATP6V0B,,"ATPase, H+ transporting, lysosomal 21kDa, V0 subunit b",1,1,533,ENSG00000117410,ENSG00000117410_at,1,exact_symbol
+9,RPS6,,ribosomal protein S6,1,1,6194,ENSG00000137154,ENSG00000137154_at,1,exact_symbol
+10,USP22,,ubiquitin specific peptidase 22,1,1,23326,ENSG00000124422,ENSG00000124422_at,1,exact_symbol
+11,APP,,amyloid beta precursor protein,1,1,351,ENSG00000142192,ENSG00000142192_at,1,exact_symbol
+12,CLTC,,clathrin heavy chain,1,1,1213,ENSG00000141367,ENSG00000141367_at,1,exact_symbol
+13,MLEC,,malectin,1,1,9761,ENSG00000110917,ENSG00000110917_at,1,exact_symbol
+14,CSRP1,,cysteine and glycine rich protein 1,1,1,1465,ENSG00000159176,ENSG00000159176_at,1,exact_symbol
+15,CALM3,,"calmodulin 3 (phosphorylase kinase, delta)",1,1,808,ENSG00000160014,ENSG00000160014_at,1,exact_symbol
+16,PTPRF,,"protein tyrosine phosphatase, receptor type F",1,1,5792,ENSG00000142949,ENSG00000142949_at,1,exact_symbol
+17,DNAJB1,,DnaJ heat shock protein family (Hsp40) member B1,1,1,3337,ENSG00000132002,ENSG00000132002_at,1,exact_symbol
+18,XBP1,,X-box binding protein 1,1,1,7494,ENSG00000100219,ENSG00000100219_at,1,exact_symbol
+19,GRN,,granulin,1,1,2896,ENSG00000030582,ENSG00000030582_at,1,exact_symbol
+20,HK1,,hexokinase 1,1,1,3098,ENSG00000156515,ENSG00000156515_at,1,exact_symbol
+21,KDELR2,,KDEL endoplasmic reticulum protein retention receptor 2,1,1,11014.0,ENSG00000136240,,0,absent_from_toxicoset
+22,SKP1,,S-phase kinase-associated protein 1,1,1,6500,ENSG00000113558,ENSG00000113558_at,1,exact_symbol
+23,CAPN1,,calpain 1,1,1,823,ENSG00000014216,ENSG00000014216_at,1,exact_symbol
+24,CALU,,calumenin,1,1,813,ENSG00000128595,ENSG00000128595_at,1,exact_symbol
+25,CTSD,,cathepsin D,1,1,1509.0,ENSG00000117984,,0,absent_from_toxicoset
+26,MAT2A,,methionine adenosyltransferase 2A,1,1,4144,ENSG00000168906,ENSG00000168906_at,1,exact_symbol
+27,STMN1,,stathmin 1,1,1,3925,ENSG00000117632,ENSG00000117632_at,1,exact_symbol
+28,ECH1,,"enoyl-CoA hydratase 1, peroxisomal",1,1,1891,ENSG00000104823,ENSG00000104823_at,1,exact_symbol
+29,IQGAP1,,IQ motif containing GTPase activating protein 1,1,1,8826,ENSG00000140575,ENSG00000140575_at,1,exact_symbol
+30,HSPA1A,,heat shock protein family A (Hsp70) member 1A,1,1,3303,ENSG00000204389,ENSG00000204389_at,1,exact_symbol
+31,HSPD1,,heat shock protein family D (Hsp60) member 1,1,1,3329,ENSG00000144381,ENSG00000144381_at,1,exact_symbol
+32,CIRBP,,cold inducible RNA binding protein,1,1,1153,ENSG00000099622,ENSG00000099622_at,1,exact_symbol
+33,PSME1,,proteasome activator subunit 1,1,1,5720,ENSG00000092010,ENSG00000092010_at,1,exact_symbol
+34,PAFAH1B1,,platelet activating factor acetylhydrolase 1b regulatory subunit 1,1,1,5048,ENSG00000007168,ENSG00000007168_at,1,exact_symbol
+35,HYOU1,,hypoxia up-regulated 1,1,1,10525,ENSG00000149428,ENSG00000149428_at,1,exact_symbol
+36,PSMD2,,"proteasome 26S subunit, non-ATPase 2",1,1,5708,ENSG00000175166,ENSG00000175166_at,1,exact_symbol
+37,EPRS,EPRS1,glutamyl-prolyl-tRNA synthetase,1,1,2058.0,ENSG00000136628,ENSG00000136628_at,1,hgnc_rename
+38,PSMD4,,"proteasome 26S subunit, non-ATPase 4",1,1,5710,ENSG00000159352,ENSG00000159352_at,1,exact_symbol
+39,PGAM1,,phosphoglycerate mutase 1,1,1,5223.0,ENSG00000171314,,0,absent_from_toxicoset
+40,STAT1,,signal transducer and activator of transcription 1,1,1,6772,ENSG00000115415,ENSG00000115415_at,1,exact_symbol
+41,FKBP4,,FK506 binding protein 4,1,1,2288,ENSG00000004478,ENSG00000004478_at,1,exact_symbol
+42,KTN1,,kinectin 1,1,1,3895,ENSG00000126777,ENSG00000126777_at,1,exact_symbol
+43,TMED10,,transmembrane p24 trafficking protein 10,1,1,10972,ENSG00000170348,ENSG00000170348_at,1,exact_symbol
+44,ALDOA,,"aldolase, fructose-bisphosphate A",1,1,226.0,ENSG00000149925,,0,absent_from_toxicoset
+45,TSPAN3,,tetraspanin 3,1,1,10099,ENSG00000140391,ENSG00000140391_at,1,exact_symbol
+46,GNAS,,GNAS complex locus,1,1,2778,ENSG00000087460,ENSG00000087460_at,1,exact_symbol
+47,HIF1A,,"hypoxia inducible factor 1, alpha subunit (basic helix-loop-helix transcription factor)",1,1,3091.0,ENSG00000100644,,0,absent_from_toxicoset
+48,AARS,AARS1,alanyl-tRNA synthetase,1,1,16.0,ENSG00000090861,ENSG00000090861_at,1,hgnc_rename
+49,RPN1,,ribophorin I,1,1,6184,ENSG00000163902,ENSG00000163902_at,1,exact_symbol
+50,PAICS,,phosphoribosylaminoimidazole carboxylase; phosphoribosylaminoimidazolesuccinocarboxamide synthase,1,1,10606,ENSG00000128050,ENSG00000128050_at,1,exact_symbol
+51,BLCAP,,bladder cancer associated protein,1,1,10904,ENSG00000166619,ENSG00000166619_at,1,exact_symbol
+52,HADH,,hydroxyacyl-CoA dehydrogenase,1,1,3033,ENSG00000138796,ENSG00000138796_at,1,exact_symbol
+53,GNAI2,,"guanine nucleotide binding protein (G protein), alpha inhibiting activity polypeptide 2",1,1,2771,ENSG00000114353,ENSG00000114353_at,1,exact_symbol
+54,PSMF1,,proteasome inhibitor subunit 1,1,1,9491,ENSG00000125818,ENSG00000125818_at,1,exact_symbol
+55,MYL9,,myosin light chain 9,1,1,10398,ENSG00000101335,ENSG00000101335_at,1,exact_symbol
+56,MMP2,,matrix metallopeptidase 2,1,1,4313,ENSG00000087245,ENSG00000087245_at,1,exact_symbol
+57,SMARCC1,,"SWI/SNF related, matrix associated, actin dependent regulator of chromatin, subfamily c, member 1",1,1,6599,ENSG00000173473,ENSG00000173473_at,1,exact_symbol
+58,TM9SF2,,transmembrane 9 superfamily member 2,1,1,9375,ENSG00000125304,ENSG00000125304_at,1,exact_symbol
+59,PIP4K2B,,"phosphatidylinositol-5-phosphate 4-kinase, type II, beta",1,1,8396,ENSG00000276293,ENSG00000276293_at,1,exact_symbol
+60,PXN,,paxillin,1,1,5829,ENSG00000089159,ENSG00000089159_at,1,exact_symbol
+61,COPB2,,coatomer protein complex subunit beta 2 (beta prime),1,1,9276,ENSG00000184432,ENSG00000184432_at,1,exact_symbol
+62,PFKL,,"phosphofructokinase, liver",1,1,5211,ENSG00000141959,ENSG00000141959_at,1,exact_symbol
+63,PGRMC1,,progesterone receptor membrane component 1,1,1,10857,ENSG00000101856,ENSG00000101856_at,1,exact_symbol
+64,ITGB5,,integrin subunit beta 5,1,1,3693,ENSG00000082781,ENSG00000082781_at,1,exact_symbol
+65,PLP2,,proteolipid protein 2 (colonic epithelium-enriched),1,1,5355,ENSG00000102007,ENSG00000102007_at,1,exact_symbol
+66,NFE2L2,,"nuclear factor, erythroid 2 like 2",1,1,4780,ENSG00000116044,ENSG00000116044_at,1,exact_symbol
+67,MBNL1,,muscleblind like splicing regulator 1,1,1,4154,ENSG00000152601,ENSG00000152601_at,1,exact_symbol
+68,NMT1,,N-myristoyltransferase 1,1,1,4836,ENSG00000136448,ENSG00000136448_at,1,exact_symbol
+69,BHLHE40,,basic helix-loop-helix family member e40,1,1,8553,ENSG00000134107,ENSG00000134107_at,1,exact_symbol
+70,TERF2IP,,"telomeric repeat binding factor 2, interacting protein",1,1,54386,ENSG00000166848,ENSG00000166848_at,1,exact_symbol
+71,FBXO7,,F-box protein 7,1,1,25793,ENSG00000100225,ENSG00000100225_at,1,exact_symbol
+72,HTRA1,,HtrA serine peptidase 1,1,1,5654,ENSG00000166033,ENSG00000166033_at,1,exact_symbol
+73,LRPAP1,,LDL receptor related protein associated protein 1,1,1,4043,ENSG00000163956,ENSG00000163956_at,1,exact_symbol
+74,CREG1,,cellular repressor of E1A stimulated genes 1,1,1,8804,ENSG00000143162,ENSG00000143162_at,1,exact_symbol
+75,PCNA,,proliferating cell nuclear antigen,1,1,5111,ENSG00000132646,ENSG00000132646_at,1,exact_symbol
+76,LGMN,,legumain,1,1,5641,ENSG00000100600,ENSG00000100600_at,1,exact_symbol
+77,ILK,,integrin linked kinase,1,1,3611,ENSG00000166333,ENSG00000166333_at,1,exact_symbol
+78,ATP1B1,,"ATPase, Na+/K+ transporting, beta 1 polypeptide",1,1,481,ENSG00000143153,ENSG00000143153_at,1,exact_symbol
+79,SYPL1,,synaptophysin-like 1,1,1,6856,ENSG00000008282,ENSG00000008282_at,1,exact_symbol
+80,TXNRD1,,thioredoxin reductase 1,1,1,7296,ENSG00000198431,ENSG00000198431_at,1,exact_symbol
+81,NUDCD3,,NudC domain containing 3,1,1,23386,ENSG00000015676,ENSG00000015676_at,1,exact_symbol
+82,TOP2A,,topoisomerase (DNA) II alpha,1,1,7153,ENSG00000131747,ENSG00000131747_at,1,exact_symbol
+83,STK25,,serine/threonine kinase 25,1,1,10494,ENSG00000115694,ENSG00000115694_at,1,exact_symbol
+84,EBNA1BP2,,EBNA1 binding protein 2,1,1,10969,ENSG00000117395,ENSG00000117395_at,1,exact_symbol
+85,ARHGEF12,,Rho guanine nucleotide exchange factor 12,1,1,23365,ENSG00000196914,ENSG00000196914_at,1,exact_symbol
+86,SCP2,,sterol carrier protein 2,1,1,6342,ENSG00000116171,ENSG00000116171_at,1,exact_symbol
+87,YME1L1,,YME1 like 1 ATPase,1,1,10730,ENSG00000136758,ENSG00000136758_at,1,exact_symbol
+88,TMEM109,,transmembrane protein 109,1,1,79073,ENSG00000110108,ENSG00000110108_at,1,exact_symbol
+89,TPD52L2,,tumor protein D52-like 2,1,1,7165,ENSG00000101150,ENSG00000101150_at,1,exact_symbol
+90,CRTAP,,cartilage associated protein,1,1,10491,ENSG00000170275,ENSG00000170275_at,1,exact_symbol
+91,TRAP1,,TNF receptor-associated protein 1,1,1,10131,ENSG00000126602,ENSG00000126602_at,1,exact_symbol
+92,IGF2R,,insulin like growth factor 2 receptor,1,1,3482,ENSG00000197081,ENSG00000197081_at,1,exact_symbol
+93,PHGDH,,phosphoglycerate dehydrogenase,1,1,26227,ENSG00000092621,ENSG00000092621_at,1,exact_symbol
+94,LRP10,,LDL receptor related protein 10,1,1,26020,ENSG00000197324,ENSG00000197324_at,1,exact_symbol
+95,SOX4,,SRY-box 4,1,1,6659,ENSG00000124766,ENSG00000124766_at,1,exact_symbol
+96,CAT,,catalase,1,1,847,ENSG00000121691,ENSG00000121691_at,1,exact_symbol
+97,RHEB,,Ras homolog enriched in brain,1,1,6009,ENSG00000106615,ENSG00000106615_at,1,exact_symbol
+98,MAPKAPK2,,mitogen-activated protein kinase-activated protein kinase 2,1,1,9261,ENSG00000162889,ENSG00000162889_at,1,exact_symbol
+99,SCRN1,,secernin 1,1,1,9805,ENSG00000136193,ENSG00000136193_at,1,exact_symbol
+100,JUN,,jun proto-oncogene,1,1,3725,ENSG00000177606,ENSG00000177606_at,1,exact_symbol
+101,SHC1,,SHC (Src homology 2 domain containing) transforming protein 1,1,1,6464,ENSG00000160691,ENSG00000160691_at,1,exact_symbol
+102,SQSTM1,,sequestosome 1,1,1,8878,ENSG00000161011,ENSG00000161011_at,1,exact_symbol
+103,PRCP,,prolylcarboxypeptidase,1,1,5547,ENSG00000137509,ENSG00000137509_at,1,exact_symbol
+104,USP7,,ubiquitin specific peptidase 7 (herpes virus-associated),1,1,7874,ENSG00000187555,ENSG00000187555_at,1,exact_symbol
+105,NFKBIA,,"nuclear factor of kappa light polypeptide gene enhancer in B-cells inhibitor, alpha",1,1,4792,ENSG00000100906,ENSG00000100906_at,1,exact_symbol
+106,G3BP1,,GTPase activating protein (SH3 domain) binding protein 1,1,1,10146,ENSG00000145907,ENSG00000145907_at,1,exact_symbol
+107,TOMM70A,TOMM70,translocase of outer mitochondrial membrane 70 homolog A (S. cerevisiae),1,1,9868.0,ENSG00000154174,ENSG00000154174_at,1,hgnc_rename
+108,RPA1,,replication protein A1,1,1,6117,ENSG00000132383,ENSG00000132383_at,1,exact_symbol
+109,ZFP36,,ZFP36 ring finger protein,1,1,7538,ENSG00000128016,ENSG00000128016_at,1,exact_symbol
+110,DUSP3,,dual specificity phosphatase 3,1,1,1845,ENSG00000108861,ENSG00000108861_at,1,exact_symbol
+111,KDM5B,,lysine (K)-specific demethylase 5B,1,1,10765,ENSG00000117139,ENSG00000117139_at,1,exact_symbol
+112,MCM3,,minichromosome maintenance complex component 3,1,1,4172,ENSG00000112118,ENSG00000112118_at,1,exact_symbol
+113,CLIC4,,chloride intracellular channel 4,1,1,25932,ENSG00000169504,ENSG00000169504_at,1,exact_symbol
+114,CLSTN1,,calsyntenin 1,1,1,22883,ENSG00000171603,ENSG00000171603_at,1,exact_symbol
+115,ID2,,"inhibitor of DNA binding 2, dominant negative helix-loop-helix protein",1,1,3398,ENSG00000115738,ENSG00000115738_at,1,exact_symbol
+116,DCTD,,dCMP deaminase,1,1,1635,ENSG00000129187,ENSG00000129187_at,1,exact_symbol
+117,FAT1,,FAT atypical cadherin 1,1,1,2195,ENSG00000083857,ENSG00000083857_at,1,exact_symbol
+118,SMC1A,,structural maintenance of chromosomes 1A,1,1,8243,ENSG00000072501,ENSG00000072501_at,1,exact_symbol
+119,NISCH,,nischarin,1,1,11188,ENSG00000010322,ENSG00000010322_at,1,exact_symbol
+120,PWP1,,"PWP1 homolog, endonuclein",1,1,11137,ENSG00000136045,ENSG00000136045_at,1,exact_symbol
+121,ICMT,,isoprenylcysteine carboxyl methyltransferase,1,1,23463,ENSG00000116237,ENSG00000116237_at,1,exact_symbol
+122,RUVBL1,,RuvB like AAA ATPase 1,1,1,8607,ENSG00000175792,ENSG00000175792_at,1,exact_symbol
+123,MBTPS1,,"membrane bound transcription factor peptidase, site 1",1,1,8720,ENSG00000140943,ENSG00000140943_at,1,exact_symbol
+124,INSIG1,,insulin induced gene 1,1,1,3638,ENSG00000186480,ENSG00000186480_at,1,exact_symbol
+125,RRAGA,,Ras-related GTP binding A,1,1,10670,ENSG00000155876,ENSG00000155876_at,1,exact_symbol
+126,IER3,,immediate early response 3,1,1,8870,ENSG00000137331,ENSG00000137331_at,1,exact_symbol
+127,UBE2L6,,ubiquitin conjugating enzyme E2L 6,1,1,9246,ENSG00000156587,ENSG00000156587_at,1,exact_symbol
+128,SMC4,,structural maintenance of chromosomes 4,1,1,10051,ENSG00000113810,ENSG00000113810_at,1,exact_symbol
+129,USP14,,ubiquitin specific peptidase 14 (tRNA-guanine transglycosylase),1,1,9097,ENSG00000101557,ENSG00000101557_at,1,exact_symbol
+130,EGR1,,early growth response 1,1,1,1958,ENSG00000120738,ENSG00000120738_at,1,exact_symbol
+131,PNP,,purine nucleoside phosphorylase,1,1,4860,ENSG00000198805,ENSG00000198805_at,1,exact_symbol
+132,DNMT1,,DNA (cytosine-5-)-methyltransferase 1,1,1,1786,ENSG00000130816,ENSG00000130816_at,1,exact_symbol
+133,CCND3,,cyclin D3,1,1,896,ENSG00000112576,ENSG00000112576_at,1,exact_symbol
+134,NIPSNAP1,,nipsnap homolog 1 (C. elegans),1,1,8508,ENSG00000184117,ENSG00000184117_at,1,exact_symbol
+135,MYBL2,,v-myb avian myeloblastosis viral oncogene homolog-like 2,1,1,4605,ENSG00000101057,ENSG00000101057_at,1,exact_symbol
+136,EPB41L2,,erythrocyte membrane protein band 4.1-like 2,1,1,2037,ENSG00000079819,ENSG00000079819_at,1,exact_symbol
+137,ELAVL1,,ELAV like RNA binding protein 1,1,1,1994,ENSG00000066044,ENSG00000066044_at,1,exact_symbol
+138,KIAA0100,BLTP2,KIAA0100,1,1,9703.0,ENSG00000007202,ENSG00000007202_at,1,hgnc_rename
+139,TP53,,tumor protein p53,1,1,7157,ENSG00000141510,ENSG00000141510_at,1,exact_symbol
+140,RPA2,,replication protein A2,1,1,6118,ENSG00000117748,ENSG00000117748_at,1,exact_symbol
+141,MTHFD2,,"methylenetetrahydrofolate dehydrogenase (NADP+ dependent) 2, methenyltetrahydrofolate cyclohydrolase",1,1,10797,ENSG00000065911,ENSG00000065911_at,1,exact_symbol
+142,PSME2,,proteasome activator subunit 2,1,1,5721.0,ENSG00000100911,,0,absent_from_toxicoset
+143,DAXX,,death-domain associated protein,1,1,1616,ENSG00000204209,ENSG00000204209_at,1,exact_symbol
+144,ELAC2,,elaC ribonuclease Z 2,1,1,60528,ENSG00000006744,ENSG00000006744_at,1,exact_symbol
+145,NCAPD2,,non-SMC condensin I complex subunit D2,1,1,9918,ENSG00000010292,ENSG00000010292_at,1,exact_symbol
+146,EFCAB14,,EF-hand calcium binding domain 14,1,1,9813,ENSG00000159658,ENSG00000159658_at,1,exact_symbol
+147,DDX42,,DEAD-box helicase 42,1,1,11325,ENSG00000198231,ENSG00000198231_at,1,exact_symbol
+148,LBR,,lamin B receptor,1,1,3930,ENSG00000143815,ENSG00000143815_at,1,exact_symbol
+149,SH3BP5,,SH3-domain binding protein 5 (BTK-associated),1,1,9467,ENSG00000131370,ENSG00000131370_at,1,exact_symbol
+150,UBE3C,,ubiquitin protein ligase E3C,1,1,9690,ENSG00000009335,ENSG00000009335_at,1,exact_symbol
+151,SCARB1,,scavenger receptor class B member 1,1,1,949,ENSG00000073060,ENSG00000073060_at,1,exact_symbol
+152,SCCPDH,,saccharopine dehydrogenase (putative),1,1,51097,ENSG00000143653,ENSG00000143653_at,1,exact_symbol
+153,SMARCD2,,"SWI/SNF related, matrix associated, actin dependent regulator of chromatin, subfamily d, member 2",1,1,6603,ENSG00000108604,ENSG00000108604_at,1,exact_symbol
+154,NET1,,neuroepithelial cell transforming 1,1,1,10276,ENSG00000173848,ENSG00000173848_at,1,exact_symbol
+155,HDAC2,,histone deacetylase 2,1,1,3066,ENSG00000196591,ENSG00000196591_at,1,exact_symbol
+156,HSPB1,,heat shock protein family B (small) member 1,1,1,3315.0,ENSG00000106211,,0,absent_from_toxicoset
+157,LIPA,,"lipase A, lysosomal acid",1,1,3988,ENSG00000107798,ENSG00000107798_at,1,exact_symbol
+158,BNIP3,,BCL2/adenovirus E1B 19kDa interacting protein 3,1,1,664,ENSG00000176171,ENSG00000176171_at,1,exact_symbol
+159,CDC25B,,cell division cycle 25B,1,1,994,ENSG00000101224,ENSG00000101224_at,1,exact_symbol
+160,ATMIN,,ATM interactor,1,1,23300,ENSG00000166454,ENSG00000166454_at,1,exact_symbol
+161,TOMM34,,translocase of outer mitochondrial membrane 34,1,1,10953,ENSG00000025772,ENSG00000025772_at,1,exact_symbol
+162,MPZL1,,myelin protein zero like 1,1,1,9019,ENSG00000197965,ENSG00000197965_at,1,exact_symbol
+163,IL13RA1,,interleukin 13 receptor subunit alpha 1,1,1,3597,ENSG00000131724,ENSG00000131724_at,1,exact_symbol
+164,PSRC1,,proline/serine-rich coiled-coil 1,1,1,84722,ENSG00000134222,ENSG00000134222_at,1,exact_symbol
+165,UBE2A,,ubiquitin conjugating enzyme E2A,1,1,7319,ENSG00000077721,ENSG00000077721_at,1,exact_symbol
+166,COASY,,Coenzyme A synthase,1,1,80347,ENSG00000068120,ENSG00000068120_at,1,exact_symbol
+167,LRRC41,,leucine rich repeat containing 41,1,1,10489,ENSG00000132128,ENSG00000132128_at,1,exact_symbol
+168,MYCBP2,,"MYC binding protein 2, E3 ubiquitin protein ligase",1,1,23077,ENSG00000005810,ENSG00000005810_at,1,exact_symbol
+169,RBM6,,RNA binding motif protein 6,1,1,10180,ENSG00000004534,ENSG00000004534_at,1,exact_symbol
+170,PGM1,,phosphoglucomutase 1,1,1,5236,ENSG00000079739,ENSG00000079739_at,1,exact_symbol
+171,MYO10,,myosin X,1,1,4651,ENSG00000145555,ENSG00000145555_at,1,exact_symbol
+172,RSU1,,Ras suppressor protein 1,1,1,6251,ENSG00000148484,ENSG00000148484_at,1,exact_symbol
+173,EGFR,,epidermal growth factor receptor,1,1,1956,ENSG00000146648,ENSG00000146648_at,1,exact_symbol
+174,KIAA0196,WASHC5,KIAA0196,1,1,9897.0,ENSG00000164961,ENSG00000164961_at,1,hgnc_rename
+175,EXT1,,exostosin glycosyltransferase 1,1,1,2131,ENSG00000182197,ENSG00000182197_at,1,exact_symbol
+176,SPEN,,spen family transcriptional repressor,1,1,23013,ENSG00000065526,ENSG00000065526_at,1,exact_symbol
+177,PTPN12,,"protein tyrosine phosphatase, non-receptor type 12",1,1,5782,ENSG00000127947,ENSG00000127947_at,1,exact_symbol
+178,TWF2,,twinfilin actin binding protein 2,1,1,11344.0,ENSG00000247596,,0,absent_from_toxicoset
+179,TJP1,,tight junction protein 1,1,1,7082,ENSG00000104067,ENSG00000104067_at,1,exact_symbol
+180,MEST,,mesoderm specific transcript,1,1,4232,ENSG00000106484,ENSG00000106484_at,1,exact_symbol
+181,ALDOC,,"aldolase, fructose-bisphosphate C",1,1,230.0,ENSG00000109107,,0,absent_from_toxicoset
+182,KDM5A,,lysine (K)-specific demethylase 5A,1,1,5927,ENSG00000073614,ENSG00000073614_at,1,exact_symbol
+183,RAI14,,retinoic acid induced 14,1,1,26064,ENSG00000039560,ENSG00000039560_at,1,exact_symbol
+184,BIRC2,,baculoviral IAP repeat containing 2,1,1,329,ENSG00000110330,ENSG00000110330_at,1,exact_symbol
+185,CTSL,,cathepsin L,1,1,1514,ENSG00000135047,ENSG00000135047_at,1,exact_symbol
+186,PAF1,,"PAF1 homolog, Paf1/RNA polymerase II complex component",1,1,54623,ENSG00000006712,ENSG00000006712_at,1,exact_symbol
+187,BIRC5,,baculoviral IAP repeat containing 5,1,1,332,ENSG00000089685,ENSG00000089685_at,1,exact_symbol
+188,RALB,,v-ral simian leukemia viral oncogene homolog B,1,1,5899,ENSG00000144118,ENSG00000144118_at,1,exact_symbol
+189,ARFIP2,,ADP ribosylation factor interacting protein 2,1,1,23647,ENSG00000132254,ENSG00000132254_at,1,exact_symbol
+190,ARHGAP1,,Rho GTPase activating protein 1,1,1,392,ENSG00000175220,ENSG00000175220_at,1,exact_symbol
+191,CPNE3,,copine 3,1,1,8895,ENSG00000085719,ENSG00000085719_at,1,exact_symbol
+192,ABL1,,"ABL proto-oncogene 1, non-receptor tyrosine kinase",1,1,25,ENSG00000097007,ENSG00000097007_at,1,exact_symbol
+193,TRAK2,,"trafficking protein, kinesin binding 2",1,1,66008,ENSG00000115993,ENSG00000115993_at,1,exact_symbol
+194,PYCR1,,pyrroline-5-carboxylate reductase 1,1,1,5831,ENSG00000183010,ENSG00000183010_at,1,exact_symbol
+195,NUP62,,nucleoporin 62kDa,1,1,23636.0,ENSG00000213024,,0,absent_from_toxicoset
+196,PCM1,,pericentriolar material 1,1,1,5108,ENSG00000078674,ENSG00000078674_at,1,exact_symbol
+197,BLMH,,bleomycin hydrolase,1,1,642,ENSG00000108578,ENSG00000108578_at,1,exact_symbol
+198,MVP,,major vault protein,1,1,9961,ENSG00000013364,ENSG00000013364_at,1,exact_symbol
+199,NUP133,,nucleoporin 133kDa,1,1,55746,ENSG00000069248,ENSG00000069248_at,1,exact_symbol
+200,PLOD3,,"procollagen-lysine, 2-oxoglutarate 5-dioxygenase 3",1,1,8985,ENSG00000106397,ENSG00000106397_at,1,exact_symbol
+201,PPP2R5A,,"protein phosphatase 2 regulatory subunit B', alpha",1,1,5525,ENSG00000066027,ENSG00000066027_at,1,exact_symbol
+202,NUP93,,nucleoporin 93kDa,1,1,9688,ENSG00000102900,ENSG00000102900_at,1,exact_symbol
+203,ARL4C,,ADP ribosylation factor like GTPase 4C,1,1,10123,ENSG00000188042,ENSG00000188042_at,1,exact_symbol
+204,KIAA0907,KHDC4,KIAA0907,1,1,22889.0,ENSG00000132680,ENSG00000132680_at,1,hgnc_rename
+205,CRK,,v-crk avian sarcoma virus CT10 oncogene homolog,1,1,1398,ENSG00000167193,ENSG00000167193_at,1,exact_symbol
+206,CHERP,,calcium homeostasis endoplasmic reticulum protein,1,1,10523.0,ENSG00000085872,,0,absent_from_toxicoset
+207,PLK1,,polo like kinase 1,1,1,5347,ENSG00000166851,ENSG00000166851_at,1,exact_symbol
+208,TRIB1,,tribbles pseudokinase 1,1,1,10221,ENSG00000173334,ENSG00000173334_at,1,exact_symbol
+209,CDK4,,cyclin-dependent kinase 4,1,1,1019,ENSG00000135446,ENSG00000135446_at,1,exact_symbol
+210,STXBP1,,syntaxin binding protein 1,1,1,6812,ENSG00000136854,ENSG00000136854_at,1,exact_symbol
+211,VPS72,,vacuolar protein sorting 72 homolog (S. cerevisiae),1,1,6944,ENSG00000163159,ENSG00000163159_at,1,exact_symbol
+212,HSD17B10,,hydroxysteroid (17-beta) dehydrogenase 10,1,1,3028,ENSG00000072506,ENSG00000072506_at,1,exact_symbol
+213,CDKN1A,,"cyclin-dependent kinase inhibitor 1A (p21, Cip1)",1,1,1026,ENSG00000124762,ENSG00000124762_at,1,exact_symbol
+214,COL1A1,,collagen type I alpha 1,1,1,1277,ENSG00000108821,ENSG00000108821_at,1,exact_symbol
+215,SENP6,,SUMO1/sentrin specific peptidase 6,1,1,26054,ENSG00000112701,ENSG00000112701_at,1,exact_symbol
+216,ACBD3,,acyl-CoA binding domain containing 3,1,1,64746,ENSG00000182827,ENSG00000182827_at,1,exact_symbol
+217,CSK,,c-src tyrosine kinase,1,1,1445,ENSG00000103653,ENSG00000103653_at,1,exact_symbol
+218,CSNK1E,,casein kinase 1 epsilon,1,1,1454,ENSG00000213923,ENSG00000213923_at,1,exact_symbol
+219,TOR1A,,torsin family 1 member A,1,1,1861,ENSG00000136827,ENSG00000136827_at,1,exact_symbol
+220,TRAM2,,translocation associated membrane protein 2,1,1,9697,ENSG00000065308,ENSG00000065308_at,1,exact_symbol
+221,TCEAL4,,transcription elongation factor A (SII)-like 4,1,1,79921,ENSG00000133142,ENSG00000133142_at,1,exact_symbol
+222,GNPDA1,,glucosamine-6-phosphate deaminase 1,1,1,10007,ENSG00000113552,ENSG00000113552_at,1,exact_symbol
+223,RGS2,,regulator of G-protein signaling 2,1,1,5997,ENSG00000116741,ENSG00000116741_at,1,exact_symbol
+224,ABCF3,,ATP binding cassette subfamily F member 3,1,1,55324,ENSG00000161204,ENSG00000161204_at,1,exact_symbol
+225,TCERG1,,transcription elongation regulator 1,1,1,10915,ENSG00000113649,ENSG00000113649_at,1,exact_symbol
+226,USP1,,ubiquitin specific peptidase 1,1,1,7398,ENSG00000162607,ENSG00000162607_at,1,exact_symbol
+227,KEAP1,,kelch like ECH associated protein 1,1,1,9817,ENSG00000079999,ENSG00000079999_at,1,exact_symbol
+228,KAT6A,,K(lysine) acetyltransferase 6A,1,1,7994,ENSG00000083168,ENSG00000083168_at,1,exact_symbol
+229,MPC2,,mitochondrial pyruvate carrier 2,1,1,25874,ENSG00000143158,ENSG00000143158_at,1,exact_symbol
+230,MYC,,v-myc avian myelocytomatosis viral oncogene homolog,1,1,4609,ENSG00000136997,ENSG00000136997_at,1,exact_symbol
+231,SLC35B1,,solute carrier family 35 member B1,1,1,10237,ENSG00000121073,ENSG00000121073_at,1,exact_symbol
+232,PLSCR1,,phospholipid scramblase 1,1,1,5359,ENSG00000188313,ENSG00000188313_at,1,exact_symbol
+233,DECR1,,"2,4-dienoyl-CoA reductase 1, mitochondrial",1,1,1666,ENSG00000104325,ENSG00000104325_at,1,exact_symbol
+234,ERBB3,,erb-b2 receptor tyrosine kinase 3,1,1,2065,ENSG00000065361,ENSG00000065361_at,1,exact_symbol
+235,PRSS23,,"protease, serine 23",1,1,11098,ENSG00000150687,ENSG00000150687_at,1,exact_symbol
+236,PAPD7,TENT4A,PAP associated domain containing 7,1,1,11044.0,ENSG00000112941,ENSG00000112941_at,1,hgnc_rename
+237,CTNNAL1,,catenin alpha-like 1,1,1,8727,ENSG00000119326,ENSG00000119326_at,1,exact_symbol
+238,IKBKAP,ELP1,"inhibitor of kappa light polypeptide gene enhancer in B-cells, kinase complex-associated protein",1,1,8518.0,ENSG00000070061,ENSG00000070061_at,1,hgnc_rename
+239,PPIE,,peptidylprolyl isomerase E,1,1,10450,ENSG00000084072,ENSG00000084072_at,1,exact_symbol
+240,DNAJB2,,DnaJ heat shock protein family (Hsp40) member B2,1,1,3300,ENSG00000135924,ENSG00000135924_at,1,exact_symbol
+241,SNAP25,,synaptosome associated protein 25kDa,1,1,6616,ENSG00000132639,ENSG00000132639_at,1,exact_symbol
+242,BCL7B,,B-cell CLL/lymphoma 7B,1,1,9275,ENSG00000106635,ENSG00000106635_at,1,exact_symbol
+243,GALE,,UDP-galactose-4-epimerase,1,1,2582,ENSG00000117308,ENSG00000117308_at,1,exact_symbol
+244,HMGCR,,3-hydroxy-3-methylglutaryl-CoA reductase,1,1,3156,ENSG00000113161,ENSG00000113161_at,1,exact_symbol
+245,PRKCD,,protein kinase C delta,1,1,5580,ENSG00000163932,ENSG00000163932_at,1,exact_symbol
+246,VAPB,,VAMP (vesicle-associated membrane protein)-associated protein B and C,1,1,9217,ENSG00000124164,ENSG00000124164_at,1,exact_symbol
+247,MYLK,,myosin light chain kinase,1,1,4638,ENSG00000065534,ENSG00000065534_at,1,exact_symbol
+248,S100A13,,S100 calcium binding protein A13,1,1,6284.0,ENSG00000189171,,0,absent_from_toxicoset
+249,NRIP1,,nuclear receptor interacting protein 1,1,1,8204.0,ENSG00000180530,,0,absent_from_toxicoset
+250,HTATSF1,,HIV-1 Tat specific factor 1,1,1,27336,ENSG00000102241,ENSG00000102241_at,1,exact_symbol
+251,ADAM10,,ADAM metallopeptidase domain 10,1,1,102,ENSG00000137845,ENSG00000137845_at,1,exact_symbol
+252,EAPP,,E2F-associated phosphoprotein,1,1,55837,ENSG00000129518,ENSG00000129518_at,1,exact_symbol
+253,SERPINE1,,"serpin peptidase inhibitor, clade E (nexin, plasminogen activator inhibitor type 1), member 1",1,1,5054,ENSG00000106366,ENSG00000106366_at,1,exact_symbol
+254,APPBP2,,amyloid beta precursor protein binding protein 2,1,1,10513,ENSG00000062725,ENSG00000062725_at,1,exact_symbol
+255,TOPBP1,,topoisomerase (DNA) II binding protein 1,1,1,11073,ENSG00000163781,ENSG00000163781_at,1,exact_symbol
+256,POLR2K,,"polymerase (RNA) II (DNA directed) polypeptide K, 7.0kDa",1,1,5440,ENSG00000147669,ENSG00000147669_at,1,exact_symbol
+257,ICAM1,,intercellular adhesion molecule 1,1,1,3383,ENSG00000090339,ENSG00000090339_at,1,exact_symbol
+258,NRAS,,neuroblastoma RAS viral (v-ras) oncogene homolog,1,1,4893,ENSG00000213281,ENSG00000213281_at,1,exact_symbol
+259,LPGAT1,,lysophosphatidylglycerol acyltransferase 1,1,1,9926,ENSG00000123684,ENSG00000123684_at,1,exact_symbol
+260,PSMB10,,proteasome subunit beta 10,1,1,5699.0,ENSG00000205220,,0,absent_from_toxicoset
+261,SDHB,,succinate dehydrogenase complex iron sulfur subunit B,1,1,6390,ENSG00000117118,ENSG00000117118_at,1,exact_symbol
+262,RASA1,,RAS p21 protein activator 1,1,1,5921,ENSG00000145715,ENSG00000145715_at,1,exact_symbol
+263,GTF2A2,,general transcription factor IIA 2,1,1,2958,ENSG00000140307,ENSG00000140307_at,1,exact_symbol
+264,NPC1,,"Niemann-Pick disease, type C1",1,1,4864,ENSG00000141458,ENSG00000141458_at,1,exact_symbol
+265,GTF2E2,,general transcription factor IIE subunit 2,1,1,2961,ENSG00000197265,ENSG00000197265_at,1,exact_symbol
+266,RNMT,,RNA (guanine-7-) methyltransferase,1,1,8731,ENSG00000101654,ENSG00000101654_at,1,exact_symbol
+267,RBM15B,,RNA binding motif protein 15B,1,1,29890,ENSG00000259956,ENSG00000259956_at,1,exact_symbol
+268,OXSR1,,oxidative stress responsive 1,1,1,9943,ENSG00000172939,ENSG00000172939_at,1,exact_symbol
+269,DUSP11,,dual specificity phosphatase 11,1,1,8446,ENSG00000144048,ENSG00000144048_at,1,exact_symbol
+270,CCNB2,,cyclin B2,1,1,9133,ENSG00000157456,ENSG00000157456_at,1,exact_symbol
+271,HIST2H2BE,H2BC21,"histone cluster 2, H2be",1,1,8349.0,ENSG00000184678,ENSG00000184678_at,1,hgnc_rename
+272,PTPN1,,"protein tyrosine phosphatase, non-receptor type 1",1,1,5770,ENSG00000196396,ENSG00000196396_at,1,exact_symbol
+273,TES,,testin LIM domain protein,1,1,26136,ENSG00000135269,ENSG00000135269_at,1,exact_symbol
+274,GFPT1,,glutamine--fructose-6-phosphate transaminase 1,1,1,2673,ENSG00000198380,ENSG00000198380_at,1,exact_symbol
+275,LIG1,,"ligase I, DNA, ATP-dependent",1,1,3978,ENSG00000105486,ENSG00000105486_at,1,exact_symbol
+276,PKIG,,"protein kinase (cAMP-dependent, catalytic) inhibitor gamma",1,1,11142,ENSG00000168734,ENSG00000168734_at,1,exact_symbol
+277,P4HA2,,prolyl 4-hydroxylase subunit alpha 2,1,1,8974,ENSG00000072682,ENSG00000072682_at,1,exact_symbol
+278,EBP,,emopamil binding protein (sterol isomerase),1,1,10682.0,ENSG00000147155,,0,absent_from_toxicoset
+279,PHKB,,"phosphorylase kinase, beta",1,1,5257,ENSG00000102893,ENSG00000102893_at,1,exact_symbol
+280,PIK3R3,,phosphoinositide-3-kinase regulatory subunit 3,1,1,8503,ENSG00000117461,ENSG00000117461_at,1,exact_symbol
+281,WRB,GET1,tryptophan rich basic protein,1,1,7485.0,ENSG00000182093,,0,absent_from_toxicoset
+282,GPC1,,glypican 1,1,1,2817,ENSG00000063660,ENSG00000063660_at,1,exact_symbol
+283,SYNE2,,"spectrin repeat containing, nuclear envelope 2",1,1,23224,ENSG00000054654,ENSG00000054654_at,1,exact_symbol
+284,CASP3,,caspase 3,1,1,836,ENSG00000164305,ENSG00000164305_at,1,exact_symbol
+285,DNTTIP2,,"deoxynucleotidyltransferase, terminal, interacting protein 2",1,1,30836,ENSG00000067334,ENSG00000067334_at,1,exact_symbol
+286,ZMYM2,,"zinc finger, MYM-type 2",1,1,7750,ENSG00000121741,ENSG00000121741_at,1,exact_symbol
+287,OXCT1,,3-oxoacid CoA-transferase 1,1,1,5019,ENSG00000083720,ENSG00000083720_at,1,exact_symbol
+288,NNT,,nicotinamide nucleotide transhydrogenase,1,1,23530,ENSG00000112992,ENSG00000112992_at,1,exact_symbol
+289,MAPKAPK3,,mitogen-activated protein kinase-activated protein kinase 3,1,1,7867,ENSG00000114738,ENSG00000114738_at,1,exact_symbol
+290,INPP1,,inositol polyphosphate-1-phosphatase,1,1,3628,ENSG00000151689,ENSG00000151689_at,1,exact_symbol
+291,SACM1L,,SAC1 suppressor of actin mutations 1-like (yeast),1,1,22908,ENSG00000211456,ENSG00000211456_at,1,exact_symbol
+292,PRKACA,,protein kinase cAMP-activated catalytic subunit alpha,1,1,5566,ENSG00000072062,ENSG00000072062_at,1,exact_symbol
+293,INTS3,,integrator complex subunit 3,1,1,65123,ENSG00000143624,ENSG00000143624_at,1,exact_symbol
+294,STAMBP,,STAM binding protein,1,1,10617,ENSG00000124356,ENSG00000124356_at,1,exact_symbol
+295,GAA,,"glucosidase, alpha; acid",1,1,2548,ENSG00000171298,ENSG00000171298_at,1,exact_symbol
+296,TARBP1,,TAR (HIV-1) RNA binding protein 1,1,1,6894,ENSG00000059588,ENSG00000059588_at,1,exact_symbol
+297,SLC25A4,,"solute carrier family 25 (mitochondrial carrier; adenine nucleotide translocator), member 4",1,1,291,ENSG00000151729,ENSG00000151729_at,1,exact_symbol
+298,SLC37A4,,"solute carrier family 37 (glucose-6-phosphate transporter), member 4",1,1,2542,ENSG00000137700,ENSG00000137700_at,1,exact_symbol
+299,PCK2,,phosphoenolpyruvate carboxykinase 2 (mitochondrial),1,1,5106,ENSG00000100889,ENSG00000100889_at,1,exact_symbol
+300,HPRT1,,hypoxanthine phosphoribosyltransferase 1,1,1,3251,ENSG00000165704,ENSG00000165704_at,1,exact_symbol
+301,FAH,,fumarylacetoacetate hydrolase (fumarylacetoacetase),1,1,2184,ENSG00000103876,ENSG00000103876_at,1,exact_symbol
+302,POP4,,"POP4 homolog, ribonuclease P/MRP subunit",1,1,10775,ENSG00000105171,ENSG00000105171_at,1,exact_symbol
+303,CDC20,,cell division cycle 20,1,1,991,ENSG00000117399,ENSG00000117399_at,1,exact_symbol
+304,CYTH1,,cytohesin 1,1,1,9267,ENSG00000108669,ENSG00000108669_at,1,exact_symbol
+305,DDIT4,,DNA damage inducible transcript 4,1,1,54541,ENSG00000168209,ENSG00000168209_at,1,exact_symbol
+306,MAP7,,microtubule associated protein 7,1,1,9053,ENSG00000135525,ENSG00000135525_at,1,exact_symbol
+307,NIT1,,nitrilase 1,1,1,4817,ENSG00000158793,ENSG00000158793_at,1,exact_symbol
+308,NUP88,,nucleoporin 88kDa,1,1,4927,ENSG00000108559,ENSG00000108559_at,1,exact_symbol
+309,WFS1,,Wolfram syndrome 1 (wolframin),1,1,7466,ENSG00000109501,ENSG00000109501_at,1,exact_symbol
+310,ADGRE5,,adhesion G protein-coupled receptor E5,1,1,976,ENSG00000123146,ENSG00000123146_at,1,exact_symbol
+311,MSH6,,mutS homolog 6,1,1,2956,ENSG00000116062,ENSG00000116062_at,1,exact_symbol
+312,FAM20B,,family with sequence similarity 20 member B,1,1,9917,ENSG00000116199,ENSG00000116199_at,1,exact_symbol
+313,PIN1,,"peptidylprolyl cis/trans isomerase, NIMA-interacting 1",1,1,5300,ENSG00000127445,ENSG00000127445_at,1,exact_symbol
+314,ETFB,,electron transfer flavoprotein beta subunit,1,1,2109,ENSG00000105379,ENSG00000105379_at,1,exact_symbol
+315,FPGS,,folylpolyglutamate synthase,1,1,2356,ENSG00000136877,ENSG00000136877_at,1,exact_symbol
+316,FHL2,,four and a half LIM domains 2,1,1,2274,ENSG00000115641,ENSG00000115641_at,1,exact_symbol
+317,CRYZ,,crystallin zeta,1,1,1429,ENSG00000116791,ENSG00000116791_at,1,exact_symbol
+318,UBE2C,,ubiquitin conjugating enzyme E2C,1,1,11065,ENSG00000175063,ENSG00000175063_at,1,exact_symbol
+319,RFX5,,regulatory factor X5,1,1,5993,ENSG00000143390,ENSG00000143390_at,1,exact_symbol
+320,ARNT2,,aryl hydrocarbon receptor nuclear translocator 2,1,1,9915,ENSG00000172379,ENSG00000172379_at,1,exact_symbol
+321,PYGL,,"phosphorylase, glycogen, liver",1,1,5836,ENSG00000100504,ENSG00000100504_at,1,exact_symbol
+322,POLD4,,"polymerase (DNA-directed), delta 4, accessory subunit",1,1,57804.0,ENSG00000175482,,0,absent_from_toxicoset
+323,LYPLA1,,lysophospholipase I,1,1,10434,ENSG00000120992,ENSG00000120992_at,1,exact_symbol
+324,ECD,,ecdysoneless cell cycle regulator,1,1,11319,ENSG00000122882,ENSG00000122882_at,1,exact_symbol
+325,PTPRK,,"protein tyrosine phosphatase, receptor type K",1,1,5796,ENSG00000152894,ENSG00000152894_at,1,exact_symbol
+326,TIMELESS,,timeless circadian clock,1,1,8914,ENSG00000111602,ENSG00000111602_at,1,exact_symbol
+327,STK10,,serine/threonine kinase 10,1,1,6793,ENSG00000072786,ENSG00000072786_at,1,exact_symbol
+328,TP53BP1,,tumor protein p53 binding protein 1,1,1,7158,ENSG00000067369,ENSG00000067369_at,1,exact_symbol
+329,TCTA,,T-cell leukemia translocation altered,1,1,6988,ENSG00000145022,ENSG00000145022_at,1,exact_symbol
+330,PDHX,,pyruvate dehydrogenase complex component X,1,1,8050,ENSG00000110435,ENSG00000110435_at,1,exact_symbol
+331,KLHL21,,kelch like family member 21,1,1,9903,ENSG00000162413,ENSG00000162413_at,1,exact_symbol
+332,COG2,,component of oligomeric golgi complex 2,1,1,22796,ENSG00000135775,ENSG00000135775_at,1,exact_symbol
+333,DNM1L,,dynamin 1-like,1,1,10059,ENSG00000087470,ENSG00000087470_at,1,exact_symbol
+334,PTK2B,,protein tyrosine kinase 2 beta,1,1,2185,ENSG00000120899,ENSG00000120899_at,1,exact_symbol
+335,PAN2,,PAN2 poly(A) specific ribonuclease subunit,1,1,9924,ENSG00000135473,ENSG00000135473_at,1,exact_symbol
+336,CCDC86,,coiled-coil domain containing 86,1,1,79080,ENSG00000110104,ENSG00000110104_at,1,exact_symbol
+337,TP53BP2,,tumor protein p53 binding protein 2,1,1,7159,ENSG00000143514,ENSG00000143514_at,1,exact_symbol
+338,SLC11A2,,"solute carrier family 11 (proton-coupled divalent metal ion transporter), member 2",1,1,4891,ENSG00000110911,ENSG00000110911_at,1,exact_symbol
+339,SPTLC2,,serine palmitoyltransferase long chain base subunit 2,1,1,9517,ENSG00000100596,ENSG00000100596_at,1,exact_symbol
+340,KIF5C,,kinesin family member 5C,1,1,3800,ENSG00000168280,ENSG00000168280_at,1,exact_symbol
+341,RB1,,retinoblastoma 1,1,1,5925,ENSG00000139687,ENSG00000139687_at,1,exact_symbol
+342,TBP,,TATA-box binding protein,1,1,6908,ENSG00000112592,ENSG00000112592_at,1,exact_symbol
+343,HAT1,,histone acetyltransferase 1,1,1,8520,ENSG00000128708,ENSG00000128708_at,1,exact_symbol
+344,PAK4,,p21 protein (Cdc42/Rac)-activated kinase 4,1,1,10298,ENSG00000130669,ENSG00000130669_at,1,exact_symbol
+345,TIMP2,,TIMP metallopeptidase inhibitor 2,1,1,7077,ENSG00000035862,ENSG00000035862_at,1,exact_symbol
+346,RRP8,,"ribosomal RNA processing 8, methyltransferase, homolog (yeast)",1,1,23378,ENSG00000132275,ENSG00000132275_at,1,exact_symbol
+347,S100A4,,S100 calcium binding protein A4,1,1,6275,ENSG00000196154,ENSG00000196154_at,1,exact_symbol
+348,B4GAT1,,"beta-1,4-glucuronyltransferase 1",1,1,11041,ENSG00000174684,ENSG00000174684_at,1,exact_symbol
+349,ABCB6,,ATP binding cassette subfamily B member 6 (Langereis blood group),1,1,10058.0,ENSG00000115657,,0,absent_from_toxicoset
+350,PMM2,,phosphomannomutase 2,1,1,5373.0,ENSG00000140650,,0,absent_from_toxicoset
+351,MTFR1,,mitochondrial fission regulator 1,1,1,9650,ENSG00000066855,ENSG00000066855_at,1,exact_symbol
+352,RFC5,,replication factor C subunit 5,1,1,5985,ENSG00000111445,ENSG00000111445_at,1,exact_symbol
+353,CDK1,,cyclin-dependent kinase 1,1,1,983,ENSG00000170312,ENSG00000170312_at,1,exact_symbol
+354,ST3GAL5,,"ST3 beta-galactoside alpha-2,3-sialyltransferase 5",1,1,8869,ENSG00000115525,ENSG00000115525_at,1,exact_symbol
+355,MAPK9,,mitogen-activated protein kinase 9,1,1,5601,ENSG00000050748,ENSG00000050748_at,1,exact_symbol
+356,TLE1,,transducin like enhancer of split 1,1,1,7088,ENSG00000196781,ENSG00000196781_at,1,exact_symbol
+357,PAFAH1B3,,platelet activating factor acetylhydrolase 1b catalytic subunit 3,1,1,5050,ENSG00000079462,ENSG00000079462_at,1,exact_symbol
+358,IL4R,,interleukin 4 receptor,1,1,3566,ENSG00000077238,ENSG00000077238_at,1,exact_symbol
+359,NPRL2,,"NPR2-like, GATOR1 complex subunit",1,1,10641,ENSG00000114388,ENSG00000114388_at,1,exact_symbol
+360,CDH3,,cadherin 3,1,1,1001,ENSG00000062038,ENSG00000062038_at,1,exact_symbol
+361,DRAP1,,DR1 associated protein 1,1,1,10589,ENSG00000175550,ENSG00000175550_at,1,exact_symbol
+362,DFFA,,"DNA fragmentation factor, 45kDa, alpha polypeptide",1,1,1676,ENSG00000160049,ENSG00000160049_at,1,exact_symbol
+363,EDEM1,,"ER degradation enhancer, mannosidase alpha-like 1",1,1,9695,ENSG00000134109,ENSG00000134109_at,1,exact_symbol
+364,HS2ST1,,heparan sulfate 2-O-sulfotransferase 1,1,1,9653.0,ENSG00000153936,,0,absent_from_toxicoset
+365,KIAA0355,GARRE1,KIAA0355,1,1,9710.0,ENSG00000166398,ENSG00000166398_at,1,hgnc_rename
+366,CNOT4,,CCR4-NOT transcription complex subunit 4,1,1,4850,ENSG00000080802,ENSG00000080802_at,1,exact_symbol
+367,DMTF1,,cyclin D binding myb-like transcription factor 1,1,1,9988,ENSG00000135164,ENSG00000135164_at,1,exact_symbol
+368,DCK,,deoxycytidine kinase,1,1,1633,ENSG00000156136,ENSG00000156136_at,1,exact_symbol
+369,DYNLT3,,"dynein, light chain, Tctex-type 3",1,1,6990,ENSG00000165169,ENSG00000165169_at,1,exact_symbol
+370,BAMBI,,BMP and activin membrane-bound inhibitor,1,1,25805,ENSG00000095739,ENSG00000095739_at,1,exact_symbol
+371,SLC35A1,,"solute carrier family 35 (CMP-sialic acid transporter), member A1",1,1,10559,ENSG00000164414,ENSG00000164414_at,1,exact_symbol
+372,NCK2,,NCK adaptor protein 2,1,1,8440,ENSG00000071051,ENSG00000071051_at,1,exact_symbol
+373,ITGB1BP1,,integrin subunit beta 1 binding protein 1,1,1,9270,ENSG00000119185,ENSG00000119185_at,1,exact_symbol
+374,PPP2R5E,,"protein phosphatase 2 regulatory subunit B', epsilon",1,1,5529,ENSG00000154001,ENSG00000154001_at,1,exact_symbol
+375,CEBPZ,,CCAAT/enhancer binding protein zeta,1,1,10153,ENSG00000115816,ENSG00000115816_at,1,exact_symbol
+376,TIMM17B,,translocase of inner mitochondrial membrane 17 homolog B (yeast),1,1,10245,ENSG00000126768,ENSG00000126768_at,1,exact_symbol
+377,UGDH,,UDP-glucose 6-dehydrogenase,1,1,7358,ENSG00000109814,ENSG00000109814_at,1,exact_symbol
+378,MTF2,,metal response element binding transcription factor 2,1,1,22823,ENSG00000143033,ENSG00000143033_at,1,exact_symbol
+379,EZH2,,enhancer of zeste 2 polycomb repressive complex 2 subunit,1,1,2146,ENSG00000106462,ENSG00000106462_at,1,exact_symbol
+380,MYCBP,,MYC binding protein,1,1,26292.0,ENSG00000214114,,0,absent_from_toxicoset
+381,DUSP14,,dual specificity phosphatase 14,1,1,11072,ENSG00000276023,ENSG00000276023_at,1,exact_symbol
+382,SOCS2,,suppressor of cytokine signaling 2,1,1,8835,ENSG00000120833,ENSG00000120833_at,1,exact_symbol
+383,RPS6KA1,,"ribosomal protein S6 kinase, 90kDa, polypeptide 1",1,1,6195,ENSG00000117676,ENSG00000117676_at,1,exact_symbol
+384,APOE,,apolipoprotein E,1,1,348,ENSG00000130203,ENSG00000130203_at,1,exact_symbol
+385,HES1,,hes family bHLH transcription factor 1,1,1,3280,ENSG00000114315,ENSG00000114315_at,1,exact_symbol
+386,PSMG1,,"proteasome (prosome, macropain) assembly chaperone 1",1,1,8624,ENSG00000183527,ENSG00000183527_at,1,exact_symbol
+387,SATB1,,SATB homeobox 1,1,1,6304.0,ENSG00000182568,,0,absent_from_toxicoset
+388,DDB2,,damage-specific DNA binding protein 2,1,1,1643,ENSG00000134574,ENSG00000134574_at,1,exact_symbol
+389,CCNA2,,cyclin A2,1,1,890,ENSG00000145386,ENSG00000145386_at,1,exact_symbol
+390,EML3,,echinoderm microtubule associated protein like 3,1,1,256364,ENSG00000149499,ENSG00000149499_at,1,exact_symbol
+391,PRAF2,,PRA1 domain family member 2,1,1,11230,ENSG00000243279,ENSG00000243279_at,1,exact_symbol
+392,SPR,,"sepiapterin reductase (7,8-dihydrobiopterin:NADP+ oxidoreductase)",1,1,6697,ENSG00000116096,ENSG00000116096_at,1,exact_symbol
+393,EPN2,,epsin 2,1,1,22905,ENSG00000072134,ENSG00000072134_at,1,exact_symbol
+394,MRPL19,,mitochondrial ribosomal protein L19,1,1,9801,ENSG00000115364,ENSG00000115364_at,1,exact_symbol
+395,CEP57,,centrosomal protein 57kDa,1,1,9702,ENSG00000166037,ENSG00000166037_at,1,exact_symbol
+396,TRAPPC3,,trafficking protein particle complex 3,1,1,27095,ENSG00000054116,ENSG00000054116_at,1,exact_symbol
+397,ZNF318,,zinc finger protein 318,1,1,24149,ENSG00000171467,ENSG00000171467_at,1,exact_symbol
+398,STX4,,syntaxin 4,1,1,6810,ENSG00000103496,ENSG00000103496_at,1,exact_symbol
+399,IPO13,,importin 13,1,1,9670,ENSG00000117408,ENSG00000117408_at,1,exact_symbol
+400,PCBD1,,pterin-4 alpha-carbinolamine dehydratase 1,1,1,5092,ENSG00000166228,ENSG00000166228_at,1,exact_symbol
+401,MNAT1,,MNAT CDK-activating kinase assembly factor 1,1,1,4331.0,ENSG00000020426,,0,absent_from_toxicoset
+402,AGL,,"amylo-alpha-1, 6-glucosidase, 4-alpha-glucanotransferase",1,1,178,ENSG00000162688,ENSG00000162688_at,1,exact_symbol
+403,LOXL1,,lysyl oxidase like 1,1,1,4016,ENSG00000129038,ENSG00000129038_at,1,exact_symbol
+404,NFIL3,,"nuclear factor, interleukin 3 regulated",1,1,4783,ENSG00000165030,ENSG00000165030_at,1,exact_symbol
+405,CSNK2A2,,casein kinase 2 alpha 2,1,1,1459,ENSG00000070770,ENSG00000070770_at,1,exact_symbol
+406,RAB4A,,"RAB4A, member RAS oncogene family",1,1,5867,ENSG00000168118,ENSG00000168118_at,1,exact_symbol
+407,POLB,,"polymerase (DNA directed), beta",1,1,5423,ENSG00000070501,ENSG00000070501_at,1,exact_symbol
+408,IGF1R,,insulin like growth factor 1 receptor,1,1,3480,ENSG00000140443,ENSG00000140443_at,1,exact_symbol
+409,FGFR2,,fibroblast growth factor receptor 2,1,1,2263,ENSG00000066468,ENSG00000066468_at,1,exact_symbol
+410,MBNL2,,muscleblind like splicing regulator 2,1,1,10150,ENSG00000139793,ENSG00000139793_at,1,exact_symbol
+411,TATDN2,,TatD DNase domain containing 2,1,1,9797,ENSG00000157014,ENSG00000157014_at,1,exact_symbol
+412,TRIM13,,tripartite motif containing 13,1,1,10206,ENSG00000204977,ENSG00000204977_at,1,exact_symbol
+413,HMOX1,,heme oxygenase 1,1,1,3162,ENSG00000100292,ENSG00000100292_at,1,exact_symbol
+414,NUCB2,,nucleobindin 2,1,1,4925,ENSG00000070081,ENSG00000070081_at,1,exact_symbol
+415,BCL2,,B-cell CLL/lymphoma 2,1,1,596,ENSG00000171791,ENSG00000171791_at,1,exact_symbol
+416,RFC2,,replication factor C subunit 2,1,1,5982,ENSG00000049541,ENSG00000049541_at,1,exact_symbol
+417,FZD7,,frizzled class receptor 7,1,1,8324,ENSG00000155760,ENSG00000155760_at,1,exact_symbol
+418,PHKG2,,"phosphorylase kinase, gamma 2 (testis)",1,1,5261,ENSG00000156873,ENSG00000156873_at,1,exact_symbol
+419,GADD45A,,growth arrest and DNA damage inducible alpha,1,1,1647,ENSG00000116717,ENSG00000116717_at,1,exact_symbol
+420,LAMA3,,laminin subunit alpha 3,1,1,3909,ENSG00000053747,ENSG00000053747_at,1,exact_symbol
+421,SKIV2L,SKIC2,Ski2 like RNA helicase,1,1,6499.0,ENSG00000204351,ENSG00000204351_at,1,hgnc_rename
+422,BUB1B,,BUB1 mitotic checkpoint serine/threonine kinase B,1,1,701.0,ENSG00000156970,,0,absent_from_toxicoset
+423,SLC25A13,,"solute carrier family 25 (aspartate/glutamate carrier), member 13",1,1,10165,ENSG00000004864,ENSG00000004864_at,1,exact_symbol
+424,SSBP2,,single-stranded DNA binding protein 2,1,1,23635,ENSG00000145687,ENSG00000145687_at,1,exact_symbol
+425,AKAP8,,A-kinase anchoring protein 8,1,1,10270,ENSG00000105127,ENSG00000105127_at,1,exact_symbol
+426,PDIA5,,protein disulfide isomerase family A member 5,1,1,10954,ENSG00000065485,ENSG00000065485_at,1,exact_symbol
+427,RAB11FIP2,,RAB11 family interacting protein 2 (class I),1,1,22841,ENSG00000107560,ENSG00000107560_at,1,exact_symbol
+428,RAB21,,"RAB21, member RAS oncogene family",1,1,23011,ENSG00000080371,ENSG00000080371_at,1,exact_symbol
+429,LYRM1,,LYR motif containing 1,1,1,57149,ENSG00000102897,ENSG00000102897_at,1,exact_symbol
+430,RAP1GAP,,RAP1 GTPase activating protein,1,1,5909,ENSG00000076864,ENSG00000076864_at,1,exact_symbol
+431,TCEA2,,"transcription elongation factor A (SII), 2",1,1,6919,ENSG00000171703,ENSG00000171703_at,1,exact_symbol
+432,NFKBIE,,"nuclear factor of kappa light polypeptide gene enhancer in B-cells inhibitor, epsilon",1,1,4794,ENSG00000146232,ENSG00000146232_at,1,exact_symbol
+433,MRPL12,,mitochondrial ribosomal protein L12,1,1,6182.0,ENSG00000262814,,0,absent_from_toxicoset
+434,ATF6,,activating transcription factor 6,1,1,22926,ENSG00000118217,ENSG00000118217_at,1,exact_symbol
+435,CEBPD,,CCAAT/enhancer binding protein delta,1,1,1052,ENSG00000221869,ENSG00000221869_at,1,exact_symbol
+436,GNB5,,"guanine nucleotide binding protein (G protein), beta 5",1,1,10681,ENSG00000069966,ENSG00000069966_at,1,exact_symbol
+437,DUSP4,,dual specificity phosphatase 4,1,1,1846,ENSG00000120875,ENSG00000120875_at,1,exact_symbol
+438,CEBPA,,CCAAT/enhancer binding protein alpha,1,1,1050,ENSG00000245848,ENSG00000245848_at,1,exact_symbol
+439,WASF3,,WAS protein family member 3,1,1,10810,ENSG00000132970,ENSG00000132970_at,1,exact_symbol
+440,PRKX,,"protein kinase, X-linked",1,1,5613,ENSG00000183943,ENSG00000183943_at,1,exact_symbol
+441,SLC5A6,,"solute carrier family 5 (sodium/multivitamin and iodide cotransporter), member 6",1,1,8884,ENSG00000138074,ENSG00000138074_at,1,exact_symbol
+442,MAP3K4,,mitogen-activated protein kinase kinase kinase 4,1,1,4216,ENSG00000085511,ENSG00000085511_at,1,exact_symbol
+443,AURKA,,aurora kinase A,1,1,6790,ENSG00000087586,ENSG00000087586_at,1,exact_symbol
+444,CCNH,,cyclin H,1,1,902,ENSG00000134480,ENSG00000134480_at,1,exact_symbol
+445,TESK1,,testis-specific kinase 1,1,1,7016,ENSG00000107140,ENSG00000107140_at,1,exact_symbol
+446,CDC45,,cell division cycle 45,1,1,8318,ENSG00000093009,ENSG00000093009_at,1,exact_symbol
+447,FOXO3,,forkhead box O3,1,1,2309,ENSG00000118689,ENSG00000118689_at,1,exact_symbol
+448,ENOSF1,,enolase superfamily member 1,1,1,55556,ENSG00000132199,ENSG00000132199_at,1,exact_symbol
+449,IFNAR1,,interferon alpha and beta receptor subunit 1,1,1,3454,ENSG00000142166,ENSG00000142166_at,1,exact_symbol
+450,CDK2,,cyclin-dependent kinase 2,1,1,1017,ENSG00000123374,ENSG00000123374_at,1,exact_symbol
+451,ELOVL6,,ELOVL fatty acid elongase 6,1,1,79071,ENSG00000170522,ENSG00000170522_at,1,exact_symbol
+452,PMAIP1,,phorbol-12-myristate-13-acetate-induced protein 1,1,1,5366,ENSG00000141682,ENSG00000141682_at,1,exact_symbol
+453,PIK3C3,,phosphatidylinositol 3-kinase catalytic subunit type 3,1,1,5289,ENSG00000078142,ENSG00000078142_at,1,exact_symbol
+454,CREB1,,cAMP responsive element binding protein 1,1,1,1385,ENSG00000118260,ENSG00000118260_at,1,exact_symbol
+455,PIK3CA,,"phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit alpha",1,1,5290,ENSG00000121879,ENSG00000121879_at,1,exact_symbol
+456,GSTM2,,glutathione S-transferase mu 2 (muscle),1,1,2946.0,ENSG00000213366,,0,absent_from_toxicoset
+457,FOSL1,,FOS like antigen 1,1,1,8061,ENSG00000175592,ENSG00000175592_at,1,exact_symbol
+458,FZD1,,frizzled class receptor 1,1,1,8321,ENSG00000157240,ENSG00000157240_at,1,exact_symbol
+459,PLA2G15,,phospholipase A2 group XV,1,1,23659,ENSG00000103066,ENSG00000103066_at,1,exact_symbol
+460,SNCA,,synuclein alpha,1,1,6622,ENSG00000145335,ENSG00000145335_at,1,exact_symbol
+461,MMP1,,matrix metallopeptidase 1,1,1,4312,ENSG00000196611,ENSG00000196611_at,1,exact_symbol
+462,PIK3C2B,,phosphatidylinositol-4-phosphate 3-kinase catalytic subunit type 2 beta,1,1,5287,ENSG00000133056,ENSG00000133056_at,1,exact_symbol
+463,CD44,,CD44 molecule (Indian blood group),1,1,960,ENSG00000026508,ENSG00000026508_at,1,exact_symbol
+464,DPH2,,DPH2 homolog,1,1,1802,ENSG00000132768,ENSG00000132768_at,1,exact_symbol
+465,PPIC,,peptidylprolyl isomerase C,1,1,5480,ENSG00000168938,ENSG00000168938_at,1,exact_symbol
+466,BRCA1,,breast cancer 1,1,1,672,ENSG00000012048,ENSG00000012048_at,1,exact_symbol
+467,ST6GALNAC2,,"ST6 (alpha-N-acetyl-neuraminyl-2,3-beta-galactosyl-1,3)-N-acetylgalactosaminide alpha-2,6-sialyltransferase 2",1,1,10610.0,ENSG00000070731,,0,absent_from_toxicoset
+468,IKBKE,,"inhibitor of kappa light polypeptide gene enhancer in B-cells, kinase epsilon",1,1,9641,ENSG00000263528,ENSG00000263528_at,1,exact_symbol
+469,FGFR4,,fibroblast growth factor receptor 4,1,1,2264,ENSG00000160867,ENSG00000160867_at,1,exact_symbol
+470,SLC25A14,,"solute carrier family 25 (mitochondrial carrier, brain), member 14",1,1,9016,ENSG00000102078,ENSG00000102078_at,1,exact_symbol
+471,CGRRF1,,cell growth regulator with ring finger domain 1,1,1,10668,ENSG00000100532,ENSG00000100532_at,1,exact_symbol
+472,CCDC85B,,coiled-coil domain containing 85B,1,1,11007,ENSG00000175602,ENSG00000175602_at,1,exact_symbol
+473,ACD,,adrenocortical dysplasia homolog (mouse),1,1,65057,ENSG00000102977,ENSG00000102977_at,1,exact_symbol
+474,TFAP2A,,transcription factor AP-2 alpha (activating enhancer binding protein 2 alpha),1,1,7020,ENSG00000137203,ENSG00000137203_at,1,exact_symbol
+475,SHB,,Src homology 2 domain containing adaptor protein B,1,1,6461.0,ENSG00000107338,,0,absent_from_toxicoset
+476,CCP110,,centriolar coiled-coil protein 110kDa,1,1,9738,ENSG00000103540,ENSG00000103540_at,1,exact_symbol
+477,KCNK1,,"potassium channel, two pore domain subfamily K, member 1",1,1,3775,ENSG00000135750,ENSG00000135750_at,1,exact_symbol
+478,CDC25A,,cell division cycle 25A,1,1,993,ENSG00000164045,ENSG00000164045_at,1,exact_symbol
+479,KIAA0753,,KIAA0753,1,1,9851,ENSG00000198920,ENSG00000198920_at,1,exact_symbol
+480,NCK1,,NCK adaptor protein 1,1,1,4690,ENSG00000158092,ENSG00000158092_at,1,exact_symbol
+481,STX1A,,syntaxin 1A,1,1,6804,ENSG00000106089,ENSG00000106089_at,1,exact_symbol
+482,PTGS2,,prostaglandin-endoperoxide synthase 2,1,1,5743,ENSG00000073756,ENSG00000073756_at,1,exact_symbol
+483,MAP2K5,,mitogen-activated protein kinase kinase 5,1,1,5607,ENSG00000137764,ENSG00000137764_at,1,exact_symbol
+484,C2CD2L,,C2CD2 like,1,1,9854,ENSG00000172375,ENSG00000172375_at,1,exact_symbol
+485,USP6NL,,USP6 N-terminal like,1,1,9712,ENSG00000148429,ENSG00000148429_at,1,exact_symbol
+486,FAS,,Fas cell surface death receptor,1,1,355,ENSG00000026103,ENSG00000026103_at,1,exact_symbol
+487,PPOX,,protoporphyrinogen oxidase,1,1,5498,ENSG00000143224,ENSG00000143224_at,1,exact_symbol
+488,TMEM5,RXYLT1,transmembrane protein 5,1,1,10329.0,ENSG00000118600,ENSG00000118600_at,1,hgnc_rename
+489,CLPX,,caseinolytic mitochondrial matrix peptidase chaperone subunit,1,1,10845,ENSG00000166855,ENSG00000166855_at,1,exact_symbol
+490,ZW10,,zw10 kinetochore protein,1,1,9183,ENSG00000086827,ENSG00000086827_at,1,exact_symbol
+491,MELK,,maternal embryonic leucine zipper kinase,1,1,9833,ENSG00000165304,ENSG00000165304_at,1,exact_symbol
+492,CCNF,,cyclin F,1,1,899,ENSG00000162063,ENSG00000162063_at,1,exact_symbol
+493,RAD9A,,RAD9 checkpoint clamp component A,1,1,5883,ENSG00000172613,ENSG00000172613_at,1,exact_symbol
+494,TCFL5,,transcription factor-like 5 (basic helix-loop-helix),1,1,10732,ENSG00000101190,ENSG00000101190_at,1,exact_symbol
+495,ZNF274,,zinc finger protein 274,1,1,10782,ENSG00000171606,ENSG00000171606_at,1,exact_symbol
+496,ICAM3,,intercellular adhesion molecule 3,1,1,3385,ENSG00000076662,ENSG00000076662_at,1,exact_symbol
+497,DDX10,,DEAD-box helicase 10,1,1,1662,ENSG00000178105,ENSG00000178105_at,1,exact_symbol
+498,TRAPPC6A,,trafficking protein particle complex 6A,1,1,79090,ENSG00000007255,ENSG00000007255_at,1,exact_symbol
+499,CDK5R1,,"cyclin-dependent kinase 5, regulatory subunit 1 (p35)",1,1,8851,ENSG00000176749,ENSG00000176749_at,1,exact_symbol
+500,ATF5,,activating transcription factor 5,1,1,22809,ENSG00000169136,ENSG00000169136_at,1,exact_symbol
+501,STAT5B,,signal transducer and activator of transcription 5B,1,1,6777,ENSG00000173757,ENSG00000173757_at,1,exact_symbol
+502,CCNE2,,cyclin E2,1,1,9134,ENSG00000175305,ENSG00000175305_at,1,exact_symbol
+503,LSM6,,"LSM6 homolog, U6 small nuclear RNA and mRNA degradation associated",1,1,11157,ENSG00000164167,ENSG00000164167_at,1,exact_symbol
+504,IKZF1,,IKAROS family zinc finger 1,1,1,10320,ENSG00000185811,ENSG00000185811_at,1,exact_symbol
+505,CENPE,,centromere protein E,1,1,1062,ENSG00000138778,ENSG00000138778_at,1,exact_symbol
+506,KIT,,KIT proto-oncogene receptor tyrosine kinase,1,1,3815,ENSG00000157404,ENSG00000157404_at,1,exact_symbol
+507,ITGAE,,integrin subunit alpha E,1,1,3682,ENSG00000083457,ENSG00000083457_at,1,exact_symbol
+508,IL1B,,interleukin 1 beta,1,1,3553,ENSG00000125538,ENSG00000125538_at,1,exact_symbol
+509,ORC1,,origin recognition complex subunit 1,1,1,4998,ENSG00000085840,ENSG00000085840_at,1,exact_symbol
+510,MAMLD1,,mastermind like domain containing 1,1,1,10046,ENSG00000013619,ENSG00000013619_at,1,exact_symbol
+511,SGCB,,sarcoglycan beta,1,1,6443,ENSG00000163069,ENSG00000163069_at,1,exact_symbol
+512,MOK,,MOK protein kinase,1,1,5891,ENSG00000080823,ENSG00000080823_at,1,exact_symbol
+513,CD40,,CD40 molecule,1,1,958,ENSG00000101017,ENSG00000101017_at,1,exact_symbol
+514,PEX11A,,peroxisomal biogenesis factor 11 alpha,1,1,8800,ENSG00000166821,ENSG00000166821_at,1,exact_symbol
+515,CLTB,,clathrin light chain B,1,1,1212,ENSG00000175416,ENSG00000175416_at,1,exact_symbol
+516,CD58,,CD58 molecule,1,1,965,ENSG00000116815,ENSG00000116815_at,1,exact_symbol
+517,PLS1,,plastin 1,1,1,5357,ENSG00000120756,ENSG00000120756_at,1,exact_symbol
+518,PCMT1,,protein-L-isoaspartate (D-aspartate) O-methyltransferase,1,1,5110,ENSG00000120265,ENSG00000120265_at,1,exact_symbol
+519,RELB,,v-rel avian reticuloendotheliosis viral oncogene homolog B,1,1,5971,ENSG00000104856,ENSG00000104856_at,1,exact_symbol
+520,GNA15,,"guanine nucleotide binding protein (G protein), alpha 15 (Gq class)",1,1,2769,ENSG00000060558,ENSG00000060558_at,1,exact_symbol
+521,INPP4B,,inositol polyphosphate-4-phosphatase type II B,1,1,8821,ENSG00000109452,ENSG00000109452_at,1,exact_symbol
+522,CBR3,,carbonyl reductase 3,1,1,874,ENSG00000159231,ENSG00000159231_at,1,exact_symbol
+523,CHEK1,,checkpoint kinase 1,1,1,1111,ENSG00000149554,ENSG00000149554_at,1,exact_symbol
+524,SMAD3,,SMAD family member 3,1,1,4088,ENSG00000166949,ENSG00000166949_at,1,exact_symbol
+525,DAG1,,dystroglycan 1,1,1,1605,ENSG00000173402,ENSG00000173402_at,1,exact_symbol
+526,PHKA1,,"phosphorylase kinase, alpha 1 (muscle)",1,1,5255,ENSG00000067177,ENSG00000067177_at,1,exact_symbol
+527,FOXO4,,forkhead box O4,1,1,4303,ENSG00000184481,ENSG00000184481_at,1,exact_symbol
+528,PIGB,,phosphatidylinositol glycan anchor biosynthesis class B,1,1,9488,ENSG00000069943,ENSG00000069943_at,1,exact_symbol
+529,PDGFA,,platelet derived growth factor subunit A,1,1,5154,ENSG00000197461,ENSG00000197461_at,1,exact_symbol
+530,CASP10,,caspase 10,1,1,843,ENSG00000003400,ENSG00000003400_at,1,exact_symbol
+531,GHR,,growth hormone receptor,1,1,2690,ENSG00000112964,ENSG00000112964_at,1,exact_symbol
+532,C5,,complement component 5,1,1,727,ENSG00000106804,ENSG00000106804_at,1,exact_symbol
+533,BTK,,Bruton tyrosine kinase,1,1,695,ENSG00000010671,ENSG00000010671_at,1,exact_symbol
+534,RPP38,,ribonuclease P/MRP 38kDa subunit,1,1,10557,ENSG00000152464,ENSG00000152464_at,1,exact_symbol
+535,SNX7,,sorting nexin 7,1,1,51375,ENSG00000162627,ENSG00000162627_at,1,exact_symbol
+536,NOS3,,nitric oxide synthase 3,1,1,4846,ENSG00000164867,ENSG00000164867_at,1,exact_symbol
+537,SCYL3,,"SCY1-like, kinase-like 3",1,1,57147,ENSG00000000457,ENSG00000000457_at,1,exact_symbol
+538,ALAS1,,5'-aminolevulinate synthase 1,1,1,211,ENSG00000023330,ENSG00000023330_at,1,exact_symbol
+539,SYNGR3,,synaptogyrin 3,1,1,9143,ENSG00000127561,ENSG00000127561_at,1,exact_symbol
+540,BPHL,,biphenyl hydrolase-like (serine hydrolase),1,1,670,ENSG00000137274,ENSG00000137274_at,1,exact_symbol
+541,POLG2,,"polymerase (DNA directed), gamma 2, accessory subunit",1,1,11232,ENSG00000256525,ENSG00000256525_at,1,exact_symbol
+542,NOLC1,,nucleolar and coiled-body phosphoprotein 1,1,1,9221,ENSG00000166197,ENSG00000166197_at,1,exact_symbol
+543,NFATC4,,"nuclear factor of activated T-cells, cytoplasmic, calcineurin-dependent 4",1,1,4776,ENSG00000100968,ENSG00000100968_at,1,exact_symbol
+544,CCNA1,,cyclin A1,1,1,8900,ENSG00000133101,ENSG00000133101_at,1,exact_symbol
+545,POLE2,,"polymerase (DNA directed), epsilon 2, accessory subunit",1,1,5427,ENSG00000100479,ENSG00000100479_at,1,exact_symbol
+546,DNAJA3,,DnaJ heat shock protein family (Hsp40) member A3,1,1,9093,ENSG00000103423,ENSG00000103423_at,1,exact_symbol
+547,FOXJ3,,forkhead box J3,1,1,22887,ENSG00000198815,ENSG00000198815_at,1,exact_symbol
+548,RNH1,,ribonuclease/angiogenin inhibitor 1,1,1,6050,ENSG00000023191,ENSG00000023191_at,1,exact_symbol
+549,RAD51C,,RAD51 paralog C,1,1,5889,ENSG00000108384,ENSG00000108384_at,1,exact_symbol
+550,EPHA3,,EPH receptor A3,1,1,2042,ENSG00000044524,ENSG00000044524_at,1,exact_symbol
+551,PRKCH,,protein kinase C eta,1,1,5583,ENSG00000027075,ENSG00000027075_at,1,exact_symbol
+552,FUT1,,fucosyltransferase 1 (H blood group),1,1,2523,ENSG00000174951,ENSG00000174951_at,1,exact_symbol
+553,ADRB2,,adrenoceptor beta 2,1,1,154,ENSG00000169252,ENSG00000169252_at,1,exact_symbol
+554,GABPB1,,"GA binding protein transcription factor, beta subunit 1",1,1,2553,ENSG00000104064,ENSG00000104064_at,1,exact_symbol
+555,EGF,,epidermal growth factor,1,1,1950,ENSG00000138798,ENSG00000138798_at,1,exact_symbol
+556,KIF14,,kinesin family member 14,1,1,9928,ENSG00000118193,ENSG00000118193_at,1,exact_symbol
+557,ETV1,,ets variant 1,1,1,2115,ENSG00000006468,ENSG00000006468_at,1,exact_symbol
+558,CSNK1A1,,casein kinase 1 alpha 1,1,1,1452,ENSG00000113712,ENSG00000113712_at,1,exact_symbol
+559,MAP4K4,,mitogen-activated protein kinase kinase kinase kinase 4,1,1,9448,ENSG00000071054,ENSG00000071054_at,1,exact_symbol
+560,GLRX,,glutaredoxin,1,1,2745,ENSG00000173221,ENSG00000173221_at,1,exact_symbol
+561,PTPN6,,"protein tyrosine phosphatase, non-receptor type 6",1,1,5777,ENSG00000111679,ENSG00000111679_at,1,exact_symbol
+562,CPSF4,,cleavage and polyadenylation specific factor 4,1,1,10898,ENSG00000160917,ENSG00000160917_at,1,exact_symbol
+563,LPAR2,,lysophosphatidic acid receptor 2,1,1,9170,ENSG00000064547,ENSG00000064547_at,1,exact_symbol
+564,DFFB,,"DNA fragmentation factor, 40kDa, beta polypeptide (caspase-activated DNase)",1,1,1677,ENSG00000169598,ENSG00000169598_at,1,exact_symbol
+565,SLC35A3,,"solute carrier family 35 (UDP-N-acetylglucosamine (UDP-GlcNAc) transporter), member A3",1,1,23443.0,ENSG00000117620,,0,absent_from_toxicoset
+566,HDAC6,,histone deacetylase 6,1,1,10013,ENSG00000094631,ENSG00000094631_at,1,exact_symbol
+567,GLI2,,GLI family zinc finger 2,1,1,2736,ENSG00000074047,ENSG00000074047_at,1,exact_symbol
+568,CDKN2A,,cyclin-dependent kinase inhibitor 2A,1,1,1029,ENSG00000147889,ENSG00000147889_at,1,exact_symbol
+569,E2F2,,E2F transcription factor 2,1,1,1870,ENSG00000007968,ENSG00000007968_at,1,exact_symbol
+570,CDK6,,cyclin-dependent kinase 6,1,1,1021,ENSG00000105810,ENSG00000105810_at,1,exact_symbol
+571,AKT1,,v-akt murine thymoma viral oncogene homolog 1,1,1,207,ENSG00000142208,ENSG00000142208_at,1,exact_symbol
+572,CASP7,,caspase 7,1,1,840,ENSG00000165806,ENSG00000165806_at,1,exact_symbol
+573,TNIP1,,TNFAIP3 interacting protein 1,1,1,10318,ENSG00000145901,ENSG00000145901_at,1,exact_symbol
+574,TERT,,telomerase reverse transcriptase,1,1,7015,ENSG00000164362,ENSG00000164362_at,1,exact_symbol
+575,PTPRC,,"protein tyrosine phosphatase, receptor type C",1,1,5788,ENSG00000081237,ENSG00000081237_at,1,exact_symbol
+576,TGFBR2,,transforming growth factor beta receptor II,1,1,7048,ENSG00000163513,ENSG00000163513_at,1,exact_symbol
+577,NFATC3,,"nuclear factor of activated T-cells, cytoplasmic, calcineurin-dependent 3",1,1,4775,ENSG00000072736,ENSG00000072736_at,1,exact_symbol
+578,RAC2,,"ras-related C3 botulinum toxin substrate 2 (rho family, small GTP binding protein Rac2)",1,1,5880,ENSG00000128340,ENSG00000128340_at,1,exact_symbol
+579,POLR1C,,polymerase (RNA) I polypeptide C,1,1,9533,ENSG00000171453,ENSG00000171453_at,1,exact_symbol
+580,NFKB2,,nuclear factor of kappa light polypeptide gene enhancer in B-cells 2 (p49/p100),1,1,4791,ENSG00000077150,ENSG00000077150_at,1,exact_symbol
+581,SYK,,spleen tyrosine kinase,1,1,6850,ENSG00000165025,ENSG00000165025_at,1,exact_symbol
+582,CASK,,calcium/calmodulin-dependent serine protein kinase (MAGUK family),1,1,8573,ENSG00000147044,ENSG00000147044_at,1,exact_symbol
+583,NCOA3,,nuclear receptor coactivator 3,1,1,8202,ENSG00000124151,ENSG00000124151_at,1,exact_symbol
+584,PSMD9,,"proteasome 26S subunit, non-ATPase 9",1,1,5715.0,ENSG00000110801,,0,absent_from_toxicoset
+585,PROS1,,protein S (alpha),1,1,5627,ENSG00000184500,ENSG00000184500_at,1,exact_symbol
+586,CASC3,,cancer susceptibility candidate 3,1,1,22794,ENSG00000108349,ENSG00000108349_at,1,exact_symbol
+587,MUC1,,"mucin 1, cell surface associated",1,1,4582,ENSG00000185499,ENSG00000185499_at,1,exact_symbol
+588,ST7,,suppression of tumorigenicity 7,1,1,7982,ENSG00000004866,ENSG00000004866_at,1,exact_symbol
+589,NVL,,nuclear VCP-like,1,1,4931,ENSG00000143748,ENSG00000143748_at,1,exact_symbol
+590,MEF2C,,myocyte enhancer factor 2C,1,1,4208,ENSG00000081189,ENSG00000081189_at,1,exact_symbol
+591,CHP1,,calcineurin like EF-hand protein 1,1,1,11261,ENSG00000187446,ENSG00000187446_at,1,exact_symbol
+592,HMGA2,,high mobility group AT-hook 2,1,1,8091,ENSG00000149948,ENSG00000149948_at,1,exact_symbol
+593,CASP2,,caspase 2,1,1,835,ENSG00000106144,ENSG00000106144_at,1,exact_symbol
+594,LSR,,lipolysis stimulated lipoprotein receptor,1,1,51599,ENSG00000105699,ENSG00000105699_at,1,exact_symbol
+595,MALT1,,MALT1 paracaspase,1,1,10892,ENSG00000172175,ENSG00000172175_at,1,exact_symbol
+596,TBPL1,,TATA-box binding protein like 1,1,1,9519,ENSG00000028839,ENSG00000028839_at,1,exact_symbol
+597,CTNND1,,catenin delta 1,1,1,1500,ENSG00000198561,ENSG00000198561_at,1,exact_symbol
+598,CIAPIN1,,cytokine induced apoptosis inhibitor 1,1,1,57019,ENSG00000005194,ENSG00000005194_at,1,exact_symbol
+599,BAX,,BCL2-associated X protein,1,1,581,ENSG00000087088,ENSG00000087088_at,1,exact_symbol
+600,PPARG,,peroxisome proliferator activated receptor gamma,1,1,5468,ENSG00000132170,ENSG00000132170_at,1,exact_symbol
+601,SPTAN1,,"spectrin alpha, non-erythrocytic 1",1,1,6709,ENSG00000197694,ENSG00000197694_at,1,exact_symbol
+602,EIF4G1,,"eukaryotic translation initiation factor 4 gamma, 1",1,1,1981,ENSG00000114867,ENSG00000114867_at,1,exact_symbol
+603,VAT1,,vesicle amine transport 1,1,1,10493,ENSG00000108828,ENSG00000108828_at,1,exact_symbol
+604,MACF1,,microtubule-actin crosslinking factor 1,1,1,23499,ENSG00000127603,ENSG00000127603_at,1,exact_symbol
+605,PARP1,,poly(ADP-ribose) polymerase 1,1,1,142,ENSG00000143799,ENSG00000143799_at,1,exact_symbol
+606,FDFT1,,farnesyl-diphosphate farnesyltransferase 1,1,1,2222,ENSG00000079459,ENSG00000079459_at,1,exact_symbol
+607,HSPA8,,heat shock protein family A (Hsp70) member 8,1,1,3312,ENSG00000109971,ENSG00000109971_at,1,exact_symbol
+608,PDLIM1,,PDZ and LIM domain 1,1,1,9124,ENSG00000107438,ENSG00000107438_at,1,exact_symbol
+609,EIF5,,eukaryotic translation initiation factor 5,1,1,1983,ENSG00000100664,ENSG00000100664_at,1,exact_symbol
+610,CCND1,,cyclin D1,1,1,595,ENSG00000110092,ENSG00000110092_at,1,exact_symbol
+611,TMCO1,,transmembrane and coiled-coil domains 1,1,1,54499,ENSG00000143183,ENSG00000143183_at,1,exact_symbol
+612,OXA1L,,oxidase (cytochrome c) assembly 1-like,1,1,5018,ENSG00000155463,ENSG00000155463_at,1,exact_symbol
+613,CDC42,,cell division cycle 42,1,1,998,ENSG00000070831,ENSG00000070831_at,1,exact_symbol
+614,TSC22D3,,TSC22 domain family member 3,1,1,1831,ENSG00000157514,ENSG00000157514_at,1,exact_symbol
+615,PTK2,,protein tyrosine kinase 2,1,1,5747,ENSG00000169398,ENSG00000169398_at,1,exact_symbol
+616,ADH5,,"alcohol dehydrogenase 5 (class III), chi polypeptide",1,1,128,ENSG00000197894,ENSG00000197894_at,1,exact_symbol
+617,REEP5,,receptor accessory protein 5,1,1,7905,ENSG00000129625,ENSG00000129625_at,1,exact_symbol
+618,DUSP6,,dual specificity phosphatase 6,1,1,1848,ENSG00000139318,ENSG00000139318_at,1,exact_symbol
+619,HLA-DRA,,"major histocompatibility complex, class II, DR alpha",1,1,3122,ENSG00000204287,ENSG00000204287_at,1,exact_symbol
+620,ATP6V1D,,"ATPase, H+ transporting, lysosomal 34kDa, V1 subunit D",1,1,51382,ENSG00000100554,ENSG00000100554_at,1,exact_symbol
+621,CYCS,,"cytochrome c, somatic",1,1,54205,ENSG00000172115,ENSG00000172115_at,1,exact_symbol
+622,CAST,,calpastatin,1,1,831,ENSG00000153113,ENSG00000153113_at,1,exact_symbol
+623,LGALS8,,"lectin, galactoside-binding, soluble, 8",1,1,3964,ENSG00000116977,ENSG00000116977_at,1,exact_symbol
+624,BECN1,,"beclin 1, autophagy related",1,1,8678,ENSG00000126581,ENSG00000126581_at,1,exact_symbol
+625,ALDH7A1,,aldehyde dehydrogenase 7 family member A1,1,1,501,ENSG00000164904,ENSG00000164904_at,1,exact_symbol
+626,STAT3,,signal transducer and activator of transcription 3 (acute-phase response factor),1,1,6774,ENSG00000168610,ENSG00000168610_at,1,exact_symbol
+627,DNAJB6,,DnaJ heat shock protein family (Hsp40) member B6,1,1,10049,ENSG00000105993,ENSG00000105993_at,1,exact_symbol
+628,COPS7A,,COP9 signalosome subunit 7A,1,1,50813,ENSG00000111652,ENSG00000111652_at,1,exact_symbol
+629,PSMB8,,proteasome subunit beta 8,1,1,5696,ENSG00000204264,ENSG00000204264_at,1,exact_symbol
+630,XPNPEP1,,"X-prolyl aminopeptidase (aminopeptidase P) 1, soluble",1,1,7511,ENSG00000108039,ENSG00000108039_at,1,exact_symbol
+631,RALGDS,,ral guanine nucleotide dissociation stimulator,1,1,5900,ENSG00000160271,ENSG00000160271_at,1,exact_symbol
+632,CORO1A,,coronin 1A,1,1,11151,ENSG00000102879,ENSG00000102879_at,1,exact_symbol
+633,GLOD4,,glyoxalase domain containing 4,1,1,51031,ENSG00000167699,ENSG00000167699_at,1,exact_symbol
+634,DLD,,dihydrolipoamide dehydrogenase,1,1,1738,ENSG00000091140,ENSG00000091140_at,1,exact_symbol
+635,IFRD2,,interferon-related developmental regulator 2,1,1,7866,ENSG00000214706,ENSG00000214706_at,1,exact_symbol
+636,TSPAN6,,tetraspanin 6,1,1,7105,ENSG00000000003,ENSG00000000003_at,1,exact_symbol
+637,CDKN1B,,"cyclin-dependent kinase inhibitor 1B (p27, Kip1)",1,1,1027,ENSG00000111276,ENSG00000111276_at,1,exact_symbol
+638,PRPF4,,pre-mRNA processing factor 4,1,1,9128,ENSG00000136875,ENSG00000136875_at,1,exact_symbol
+639,CYB561,,cytochrome b561,1,1,1534,ENSG00000008283,ENSG00000008283_at,1,exact_symbol
+640,MAN2B1,,mannosidase alpha class 2B member 1,1,1,4125.0,ENSG00000104774,,0,absent_from_toxicoset
+641,MBOAT7,,membrane bound O-acyltransferase domain containing 7,1,1,79143,ENSG00000125505,ENSG00000125505_at,1,exact_symbol
+642,FOS,,FBJ murine osteosarcoma viral oncogene homolog,1,1,2353,ENSG00000170345,ENSG00000170345_at,1,exact_symbol
+643,TUBB6,,tubulin beta 6 class V,1,1,84617,ENSG00000176014,ENSG00000176014_at,1,exact_symbol
+644,CBR1,,carbonyl reductase 1,1,1,873,ENSG00000159228,ENSG00000159228_at,1,exact_symbol
+645,MFSD10,,major facilitator superfamily domain containing 10,1,1,10227,ENSG00000109736,ENSG00000109736_at,1,exact_symbol
+646,SORBS3,,sorbin and SH3 domain containing 3,1,1,10174,ENSG00000120896,ENSG00000120896_at,1,exact_symbol
+647,SMC3,,structural maintenance of chromosomes 3,1,1,9126,ENSG00000108055,ENSG00000108055_at,1,exact_symbol
+648,SFN,,stratifin,1,1,2810,ENSG00000175793,ENSG00000175793_at,1,exact_symbol
+649,NR2F6,,nuclear receptor subfamily 2 group F member 6,1,1,2063,ENSG00000160113,ENSG00000160113_at,1,exact_symbol
+650,TSPAN4,,tetraspanin 4,1,1,7106,ENSG00000214063,ENSG00000214063_at,1,exact_symbol
+651,GADD45B,,growth arrest and DNA damage inducible beta,1,1,4616,ENSG00000099860,ENSG00000099860_at,1,exact_symbol
+652,PSIP1,,PC4 and SFRS1 interacting protein 1,1,1,11168,ENSG00000164985,ENSG00000164985_at,1,exact_symbol
+653,IKBKB,,"inhibitor of kappa light polypeptide gene enhancer in B-cells, kinase beta",1,1,3551,ENSG00000104365,ENSG00000104365_at,1,exact_symbol
+654,BAD,,BCL2 associated agonist of cell death,1,1,572,ENSG00000002330,ENSG00000002330_at,1,exact_symbol
+655,STXBP2,,syntaxin binding protein 2,1,1,6813,ENSG00000076944,ENSG00000076944_at,1,exact_symbol
+656,ABCC5,,ATP binding cassette subfamily C member 5,1,1,10057,ENSG00000114770,ENSG00000114770_at,1,exact_symbol
+657,KIF2C,,kinesin family member 2C,1,1,11004,ENSG00000142945,ENSG00000142945_at,1,exact_symbol
+658,GRB10,,growth factor receptor bound protein 10,1,1,2887,ENSG00000106070,ENSG00000106070_at,1,exact_symbol
+659,ARHGEF2,,Rho/Rac guanine nucleotide exchange factor 2,1,1,9181,ENSG00000116584,ENSG00000116584_at,1,exact_symbol
+660,AURKB,,aurora kinase B,1,1,9212,ENSG00000178999,ENSG00000178999_at,1,exact_symbol
+661,MKNK1,,MAP kinase interacting serine/threonine kinase 1,1,1,8569,ENSG00000079277,ENSG00000079277_at,1,exact_symbol
+662,RPA3,,replication protein A3,1,1,6119,ENSG00000106399,ENSG00000106399_at,1,exact_symbol
+663,RAB27A,,"RAB27A, member RAS oncogene family",1,1,5873,ENSG00000069974,ENSG00000069974_at,1,exact_symbol
+664,HDGFRP3,,"hepatoma-derived growth factor, related protein 3",1,1,,,,0,absent_from_toxicoset
+665,GSTZ1,,glutathione S-transferase zeta 1,1,1,2954,ENSG00000100577,ENSG00000100577_at,1,exact_symbol
+666,RRS1,,ribosome biogenesis regulator homolog,1,1,23212,ENSG00000179041,ENSG00000179041_at,1,exact_symbol
+667,EED,,embryonic ectoderm development,1,1,8726,ENSG00000074266,ENSG00000074266_at,1,exact_symbol
+668,GNAI1,,"guanine nucleotide binding protein (G protein), alpha inhibiting activity polypeptide 1",1,1,2770,ENSG00000127955,ENSG00000127955_at,1,exact_symbol
+669,PRUNE,PRUNE1,prune exopolyphosphatase,1,1,58497.0,ENSG00000143363,ENSG00000143363_at,1,hgnc_rename
+670,EPHB2,,EPH receptor B2,1,1,2048,ENSG00000133216,ENSG00000133216_at,1,exact_symbol
+671,GATA3,,GATA binding protein 3,1,1,2625,ENSG00000107485,ENSG00000107485_at,1,exact_symbol
+672,ACAT2,,acetyl-CoA acetyltransferase 2,1,1,39,ENSG00000120437,ENSG00000120437_at,1,exact_symbol
+673,PAK1,,p21 protein (Cdc42/Rac)-activated kinase 1,1,1,5058,ENSG00000149269,ENSG00000149269_at,1,exact_symbol
+674,CETN3,,centrin 3,1,1,1070,ENSG00000153140,ENSG00000153140_at,1,exact_symbol
+675,CBLB,,"Cbl proto-oncogene B, E3 ubiquitin protein ligase",1,1,868,ENSG00000114423,ENSG00000114423_at,1,exact_symbol
+676,GATA2,,GATA binding protein 2,1,1,2624,ENSG00000179348,ENSG00000179348_at,1,exact_symbol
+677,TGFB3,,transforming growth factor beta 3,1,1,7043,ENSG00000119699,ENSG00000119699_at,1,exact_symbol
+678,CXCL2,,chemokine (C-X-C motif) ligand 2,1,1,2920,ENSG00000081041,ENSG00000081041_at,1,exact_symbol
+679,HIST1H2BK,H2BC12,"histone cluster 1, H2bk",1,1,85236.0,ENSG00000197903,,0,absent_from_toxicoset
+680,ANXA7,,annexin A7,1,1,310,ENSG00000138279,ENSG00000138279_at,1,exact_symbol
+681,SPP1,,secreted phosphoprotein 1,1,1,6696,ENSG00000118785,ENSG00000118785_at,1,exact_symbol
+682,PUF60,,poly(U) binding splicing factor 60KDa,1,1,22827,ENSG00000179950,ENSG00000179950_at,1,exact_symbol
+683,CFLAR,,CASP8 and FADD like apoptosis regulator,1,1,8837,ENSG00000003402,ENSG00000003402_at,1,exact_symbol
+684,PRKCQ,,protein kinase C theta,1,1,5588,ENSG00000065675,ENSG00000065675_at,1,exact_symbol
+685,MAPK13,,mitogen-activated protein kinase 13,1,1,5603,ENSG00000156711,ENSG00000156711_at,1,exact_symbol
+686,FYN,,"FYN proto-oncogene, Src family tyrosine kinase",1,1,2534,ENSG00000010810,ENSG00000010810_at,1,exact_symbol
+687,RPL39L,,ribosomal protein L39 like,1,1,116832,ENSG00000163923,ENSG00000163923_at,1,exact_symbol
+688,PLA2G4A,,phospholipase A2 group IVA,1,1,5321,ENSG00000116711,ENSG00000116711_at,1,exact_symbol
+689,DYRK3,,dual specificity tyrosine-(Y)-phosphorylation regulated kinase 3,1,1,8444,ENSG00000143479,ENSG00000143479_at,1,exact_symbol
+690,ME2,,"malic enzyme 2, NAD(+)-dependent, mitochondrial",1,1,4200,ENSG00000082212,ENSG00000082212_at,1,exact_symbol
+691,ACLY,,ATP citrate lyase,1,1,47,ENSG00000131473,ENSG00000131473_at,1,exact_symbol
+692,CHEK2,,checkpoint kinase 2,1,1,11200.0,ENSG00000183765,,0,absent_from_toxicoset
+693,GPER1,,G protein-coupled estrogen receptor 1,1,1,2852,ENSG00000164850,ENSG00000164850_at,1,exact_symbol
+694,HMG20B,,high mobility group 20B,1,1,10362,ENSG00000064961,ENSG00000064961_at,1,exact_symbol
+695,LYN,,"LYN proto-oncogene, Src family tyrosine kinase",1,1,4067,ENSG00000254087,ENSG00000254087_at,1,exact_symbol
+696,GRB7,,growth factor receptor bound protein 7,1,1,2886,ENSG00000141738,ENSG00000141738_at,1,exact_symbol
+697,DHRS7,,dehydrogenase/reductase (SDR family) member 7,1,1,51635,ENSG00000100612,ENSG00000100612_at,1,exact_symbol
+698,TPM1,,tropomyosin 1 (alpha),1,1,7168,ENSG00000140416,ENSG00000140416_at,1,exact_symbol
+699,HSPA4,,heat shock protein family A (Hsp70) member 4,1,1,3308,ENSG00000170606,ENSG00000170606_at,1,exact_symbol
+700,MLLT11,,"myeloid/lymphoid or mixed-lineage leukemia; translocated to, 11",1,1,10962,ENSG00000213190,ENSG00000213190_at,1,exact_symbol
+701,CDK7,,cyclin-dependent kinase 7,1,1,1022,ENSG00000134058,ENSG00000134058_at,1,exact_symbol
+702,RAE1,,ribonucleic acid export 1,1,1,8480,ENSG00000101146,ENSG00000101146_at,1,exact_symbol
+703,BMP4,,bone morphogenetic protein 4,1,1,652,ENSG00000125378,ENSG00000125378_at,1,exact_symbol
+704,BDH1,,"3-hydroxybutyrate dehydrogenase, type 1",1,1,622,ENSG00000161267,ENSG00000161267_at,1,exact_symbol
+705,BID,,BH3 interacting domain death agonist,1,1,637,ENSG00000015475,ENSG00000015475_at,1,exact_symbol
+706,BLVRA,,biliverdin reductase A,1,1,644,ENSG00000106605,ENSG00000106605_at,1,exact_symbol
+707,LSM5,,"LSM5 homolog, U6 small nuclear RNA and mRNA degradation associated",1,1,23658,ENSG00000106355,ENSG00000106355_at,1,exact_symbol
+708,TXNDC9,,thioredoxin domain containing 9,1,1,10190,ENSG00000115514,ENSG00000115514_at,1,exact_symbol
+709,MTA1,,metastasis associated 1,1,1,9112,ENSG00000182979,ENSG00000182979_at,1,exact_symbol
+710,CXCR4,,chemokine (C-X-C motif) receptor 4,1,1,7852,ENSG00000121966,ENSG00000121966_at,1,exact_symbol
+711,COL4A1,,collagen type IV alpha 1,1,1,1282,ENSG00000187498,ENSG00000187498_at,1,exact_symbol
+712,RNF167,,ring finger protein 167,1,1,26001,ENSG00000108523,ENSG00000108523_at,1,exact_symbol
+713,WIPF2,,WAS/WASL interacting protein family member 2,1,1,147179,ENSG00000171475,ENSG00000171475_at,1,exact_symbol
+714,TBC1D9B,,TBC1 domain family member 9B,1,1,23061,ENSG00000197226,ENSG00000197226_at,1,exact_symbol
+715,ADGRG1,,adhesion G protein-coupled receptor G1,1,1,9289,ENSG00000205336,ENSG00000205336_at,1,exact_symbol
+716,HN1L,JPT2,hematological and neurological expressed 1-like,1,1,90861.0,ENSG00000206053,ENSG00000206053_at,1,hgnc_rename
+717,ZMIZ1,,"zinc finger, MIZ-type containing 1",1,1,57178,ENSG00000108175,ENSG00000108175_at,1,exact_symbol
+718,PDS5A,,PDS5 cohesin associated factor A,1,1,23244,ENSG00000121892,ENSG00000121892_at,1,exact_symbol
+719,IGFBP3,,insulin like growth factor binding protein 3,1,1,3486,ENSG00000146674,ENSG00000146674_at,1,exact_symbol
+720,XPO7,,exportin 7,1,1,23039,ENSG00000130227,ENSG00000130227_at,1,exact_symbol
+721,CRKL,,v-crk avian sarcoma virus CT10 oncogene homolog-like,1,1,1399,ENSG00000099942,ENSG00000099942_at,1,exact_symbol
+722,COG4,,component of oligomeric golgi complex 4,1,1,25839,ENSG00000103051,ENSG00000103051_at,1,exact_symbol
+723,H2AFV,H2AZ2,H2A histone family member V,1,1,94239.0,ENSG00000105968,ENSG00000105968_at,1,hgnc_rename
+724,FBXO21,,F-box protein 21,1,1,23014,ENSG00000135108,ENSG00000135108_at,1,exact_symbol
+725,ATP2C1,,"ATPase, Ca++ transporting, type 2C, member 1",1,1,27032,ENSG00000017260,ENSG00000017260_at,1,exact_symbol
+726,TMEM97,,transmembrane protein 97,1,1,27346,ENSG00000109084,ENSG00000109084_at,1,exact_symbol
+727,SUZ12,,SUZ12 polycomb repressive complex 2 subunit,1,1,23512,ENSG00000178691,ENSG00000178691_at,1,exact_symbol
+728,TXLNA,,taxilin alpha,1,1,200081,ENSG00000084652,ENSG00000084652_at,1,exact_symbol
+729,TFDP1,,transcription factor Dp-1,1,1,7027,ENSG00000198176,ENSG00000198176_at,1,exact_symbol
+730,VGLL4,,vestigial like family member 4,1,1,9686,ENSG00000144560,ENSG00000144560_at,1,exact_symbol
+731,UBE3B,,ubiquitin protein ligase E3B,1,1,89910,ENSG00000151148,ENSG00000151148_at,1,exact_symbol
+732,KIF1BP,KIFBP,KIF1 binding protein,1,1,26128.0,ENSG00000198954,ENSG00000198954_at,1,hgnc_rename
+733,SPRED2,,"sprouty-related, EVH1 domain containing 2",1,1,200734,ENSG00000198369,ENSG00000198369_at,1,exact_symbol
+734,KAT6B,,K(lysine) acetyltransferase 6B,1,1,23522,ENSG00000156650,ENSG00000156650_at,1,exact_symbol
+735,GPATCH8,,G-patch domain containing 8,1,1,23131,ENSG00000186566,ENSG00000186566_at,1,exact_symbol
+736,ADO,,2-aminoethanethiol (cysteamine) dioxygenase,1,1,84890,ENSG00000181915,ENSG00000181915_at,1,exact_symbol
+737,ATP11B,,"ATPase, class VI, type 11B",1,1,23200,ENSG00000058063,ENSG00000058063_at,1,exact_symbol
+738,ZNF451,,zinc finger protein 451,1,1,26036,ENSG00000112200,ENSG00000112200_at,1,exact_symbol
+739,RBM34,,RNA binding motif protein 34,1,1,23029.0,ENSG00000188739,,0,absent_from_toxicoset
+740,ARID5B,,AT-rich interaction domain 5B,1,1,84159,ENSG00000150347,ENSG00000150347_at,1,exact_symbol
+741,CHN1,,chimerin 1,1,1,1123,ENSG00000128656,ENSG00000128656_at,1,exact_symbol
+742,MAPK1IP1L,,mitogen-activated protein kinase 1 interacting protein 1-like,1,1,93487,ENSG00000168175,ENSG00000168175_at,1,exact_symbol
+743,DHX29,,DEAH-box helicase 29,1,1,54505,ENSG00000067248,ENSG00000067248_at,1,exact_symbol
+744,JADE2,,jade family PHD finger 2,1,1,23338,ENSG00000043143,ENSG00000043143_at,1,exact_symbol
+745,TIPARP,,TCDD-inducible poly(ADP-ribose) polymerase,1,1,25976,ENSG00000163659,ENSG00000163659_at,1,exact_symbol
+746,KDM3A,,lysine (K)-specific demethylase 3A,1,1,55818,ENSG00000115548,ENSG00000115548_at,1,exact_symbol
+747,PCCB,,propionyl-CoA carboxylase beta subunit,1,1,5096,ENSG00000114054,ENSG00000114054_at,1,exact_symbol
+748,PLEKHM1,,pleckstrin homology and RUN domain containing M1,1,1,9842,ENSG00000225190,ENSG00000225190_at,1,exact_symbol
+749,JMJD6,,jumonji domain containing 6,1,1,23210,ENSG00000070495,ENSG00000070495_at,1,exact_symbol
+750,PIK3R4,,phosphoinositide-3-kinase regulatory subunit 4,1,1,30849,ENSG00000196455,ENSG00000196455_at,1,exact_symbol
+751,CAMSAP2,,calmodulin regulated spectrin associated protein family member 2,1,1,23271,ENSG00000118200,ENSG00000118200_at,1,exact_symbol
+752,KIAA1033,WASHC4,KIAA1033,1,1,23325.0,ENSG00000136051,ENSG00000136051_at,1,hgnc_rename
+753,SLC1A4,,"solute carrier family 1 (glutamate/neutral amino acid transporter), member 4",1,1,6509,ENSG00000115902,ENSG00000115902_at,1,exact_symbol
+754,ASCC3,,activating signal cointegrator 1 complex subunit 3,1,1,10973,ENSG00000112249,ENSG00000112249_at,1,exact_symbol
+755,SLC25A46,,solute carrier family 25 member 46,1,1,91137,ENSG00000164209,ENSG00000164209_at,1,exact_symbol
+756,RRP1B,,ribosomal RNA processing 1B,1,1,23076,ENSG00000160208,ENSG00000160208_at,1,exact_symbol
+757,AXIN1,,axin 1,1,1,8312,ENSG00000103126,ENSG00000103126_at,1,exact_symbol
+758,DCUN1D4,,defective in cullin neddylation 1 domain containing 4,1,1,23142,ENSG00000109184,ENSG00000109184_at,1,exact_symbol
+759,MAPKAPK5,,mitogen-activated protein kinase-activated protein kinase 5,1,1,8550,ENSG00000089022,ENSG00000089022_at,1,exact_symbol
+760,C2CD2,,C2 calcium-dependent domain containing 2,1,1,25966,ENSG00000157617,ENSG00000157617_at,1,exact_symbol
+761,WDR7,,WD repeat domain 7,1,1,23335,ENSG00000091157,ENSG00000091157_at,1,exact_symbol
+762,SUPV3L1,,Suv3 like RNA helicase,1,1,6832,ENSG00000156502,ENSG00000156502_at,1,exact_symbol
+763,CDK19,,cyclin-dependent kinase 19,1,1,23097,ENSG00000155111,ENSG00000155111_at,1,exact_symbol
+764,THAP11,,THAP domain containing 11,1,1,57215,ENSG00000168286,ENSG00000168286_at,1,exact_symbol
+765,C2CD5,,C2 calcium-dependent domain containing 5,1,1,9847,ENSG00000111731,ENSG00000111731_at,1,exact_symbol
+766,POLR2I,,"polymerase (RNA) II (DNA directed) polypeptide I, 14.5kDa",1,1,5438,ENSG00000105258,ENSG00000105258_at,1,exact_symbol
+767,RFNG,,RFNG O-fucosylpeptide 3-beta-N-acetylglucosaminyltransferase,1,1,5986,ENSG00000169733,ENSG00000169733_at,1,exact_symbol
+768,RPIA,,ribose 5-phosphate isomerase A,1,1,22934,ENSG00000153574,ENSG00000153574_at,1,exact_symbol
+769,TLK2,,tousled like kinase 2,1,1,11011,ENSG00000146872,ENSG00000146872_at,1,exact_symbol
+770,TIAM1,,T-cell lymphoma invasion and metastasis 1,1,1,7074,ENSG00000156299,ENSG00000156299_at,1,exact_symbol
+771,HOXA10,,homeobox A10,1,1,3206.0,ENSG00000253293,,0,absent_from_toxicoset
+772,COG7,,component of oligomeric golgi complex 7,1,1,91949,ENSG00000168434,ENSG00000168434_at,1,exact_symbol
+773,TICAM1,,toll like receptor adaptor molecule 1,1,1,148022,ENSG00000127666,ENSG00000127666_at,1,exact_symbol
+774,KLHL9,,kelch like family member 9,1,1,55958,ENSG00000198642,ENSG00000198642_at,1,exact_symbol
+775,SNX13,,sorting nexin 13,1,1,23161,ENSG00000071189,ENSG00000071189_at,1,exact_symbol
+776,SRC,,"SRC proto-oncogene, non-receptor tyrosine kinase",1,1,6714,ENSG00000197122,ENSG00000197122_at,1,exact_symbol
+777,GDPD5,,glycerophosphodiester phosphodiesterase domain containing 5,1,1,81544,ENSG00000158555,ENSG00000158555_at,1,exact_symbol
+778,PLCB3,,phospholipase C beta 3,1,1,5331,ENSG00000149782,ENSG00000149782_at,1,exact_symbol
+779,TBX2,,T-box 2,1,1,6909,ENSG00000121068,ENSG00000121068_at,1,exact_symbol
+780,APBB2,,amyloid beta precursor protein binding family B member 2,1,1,323,ENSG00000163697,ENSG00000163697_at,1,exact_symbol
+781,FCHO1,,FCH domain only 1,1,1,23149,ENSG00000130475,ENSG00000130475_at,1,exact_symbol
+782,FAM69A,DIPK1A,family with sequence similarity 69 member A,1,1,388650.0,ENSG00000154511,ENSG00000154511_at,1,hgnc_rename
+783,ASAH1,,N-acylsphingosine amidohydrolase (acid ceramidase) 1,1,1,427,ENSG00000104763,ENSG00000104763_at,1,exact_symbol
+784,SMARCA4,,"SWI/SNF related, matrix associated, actin dependent regulator of chromatin, subfamily a, member 4",1,1,6597,ENSG00000127616,ENSG00000127616_at,1,exact_symbol
+785,SOX2,,SRY-box 2,1,1,6657.0,ENSG00000181449,,0,absent_from_toxicoset
+786,HOXA5,,homeobox A5,1,1,3202.0,ENSG00000106004,,0,absent_from_toxicoset
+787,TMEM110,STIMATE,transmembrane protein 110,1,1,375346.0,ENSG00000213533,,0,absent_from_toxicoset
+788,ATP5S,DMAC2L,"ATP synthase, H+ transporting, mitochondrial Fo complex subunit s (factor B)",1,1,27109.0,ENSG00000125375,ENSG00000125375_at,1,hgnc_rename
+789,TBC1D31,,TBC1 domain family member 31,1,1,93594,ENSG00000156787,ENSG00000156787_at,1,exact_symbol
+790,NFKBIB,,"nuclear factor of kappa light polypeptide gene enhancer in B-cells inhibitor, beta",1,1,4793,ENSG00000104825,ENSG00000104825_at,1,exact_symbol
+791,CTTN,,cortactin,1,1,2017,ENSG00000085733,ENSG00000085733_at,1,exact_symbol
+792,PARP2,,poly(ADP-ribose) polymerase 2,1,1,10038,ENSG00000129484,ENSG00000129484_at,1,exact_symbol
+793,AKR7A2,,"aldo-keto reductase family 7, member A2",1,1,8574,ENSG00000053371,ENSG00000053371_at,1,exact_symbol
+794,ACAA1,,acetyl-CoA acyltransferase 1,1,1,30,ENSG00000060971,ENSG00000060971_at,1,exact_symbol
+795,SPDEF,,SAM pointed domain containing ETS transcription factor,1,1,25803,ENSG00000124664,ENSG00000124664_at,1,exact_symbol
+796,RALA,,v-ral simian leukemia viral oncogene homolog A (ras related),1,1,5898,ENSG00000006451,ENSG00000006451_at,1,exact_symbol
+797,ETS1,,v-ets avian erythroblastosis virus E26 oncogene homolog 1,1,1,2113,ENSG00000134954,ENSG00000134954_at,1,exact_symbol
+798,CCNB1,,cyclin B1,1,1,891,ENSG00000134057,ENSG00000134057_at,1,exact_symbol
+799,ZNF131,,zinc finger protein 131,1,1,7690,ENSG00000172262,ENSG00000172262_at,1,exact_symbol
+800,FEZ2,,fasciculation and elongation protein zeta 2,1,1,9637,ENSG00000171055,ENSG00000171055_at,1,exact_symbol
+801,NSDHL,,NAD(P) dependent steroid dehydrogenase-like,1,1,50814,ENSG00000147383,ENSG00000147383_at,1,exact_symbol
+802,DNM1,,dynamin 1,1,1,1759,ENSG00000106976,ENSG00000106976_at,1,exact_symbol
+803,UBQLN2,,ubiquilin 2,1,1,29978,ENSG00000188021,ENSG00000188021_at,1,exact_symbol
+804,MAST2,,microtubule associated serine/threonine kinase 2,1,1,23139,ENSG00000086015,ENSG00000086015_at,1,exact_symbol
+805,TRIM2,,tripartite motif containing 2,1,1,23321,ENSG00000109654,ENSG00000109654_at,1,exact_symbol
+806,IGHMBP2,,immunoglobulin mu binding protein 2,1,1,3508,ENSG00000132740,ENSG00000132740_at,1,exact_symbol
+807,NR3C1,,nuclear receptor subfamily 3 group C member 1,1,1,2908,ENSG00000113580,ENSG00000113580_at,1,exact_symbol
+808,PPP1R13B,,protein phosphatase 1 regulatory subunit 13B,1,1,23368,ENSG00000088808,ENSG00000088808_at,1,exact_symbol
+809,CCL2,,chemokine (C-C motif) ligand 2,1,1,6347,ENSG00000108691,ENSG00000108691_at,1,exact_symbol
+810,ERBB2,,erb-b2 receptor tyrosine kinase 2,1,1,2064,ENSG00000141736,ENSG00000141736_at,1,exact_symbol
+811,RRP12,,ribosomal RNA processing 12 homolog,1,1,23223,ENSG00000052749,ENSG00000052749_at,1,exact_symbol
+812,HOMER2,,homer scaffolding protein 2,1,1,9455,ENSG00000103942,ENSG00000103942_at,1,exact_symbol
+813,VDAC1,,voltage dependent anion channel 1,1,1,7416.0,ENSG00000213585,,0,absent_from_toxicoset
+814,HERPUD1,,"homocysteine-inducible, endoplasmic reticulum stress-inducible, ubiquitin-like domain member 1",1,1,9709,ENSG00000051108,ENSG00000051108_at,1,exact_symbol
+815,GAPDH,,glyceraldehyde-3-phosphate dehydrogenase,1,1,2597,ENSG00000111640,ENSG00000111640_at,1,exact_symbol
+816,HLA-DMA,,"major histocompatibility complex, class II, DM alpha",1,1,3108.0,ENSG00000204257,,0,absent_from_toxicoset
+817,IDE,,insulin degrading enzyme,1,1,3416,ENSG00000119912,ENSG00000119912_at,1,exact_symbol
+818,NGRN,,"neugrin, neurite outgrowth associated",1,1,51335.0,ENSG00000182768,,0,absent_from_toxicoset
+819,CNDP2,,CNDP dipeptidase 2 (metallopeptidase M20 family),1,1,55748,ENSG00000133313,ENSG00000133313_at,1,exact_symbol
+820,TM9SF3,,transmembrane 9 superfamily member 3,1,1,56889,ENSG00000077147,ENSG00000077147_at,1,exact_symbol
+821,ADI1,,acireductone dioxygenase 1,1,1,55256,ENSG00000182551,ENSG00000182551_at,1,exact_symbol
+822,RAB31,,"RAB31, member RAS oncogene family",1,1,11031,ENSG00000168461,ENSG00000168461_at,1,exact_symbol
+823,TMEM50A,,transmembrane protein 50A,1,1,23585,ENSG00000183726,ENSG00000183726_at,1,exact_symbol
+824,HACD3,,3-hydroxyacyl-CoA dehydratase 3,1,1,51495,ENSG00000074696,ENSG00000074696_at,1,exact_symbol
+825,YKT6,,YKT6 v-SNARE homolog (S. cerevisiae),1,1,10652,ENSG00000106636,ENSG00000106636_at,1,exact_symbol
+826,SNX6,,sorting nexin 6,1,1,58533,ENSG00000129515,ENSG00000129515_at,1,exact_symbol
+827,BZW2,,basic leucine zipper and W2 domains 2,1,1,28969,ENSG00000136261,ENSG00000136261_at,1,exact_symbol
+828,UBE2J1,,"ubiquitin conjugating enzyme E2, J1",1,1,51465,ENSG00000198833,ENSG00000198833_at,1,exact_symbol
+829,EVL,,Enah/Vasp-like,1,1,51466,ENSG00000196405,ENSG00000196405_at,1,exact_symbol
+830,BACE2,,beta-site APP-cleaving enzyme 2,1,1,25825,ENSG00000182240,ENSG00000182240_at,1,exact_symbol
+831,MIF,,macrophage migration inhibitory factor (glycosylation-inhibiting factor),1,1,4282.0,ENSG00000240972,,0,absent_from_toxicoset
+832,PIH1D1,,PIH1 domain containing 1,1,1,55011,ENSG00000104872,ENSG00000104872_at,1,exact_symbol
+833,CAB39,,calcium binding protein 39,1,1,51719,ENSG00000135932,ENSG00000135932_at,1,exact_symbol
+834,IARS2,,"isoleucyl-tRNA synthetase 2, mitochondrial",1,1,55699,ENSG00000067704,ENSG00000067704_at,1,exact_symbol
+835,DSG2,,desmoglein 2,1,1,1829,ENSG00000046604,ENSG00000046604_at,1,exact_symbol
+836,KLHDC2,,kelch domain containing 2,1,1,23588,ENSG00000165516,ENSG00000165516_at,1,exact_symbol
+837,BAG3,,BCL2 associated athanogene 3,1,1,9531,ENSG00000151929,ENSG00000151929_at,1,exact_symbol
+838,CNPY3,,canopy FGF signaling regulator 3,1,1,10695,ENSG00000137161,ENSG00000137161_at,1,exact_symbol
+839,LAP3,,leucine aminopeptidase 3,1,1,51056,ENSG00000002549,ENSG00000002549_at,1,exact_symbol
+840,STUB1,,"STIP1 homology and U-box containing protein 1, E3 ubiquitin protein ligase",1,1,10273,ENSG00000103266,ENSG00000103266_at,1,exact_symbol
+841,NOSIP,,nitric oxide synthase interacting protein,1,1,51070,ENSG00000142546,ENSG00000142546_at,1,exact_symbol
+842,ENOPH1,,enolase-phosphatase 1,1,1,58478,ENSG00000145293,ENSG00000145293_at,1,exact_symbol
+843,HSD17B11,,hydroxysteroid (17-beta) dehydrogenase 11,1,1,51170.0,ENSG00000198189,,0,absent_from_toxicoset
+844,SQRDL,SQOR,sulfide quinone reductase-like (yeast),1,1,58472.0,ENSG00000137767,ENSG00000137767_at,1,hgnc_rename
+845,MRPS2,,mitochondrial ribosomal protein S2,1,1,51116,ENSG00000122140,ENSG00000122140_at,1,exact_symbol
+846,NUP85,,nucleoporin 85kDa,1,1,79902,ENSG00000125450,ENSG00000125450_at,1,exact_symbol
+847,FIS1,,"fission, mitochondrial 1",1,1,51024,ENSG00000214253,ENSG00000214253_at,1,exact_symbol
+848,NUSAP1,,nucleolar and spindle associated protein 1,1,1,51203.0,ENSG00000137804,,0,absent_from_toxicoset
+849,MRPS16,,mitochondrial ribosomal protein S16,1,1,51021,ENSG00000182180,ENSG00000182180_at,1,exact_symbol
+850,UFM1,,ubiquitin-fold modifier 1,1,1,51569,ENSG00000120686,ENSG00000120686_at,1,exact_symbol
+851,NT5DC2,,5'-nucleotidase domain containing 2,1,1,64943,ENSG00000168268,ENSG00000168268_at,1,exact_symbol
+852,AKAP8L,,A-kinase anchoring protein 8 like,1,1,26993,ENSG00000011243,ENSG00000011243_at,1,exact_symbol
+853,NPDC1,,"neural proliferation, differentiation and control, 1",1,1,56654.0,ENSG00000107281,,0,absent_from_toxicoset
+854,ANKRD10,,ankyrin repeat domain 10,1,1,55608,ENSG00000088448,ENSG00000088448_at,1,exact_symbol
+855,DERA,,deoxyribose-phosphate aldolase (putative),1,1,51071,ENSG00000023697,ENSG00000023697_at,1,exact_symbol
+856,TEX10,,testis expressed 10,1,1,54881,ENSG00000136891,ENSG00000136891_at,1,exact_symbol
+857,UBR7,,ubiquitin protein ligase E3 component n-recognin 7 (putative),1,1,55148,ENSG00000012963,ENSG00000012963_at,1,exact_symbol
+858,TMEM2,CEMIP2,transmembrane protein 2,1,1,23670.0,ENSG00000135048,ENSG00000135048_at,1,hgnc_rename
+859,TRIB3,,tribbles pseudokinase 3,1,1,57761,ENSG00000101255,ENSG00000101255_at,1,exact_symbol
+860,ZNF395,,zinc finger protein 395,1,1,55893,ENSG00000186918,ENSG00000186918_at,1,exact_symbol
+861,ADCK3,COQ8A,aarF domain containing kinase 3,1,1,56997.0,ENSG00000163050,ENSG00000163050_at,1,hgnc_rename
+862,ISOC1,,isochorismatase domain containing 1,1,1,51015,ENSG00000066583,ENSG00000066583_at,1,exact_symbol
+863,CCDC92,,coiled-coil domain containing 92,1,1,80212,ENSG00000119242,ENSG00000119242_at,1,exact_symbol
+864,GOLT1B,,golgi transport 1B,1,1,51026,ENSG00000111711,ENSG00000111711_at,1,exact_symbol
+865,SCAND1,,SCAN domain containing 1,1,1,51282,ENSG00000171222,ENSG00000171222_at,1,exact_symbol
+866,NR1H2,,nuclear receptor subfamily 1 group H member 2,1,1,7376,ENSG00000131408,ENSG00000131408_at,1,exact_symbol
+867,TSKU,,"tsukushi, small leucine rich proteoglycan",1,1,25987,ENSG00000182704,ENSG00000182704_at,1,exact_symbol
+868,ZDHHC6,,"zinc finger, DHHC-type containing 6",1,1,64429,ENSG00000023041,ENSG00000023041_at,1,exact_symbol
+869,PLEKHJ1,,pleckstrin homology domain containing J1,1,1,55111,ENSG00000104886,ENSG00000104886_at,1,exact_symbol
+870,PRKAG2,,protein kinase AMP-activated non-catalytic subunit gamma 2,1,1,51422,ENSG00000106617,ENSG00000106617_at,1,exact_symbol
+871,TIMM9,,translocase of inner mitochondrial membrane 9 homolog (yeast),1,1,26520,ENSG00000100575,ENSG00000100575_at,1,exact_symbol
+872,SESN1,,sestrin 1,1,1,27244,ENSG00000080546,ENSG00000080546_at,1,exact_symbol
+873,GMNN,,"geminin, DNA replication inhibitor",1,1,51053,ENSG00000112312,ENSG00000112312_at,1,exact_symbol
+874,CRELD2,,cysteine rich with EGF like domains 2,1,1,79174,ENSG00000184164,ENSG00000184164_at,1,exact_symbol
+875,NUDT9,,nudix hydrolase 9,1,1,53343,ENSG00000170502,ENSG00000170502_at,1,exact_symbol
+876,CDCA4,,cell division cycle associated 4,1,1,55038,ENSG00000170779,ENSG00000170779_at,1,exact_symbol
+877,NENF,,neudesin neurotrophic factor,1,1,29937,ENSG00000117691,ENSG00000117691_at,1,exact_symbol
+878,CERK,,ceramide kinase,1,1,64781,ENSG00000100422,ENSG00000100422_at,1,exact_symbol
+879,DNAJC15,,DnaJ heat shock protein family (Hsp40) member C15,1,1,29103,ENSG00000120675,ENSG00000120675_at,1,exact_symbol
+880,HEBP1,,heme binding protein 1,1,1,50865,ENSG00000013583,ENSG00000013583_at,1,exact_symbol
+881,DNMT3A,,DNA (cytosine-5-)-methyltransferase 3 alpha,1,1,1788,ENSG00000119772,ENSG00000119772_at,1,exact_symbol
+882,KCTD5,,potassium channel tetramerization domain containing 5,1,1,54442,ENSG00000167977,ENSG00000167977_at,1,exact_symbol
+883,ERO1A,,endoplasmic reticulum oxidoreductase alpha,1,1,30001,ENSG00000197930,ENSG00000197930_at,1,exact_symbol
+884,CD320,,CD320 molecule,1,1,51293,ENSG00000167775,ENSG00000167775_at,1,exact_symbol
+885,DHDDS,,dehydrodolichyl diphosphate synthase subunit,1,1,79947,ENSG00000117682,ENSG00000117682_at,1,exact_symbol
+886,CHMP4A,,charged multivesicular body protein 4A,1,1,29082.0,ENSG00000254505,,0,absent_from_toxicoset
+887,ABHD4,,abhydrolase domain containing 4,1,1,63874,ENSG00000100439,ENSG00000100439_at,1,exact_symbol
+888,TCTN1,,tectonic family member 1,1,1,79600,ENSG00000204852,ENSG00000204852_at,1,exact_symbol
+889,HEATR1,,HEAT repeat containing 1,1,1,55127,ENSG00000119285,ENSG00000119285_at,1,exact_symbol
+890,CISD1,,CDGSH iron sulfur domain 1,1,1,55847,ENSG00000122873,ENSG00000122873_at,1,exact_symbol
+891,SUV39H1,,suppressor of variegation 3-9 homolog 1,1,1,6839,ENSG00000101945,ENSG00000101945_at,1,exact_symbol
+892,VPS28,,vacuolar protein sorting 28 homolog (S. cerevisiae),1,1,51160,ENSG00000160948,ENSG00000160948_at,1,exact_symbol
+893,EXOSC4,,exosome component 4,1,1,54512,ENSG00000178896,ENSG00000178896_at,1,exact_symbol
+894,NARFL,CIAO3,nuclear prelamin A recognition factor-like,1,1,64428.0,ENSG00000103245,ENSG00000103245_at,1,hgnc_rename
+895,CHMP6,,charged multivesicular body protein 6,1,1,79643,ENSG00000176108,ENSG00000176108_at,1,exact_symbol
+896,PACSIN3,,protein kinase C and casein kinase substrate in neurons 3,1,1,29763,ENSG00000165912,ENSG00000165912_at,1,exact_symbol
+897,KIF20A,,kinesin family member 20A,1,1,10112,ENSG00000112984,ENSG00000112984_at,1,exact_symbol
+898,HOOK2,,hook microtubule-tethering protein 2,1,1,29911,ENSG00000095066,ENSG00000095066_at,1,exact_symbol
+899,TXNL4B,,thioredoxin like 4B,1,1,54957,ENSG00000140830,ENSG00000140830_at,1,exact_symbol
+900,VAV3,,vav guanine nucleotide exchange factor 3,1,1,10451,ENSG00000134215,ENSG00000134215_at,1,exact_symbol
+901,SLC35F2,,solute carrier family 35 member F2,1,1,54733,ENSG00000110660,ENSG00000110660_at,1,exact_symbol
+902,DUSP22,,dual specificity phosphatase 22,1,1,56940,ENSG00000112679,ENSG00000112679_at,1,exact_symbol
+903,IGF2BP2,,insulin like growth factor 2 mRNA binding protein 2,1,1,10644,ENSG00000073792,ENSG00000073792_at,1,exact_symbol
+904,PPP2R3C,,"protein phosphatase 2 regulatory subunit B'', gamma",1,1,55012,ENSG00000092020,ENSG00000092020_at,1,exact_symbol
+905,TNFRSF21,,tumor necrosis factor receptor superfamily member 21,1,1,27242,ENSG00000146072,ENSG00000146072_at,1,exact_symbol
+906,FAM57A,TLCD3A,family with sequence similarity 57 member A,1,1,79850.0,ENSG00000167695,ENSG00000167695_at,1,hgnc_rename
+907,NOTCH1,,notch 1,1,1,4851,ENSG00000148400,ENSG00000148400_at,1,exact_symbol
+908,ANO10,,anoctamin 10,1,1,55129,ENSG00000160746,ENSG00000160746_at,1,exact_symbol
+909,PNKP,,polynucleotide kinase 3'-phosphatase,1,1,11284,ENSG00000039650,ENSG00000039650_at,1,exact_symbol
+910,EDN1,,endothelin 1,1,1,1906,ENSG00000078401,ENSG00000078401_at,1,exact_symbol
+911,FASTKD5,,FAST kinase domains 5,1,1,60493.0,ENSG00000215251,,0,absent_from_toxicoset
+912,METRN,,"meteorin, glial cell differentiation regulator",1,1,79006,ENSG00000103260,ENSG00000103260_at,1,exact_symbol
+913,LAGE3,,L antigen family member 3,1,1,8270,ENSG00000196976,ENSG00000196976_at,1,exact_symbol
+914,PXMP2,,peroxisomal membrane protein 2,1,1,5827.0,ENSG00000176894,,0,absent_from_toxicoset
+915,AMDHD2,,amidohydrolase domain containing 2,1,1,51005,ENSG00000162066,ENSG00000162066_at,1,exact_symbol
+916,PRR15L,,proline rich 15 like,1,1,79170,ENSG00000167183,ENSG00000167183_at,1,exact_symbol
+917,FSD1,,fibronectin type III and SPRY domain containing 1,1,1,79187,ENSG00000105255,ENSG00000105255_at,1,exact_symbol
+918,TIMM22,,translocase of inner mitochondrial membrane 22 homolog (yeast),1,1,29928,ENSG00000177370,ENSG00000177370_at,1,exact_symbol
+919,FBXO11,,F-box protein 11,1,1,80204,ENSG00000138081,ENSG00000138081_at,1,exact_symbol
+920,RBKS,,ribokinase,1,1,64080,ENSG00000171174,ENSG00000171174_at,1,exact_symbol
+921,CHAC1,,ChaC glutathione-specific gamma-glutamylcyclotransferase 1,1,1,79094,ENSG00000128965,ENSG00000128965_at,1,exact_symbol
+922,MSRA,,methionine sulfoxide reductase A,1,1,4482,ENSG00000175806,ENSG00000175806_at,1,exact_symbol
+923,HERC6,,HECT and RLD domain containing E3 ubiquitin protein ligase family member 6,1,1,55008,ENSG00000138642,ENSG00000138642_at,1,exact_symbol
+924,MTERF3,,mitochondrial transcription termination factor 3,1,1,51001,ENSG00000156469,ENSG00000156469_at,1,exact_symbol
+925,ADAT1,,"adenosine deaminase, tRNA-specific 1",1,1,23536.0,ENSG00000065457,,0,absent_from_toxicoset
+926,FKBP14,,FK506 binding protein 14,1,1,55033,ENSG00000106080,ENSG00000106080_at,1,exact_symbol
+927,PAK6,,p21 protein (Cdc42/Rac)-activated kinase 6,1,1,56924,ENSG00000137843,ENSG00000137843_at,1,exact_symbol
+928,PSMD10,,"proteasome 26S subunit, non-ATPase 10",1,1,5716,ENSG00000101843,ENSG00000101843_at,1,exact_symbol
+929,CHIC2,,cysteine rich hydrophobic domain 2,1,1,26511,ENSG00000109220,ENSG00000109220_at,1,exact_symbol
+930,LRRC16A,CARMIL1,leucine rich repeat containing 16A,1,1,55604.0,ENSG00000079691,ENSG00000079691_at,1,hgnc_rename
+931,TSEN2,,tRNA splicing endonuclease subunit 2,1,1,80746,ENSG00000154743,ENSG00000154743_at,1,exact_symbol
+932,ZNF586,,zinc finger protein 586,1,1,54807,ENSG00000083828,ENSG00000083828_at,1,exact_symbol
+933,PRR7,,proline rich 7 (synaptic),1,1,80758,ENSG00000131188,ENSG00000131188_at,1,exact_symbol
+934,GFOD1,,glucose-fructose oxidoreductase domain containing 1,1,1,54438,ENSG00000145990,ENSG00000145990_at,1,exact_symbol
+935,SPAG4,,sperm associated antigen 4,1,1,6676,ENSG00000061656,ENSG00000061656_at,1,exact_symbol
+936,MCOLN1,,mucolipin 1,1,1,57192,ENSG00000090674,ENSG00000090674_at,1,exact_symbol
+937,ZNF589,,zinc finger protein 589,1,1,51385,ENSG00000164048,ENSG00000164048_at,1,exact_symbol
+938,SLC2A6,,"solute carrier family 2 (facilitated glucose transporter), member 6",1,1,11182,ENSG00000160326,ENSG00000160326_at,1,exact_symbol
+939,MCUR1,,mitochondrial calcium uniporter regulator 1,1,1,63933,ENSG00000050393,ENSG00000050393_at,1,exact_symbol
+940,FBXL12,,F-box and leucine-rich repeat protein 12,1,1,54850,ENSG00000127452,ENSG00000127452_at,1,exact_symbol
+941,SNX11,,sorting nexin 11,1,1,29916,ENSG00000002919,ENSG00000002919_at,1,exact_symbol
+942,FAIM,,Fas apoptotic inhibitory molecule,1,1,55179,ENSG00000158234,ENSG00000158234_at,1,exact_symbol
+943,GTPBP8,,GTP-binding protein 8 (putative),1,1,29083,ENSG00000163607,ENSG00000163607_at,1,exact_symbol
+944,TLR4,,toll like receptor 4,1,1,7099.0,ENSG00000136869,,0,absent_from_toxicoset
+945,DENND2D,,DENN/MADD domain containing 2D,1,1,79961,ENSG00000162777,ENSG00000162777_at,1,exact_symbol
+946,PECR,,peroxisomal trans-2-enoyl-CoA reductase,1,1,55825,ENSG00000115425,ENSG00000115425_at,1,exact_symbol
+947,ARID4B,,AT-rich interaction domain 4B,1,1,51742,ENSG00000054267,ENSG00000054267_at,1,exact_symbol
+948,FRS2,,fibroblast growth factor receptor substrate 2,1,1,10818,ENSG00000166225,ENSG00000166225_at,1,exact_symbol
+949,ITFG1,,integrin alpha FG-GAP repeat containing 1,1,1,81533,ENSG00000129636,ENSG00000129636_at,1,exact_symbol
+950,BNIP3L,,BCL2/adenovirus E1B 19kDa interacting protein 3-like,1,1,665,ENSG00000104765,ENSG00000104765_at,1,exact_symbol
+951,ARPP19,,cAMP regulated phosphoprotein 19kDa,1,1,10776,ENSG00000128989,ENSG00000128989_at,1,exact_symbol
+952,ATG3,,autophagy related 3,1,1,64422,ENSG00000144848,ENSG00000144848_at,1,exact_symbol
+953,UTP14A,,UTP14A small subunit processome component,1,1,10813,ENSG00000156697,ENSG00000156697_at,1,exact_symbol
+954,WDR61,SKIC8,WD repeat domain 61,1,1,80349.0,ENSG00000140395,ENSG00000140395_at,1,hgnc_rename
+955,EIF4EBP1,,eukaryotic translation initiation factor 4E binding protein 1,1,1,1978,ENSG00000187840,ENSG00000187840_at,1,exact_symbol
+956,GRWD1,,glutamate-rich WD repeat containing 1,1,1,83743,ENSG00000105447,ENSG00000105447_at,1,exact_symbol
+957,ABHD6,,abhydrolase domain containing 6,1,1,57406,ENSG00000163686,ENSG00000163686_at,1,exact_symbol
+958,SIRT3,,sirtuin 3,1,1,23410,ENSG00000142082,ENSG00000142082_at,1,exact_symbol
+959,NOL3,,nucleolar protein 3,1,1,8996,ENSG00000140939,ENSG00000140939_at,1,exact_symbol
+960,STAP2,,signal transducing adaptor family member 2,1,1,55620,ENSG00000178078,ENSG00000178078_at,1,exact_symbol
+961,ACOT9,,acyl-CoA thioesterase 9,1,1,23597,ENSG00000123130,ENSG00000123130_at,1,exact_symbol
+962,CANT1,,calcium activated nucleotidase 1,1,1,124583,ENSG00000171302,ENSG00000171302_at,1,exact_symbol
+963,YTHDF1,,YTH N(6)-methyladenosine RNA binding protein 1,1,1,54915,ENSG00000149658,ENSG00000149658_at,1,exact_symbol
+964,HMGCS1,,3-hydroxy-3-methylglutaryl-CoA synthase 1,1,1,3157,ENSG00000112972,ENSG00000112972_at,1,exact_symbol
+965,MICALL1,,MICAL like 1,1,1,85377,ENSG00000100139,ENSG00000100139_at,1,exact_symbol
+966,FAM63A,MINDY1,family with sequence similarity 63 member A,1,1,55793.0,ENSG00000143409,ENSG00000143409_at,1,hgnc_rename
+967,ATF1,,activating transcription factor 1,1,1,466,ENSG00000123268,ENSG00000123268_at,1,exact_symbol
+968,P4HTM,,"prolyl 4-hydroxylase, transmembrane (endoplasmic reticulum)",1,1,54681,ENSG00000178467,ENSG00000178467_at,1,exact_symbol
+969,SLC27A3,,"solute carrier family 27 (fatty acid transporter), member 3",1,1,11000,ENSG00000143554,ENSG00000143554_at,1,exact_symbol
+970,TBXA2R,,thromboxane A2 receptor,1,1,6915,ENSG00000006638,ENSG00000006638_at,1,exact_symbol
+971,RTN2,,reticulon 2,1,1,6253,ENSG00000125744,ENSG00000125744_at,1,exact_symbol
+972,TSTA3,GFUS,tissue specific transplantation antigen P35B,1,1,7264.0,ENSG00000104522,ENSG00000104522_at,1,hgnc_rename
+973,PPARD,,peroxisome proliferator activated receptor delta,1,1,5467,ENSG00000112033,ENSG00000112033_at,1,exact_symbol
+974,GNA11,,"guanine nucleotide binding protein (G protein), alpha 11 (Gq class)",1,1,2767,ENSG00000088256,ENSG00000088256_at,1,exact_symbol
+975,WDTC1,,WD and tetratricopeptide repeats 1,1,1,23038,ENSG00000142784,ENSG00000142784_at,1,exact_symbol
+976,PLSCR3,,phospholipid scramblase 3,1,1,57048.0,ENSG00000187838,,0,absent_from_toxicoset
+977,NPEPL1,,aminopeptidase-like 1,1,1,79716,ENSG00000215440,ENSG00000215440_at,1,exact_symbol
