@@ -5,7 +5,8 @@ do not pass `comment="#"` (some `old_value`/`new_value` fields hold SMILES,
 which can contain `#` as a triple bond).
 
 One row per entity that was **removed, modified, or flagged** while building
-`l1000_landmark_genes.csv` and `tggates_compounds.csv`. Nothing here is a
+`l1000_landmark_genes.csv`, `tggates_compounds.csv` and
+`tggates_lincs_overlap.csv`. Nothing here is a
 derived statistic — each row records a specific change to a specific entity,
 so any filtering decision can be reconstructed or reversed.
 
@@ -35,8 +36,9 @@ so any filtering decision can be reconstructed or reversed.
 | `modified` | 11 | compound | field-level edits, all to `butylated hydroxyanisole` (one row per changed field). |
 | `removed` | 2 | compound | dropped from the compound set; structure retained here so the removal is reversible. |
 | `desalted` | 3 | compound | multi-fragment structure; parent recorded alongside the as-supplied form. Nothing was discarded. |
+| `stratum_assigned` | 5 | compound | E1/E2 benchmark stratum set by hand where structure and name matching disagreed. 4 to E1, 1 to E2. |
 
-Total 106 rows.
+Total 111 rows.
 
 ## What is *not* here
 

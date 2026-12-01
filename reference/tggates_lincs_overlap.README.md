@@ -59,24 +59,28 @@ also matched on the parent's block 1, recorded as `inchikey_block1_parent`.
 
 | stratum | n | meaning |
 | --- | --- | --- |
-| `E1` | 111 | present in LINCS: exact full InChIKey (104), or block1 corroborated by name (7) |
-| `E2` | 28 | no structure and no name match anywhere in LINCS |
-| `review_required` | 5 | the two methods disagree; do not assign without curation |
+| `E1` | 115 | present in LINCS |
+| `E2` | 29 | absent from LINCS |
 
-`in_lincs` is `True` only for `E1`. The 5 `review_required` rows are `False` because their membership is genuinely undetermined, not because they are known absent — use `stratum`, not `in_lincs`, when deciding what to curate.
+`in_lincs` is `True` exactly when `stratum == "E1"`. No rows remain in
+`review_required`: the 5 ambiguous cases were curated on 2026-11-30 (see below),
+and `match_confidence` is `curated` on those rows.
+
+E1 breakdown: 104 exact full InChIKey, 7 block1 corroborated by name,
+4 user-curated from name-only matches.
 
 Full-InChIKey vs block1, for transparency: 104 matched on the exact full key,
 5 on block1 only, 3 on the parent's block1, 4 on name only.
 
-## The 5 review cases
+## The 5 review cases — resolved 2026-11-30
 
-**`D-Galactosamine` — probably E2, not E1.** Its block1
+**`D-Galactosamine` → curated E2.** Its block1
 (`MSWZFWKMSRAUBD`) matches LINCS `glucosamine`, but galactosamine and
 glucosamine are C4 epimers: block1 ignores stereochemistry, so they collide.
 A name search of LINCS finds `glucosamine` and **no galactosamine entry at
 all**. This is a block1 false positive.
 
-**`Acarbose`, `Chlormadinone`, `Meloxicam`, `Tetracycline` — probably E1.**
+**`Acarbose`, `Chlormadinone`, `Meloxicam`, `Tetracycline` → curated E1.**
 The name matches a LINCS entry but connectivity differs. Our structures were
 checked against PubChem's current canonical records and match exactly
 (acarbose CID 9811704, tetracycline CID 54675776, meloxicam CID 54677470), so
@@ -94,3 +98,9 @@ should be trusted: paracetamol/Acetaminophen, indometacin/Indomethacin,
 niacin/Nicotinic acid, chlorphenamine/Chlorpheniramine,
 nitrofural/Nitrofurazone, and two LINCS entries named only by BRD id
 (2-Nitrofluorene, acetamidofluorene).
+
+For `D-Galactosamine` the rejected block1 hit is recorded in `stratum_reason`,
+and `lincs_identifier` / `lincs_pert_iname` / `lincs_series` were cleared so a
+downstream filter on those columns cannot pick up the false match. All five
+decisions are itemised in `audit_trail.csv` with `action = stratum_assigned`
+and `decided_by = user`.
