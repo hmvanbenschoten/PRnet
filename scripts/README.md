@@ -9,9 +9,11 @@ Two external inputs are assumed present and are **not** in the repo:
 |---|---|
 | `ToxicoSet_TGGATES_human_CoreGx2.16.rds` | `benchmark/` (353 MB) |
 | `cel_file_attributes.parquet` | Databricks volume `/Volumes/revalia_external/tggates_20120704/raw/parquet/`, fetched with `databricks fs cp` |
+| `Lincs_L1000.h5ad` | `benchmark/` (3.6 GB, Zenodo) — the pretraining corpus |
 
-GEO's `GSE92742_pert_info.txt.gz` and `GSE70138_pert_info.txt.gz` are needed for
-the LINCS overlap. The DILI build needs an authenticated Databricks CLI.
+The DILI build needs an authenticated Databricks CLI. GEO's
+`GSE92742_pert_info.txt.gz` and `GSE70138_pert_info.txt.gz` are needed only by
+the superseded `build_lincs_overlap.py`.
 
 ## Order
 
@@ -35,8 +37,8 @@ python scripts/resolve_smiles.py compound_list.csv reference/tggates_compounds.c
 python scripts/build_tggates_doses.py coldata.csv cel_file_attributes.parquet
 
 # 4. E1/E2       -> reference/tggates_lincs_overlap.csv
-python scripts/build_lincs_overlap.py <lincs_meta_dir> reference/tggates_compounds.csv \
-       reference/tggates_lincs_overlap.csv
+python scripts/build_lincs_overlap_zenodo.py ../benchmark/Lincs_L1000.h5ad
+# (build_lincs_overlap.py is the superseded GEO-based fallback; see below)
 
 # 5. expression  -> data/tggates_human_lincs978.h5ad    (gitignored)
 python scripts/build_tggates_h5ad.py
@@ -93,7 +95,8 @@ a dtype one. `build_tggates_h5ad.py` has `_barcode()` for this.
 **Normalisation is applied twice on purpose.** See `CLAUDE.md` and
 `KNOWN_ISSUES.md` §3 before touching the pipeline's `normalize_total`/`log1p`.
 
-**E1 is a superset approximation.** `build_lincs_overlap.py` matches against
-GEO's full perturbagen list, which answers "is this compound anywhere in LINCS",
-not "was it in the checkpoint's training file". Re-match against Zenodo's
-`Lincs_L1000.h5ad` `obs` to make E1 exact. E2 is unaffected.
+**Use `build_lincs_overlap_zenodo.py`, not `build_lincs_overlap.py`.** The
+latter matches against GEO's full perturbagen list, a superset that answers "is
+this compound anywhere in LINCS" rather than "was it in the training file". It
+over-assigned E1 by one compound (Chlorpropamide). It is kept only because it
+needs no 3.6 GB download; the Zenodo script is authoritative.

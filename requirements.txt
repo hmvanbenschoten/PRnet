@@ -41,6 +41,12 @@ rdkit==2023.9.6
 # so this pin is what keeps it from becoming a runtime error.
 scikit-learn==1.3.2
 
+# --- parquet -----------------------------------------------------------------
+# Needed by scripts/build_tggates_doses.py to read the cel_file_attributes
+# export from the Databricks volume. 17.x is the last line compatible with the
+# numpy 1.x pin above.
+pyarrow==17.0.0
+
 # --- plotting / misc ---------------------------------------------------------
 matplotlib==3.8.4
 seaborn==0.13.2
