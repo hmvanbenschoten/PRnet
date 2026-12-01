@@ -1,0 +1,145 @@
+drugid,stratum,inchikey,inchikey_block1,dili_class,dili_binary,dili_severity_class,dili_label_section,dilirank_ltkbid,dilirank_name,dili_match_method,dili_match_confidence,dili_name_crosscheck,dili_flag,dili_flag_reason,viability_n,viability_min,viability_median,viability_max,viability_high_dose_median
+1-Naphthyl isothiocyanate,E2,JBDOSUUXMYMWQH-UHFFFAOYSA-N,JBDOSUUXMYMWQH,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",24,99.4,100.0,100.6,100.0
+"2,4-Dinitrophenol",E2,UFBJCMHMOXMLKC-UHFFFAOYSA-N,UFBJCMHMOXMLKC,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",16,95.6,103.25,104.2,99.35
+2-Bromoethylamine,E2,IZQAUUVBKYXMET-UHFFFAOYSA-N,IZQAUUVBKYXMET,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",15,96.1,103.8,105.1,102.7
+2-Nitrofluorene,E1,XFOHWECQTFIEIX-UHFFFAOYSA-N,XFOHWECQTFIEIX,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",16,98.9,100.5,101.6,100.7
+Acarbose,E1,CEMXHAPUFJOOSV-XGWNLRGSSA-N,CEMXHAPUFJOOSV,vmost-dili-concern,1,8,Warnings & precautions,LT01034,Acarbose,inchikey_full,high,agree,0,,12,88.7,101.9,105.6,104.3
+Acetamide,E1,DLFVBJFMPXGRIB-UHFFFAOYSA-N,DLFVBJFMPXGRIB,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",16,97.2,99.6,101.2,98.0
+Acetaminophen,E1,RZVAJINKPMORJF-UHFFFAOYSA-N,RZVAJINKPMORJF,vmost-dili-concern,1,5,Warnings & precautions,LT00004,Acetaminophen,inchikey_full,high,agree,0,,24,99.3,100.5,108.5,104.0
+Acetazolamide,E1,BZKPWHYZMXOIDC-UHFFFAOYSA-N,BZKPWHYZMXOIDC,vmost-dili-concern,1,8,Warnings & precautions,LT00498,Acetazolamide,inchikey_full,high,agree,0,,12,97.1,105.5,124.8,109.05
+Ajmalin,E2,CJDRUOGAGYHKKD-RQBLFBSQSA-N,CJDRUOGAGYHKKD,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,58.9,101.3,116.3,85.7
+Allopurinol,E1,OFCNXPDARWKPPY-UHFFFAOYSA-N,OFCNXPDARWKPPY,vmost-dili-concern,1,8,Warnings & precautions,LT00043,Allopurinol,inchikey_full,high,agree,0,,24,98.9,100.1,100.7,99.75
+Allyl alcohol,E2,XXROGKLTLUQVRX-UHFFFAOYSA-N,XXROGKLTLUQVRX,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",24,99.5,100.15,101.4,100.4
+Alpidem,E2,JRTIDHTUMYMPRU-UHFFFAOYSA-N,JRTIDHTUMYMPRU,vmost-dili-concern,1,8,Withdrawn,LT01060,Alpidem,inchikey_full,high,agree,0,,6,99.2,100.0,101.2,100.0
+Amiodarone,E1,IYIKLHRQXLHMJQ-UHFFFAOYSA-N,IYIKLHRQXLHMJQ,vmost-dili-concern,1,8,Box warning,LT00046,Amiodarone hydrochloride,inchikey_full,high,agree,0,,24,99.7,100.3,101.0,100.3
+Amitriptyline,E1,KRMDCWKBEZIMAB-UHFFFAOYSA-N,KRMDCWKBEZIMAB,vless-dili-concern,1,5,Adverse reactions,LT00047,Amitriptyline hydrochloride,inchikey_full,high,agree,0,,12,78.4,100.0,121.6,91.3
+Aspirin,E1,BSYNRYMUTXBXSQ-UHFFFAOYSA-N,BSYNRYMUTXBXSQ,vless-dili-concern,1,0,No match,LT00053,Aspirin,inchikey_full,high,agree,0,,24,99.1,100.1,101.0,99.95
+Azathioprine,E1,LMEKQMALGUDUQG-UHFFFAOYSA-N,LMEKQMALGUDUQG,vmost-dili-concern,1,5,Warnings & precautions,LT00006,Azathioprine,inchikey_full,high,agree,0,,24,99.4,99.8,100.6,100.0
+Bendazac,E2,BYFMCKSPFYVMOU-UHFFFAOYSA-N,BYFMCKSPFYVMOU,vmost-dili-concern,1,8,Withdrawn,LT01117,Bendazac,inchikey_full,high,agree,0,,16,97.5,101.0,104.0,100.55
+Benzbromarone,E1,WHQCHUCQKNIQEC-UHFFFAOYSA-N,WHQCHUCQKNIQEC,vmost-dili-concern,1,8,Withdrawn,LT00278,Benzbromarone,inchikey_full,high,agree,0,,24,95.3,100.0,101.2,99.9
+Benziodarone,E2,CZCHIEJNWPNBDE-UHFFFAOYSA-N,CZCHIEJNWPNBDE,vmost-dili-concern,1,8,Withdrawn,LT01121,Benziodarone,inchikey_full,high,agree,0,,12,96.3,101.4,124.8,112.95
+Bromobenzene,E2,QARVLSVVCXYDNA-UHFFFAOYSA-N,QARVLSVVCXYDNA,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",24,99.7,100.25,101.1,100.5
+Bucetin,E2,LIAWQASKBFCRNR-UHFFFAOYSA-N,LIAWQASKBFCRNR,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,99.0,103.5,109.7,104.85
+Buspirone,E1,QWCRAEMEVRGPNT-UHFFFAOYSA-N,QWCRAEMEVRGPNT,ambiguous-dili-concern,,3,Adverse reactions,LT01148,Buspirone hydrochloride,inchikey_full,high,agree,1,Ambiguous-DILI-concern - no binary label assigned,6,97.9,104.1,105.7,104.1
+Buthionine sulfoximine,E1,KJQFBVYMGADDTQ-UHFFFAOYSA-N,KJQFBVYMGADDTQ,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",16,98.5,100.95,102.5,100.5
+Caffeine,E1,RYYVLZVUVIJVGH-UHFFFAOYSA-N,RYYVLZVUVIJVGH,vno-dili-concern,0,0,No match,LT01888,Caffeine citrate,inchikey_full,high,agree,0,,12,80.4,99.5,105.1,93.05
+Captopril,E1,FAKRSMQSSFJEIM-RQJHMYQMSA-N,FAKRSMQSSFJEIM,vless-dili-concern,1,7,Adverse reactions,LT00059,Captopril,inchikey_full,high,agree,0,,12,80.0,97.1,108.8,93.75
+Carbamazepine,E1,FFGPTBGBLSHEPO-UHFFFAOYSA-N,FFGPTBGBLSHEPO,vmost-dili-concern,1,7,Warnings & precautions,LT00060,Carbamazepine,inchikey_full,high,agree,0,,24,99.4,100.25,101.3,100.45
+Carbon tetrachloride,E1,VZGDMQKNWNREIO-UHFFFAOYSA-N,VZGDMQKNWNREIO,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",24,99.5,100.2,100.9,100.2
+Chloramphenicol,E1,WIIZWVCIJKGZOK-RKDXNWHRSA-N,WIIZWVCIJKGZOK,vno-dili-concern,0,0,No match,LT01196,Chloramphenicol,inchikey_full,high,agree,0,,12,96.1,102.25,105.0,103.05
+Chlormadinone,E1,VUHJZBBCZGVNDZ-TTYLFXKOSA-N,VUHJZBBCZGVNDZ,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,85.0,97.45,107.5,97.45
+Chlormezanone,E1,WEQAYVWKMWHEJO-UHFFFAOYSA-N,WEQAYVWKMWHEJO,vmost-dili-concern,1,8,Withdrawn,LT01201,Chlormezanone,inchikey_full,high,agree,0,,12,95.9,104.6,112.2,105.7
+Chlorpheniramine,E1,SOYKEARSMXGVTM-UHFFFAOYSA-N,SOYKEARSMXGVTM,vno-dili-concern,0,0,No match,LT00009,Chlorpheniramine maleate,inchikey_full,high,agree,0,,12,73.9,97.75,116.2,86.6
+Chlorpromazine,E1,ZPEIMTDSQAKGNT-UHFFFAOYSA-N,ZPEIMTDSQAKGNT,vless-dili-concern,1,2,Adverse reactions,LT00068,Chlorpromazine hydrochloride,inchikey_full,high,agree,0,,24,99.2,100.1,101.0,99.6
+Chlorpropamide,E1,RKWGIWYCVPQPMF-UHFFFAOYSA-N,RKWGIWYCVPQPMF,vless-dili-concern,1,2,Adverse reactions,LT00379,Chlorpropamide,inchikey_full,high,agree,0,,12,90.4,100.0,106.7,103.35
+Cimetidine,E1,AQIXAKUUQRKLND-UHFFFAOYSA-N,AQIXAKUUQRKLND,vless-dili-concern,1,2,Adverse reactions,LT01218,Cimetidine,inchikey_full,high,agree,0,,24,98.9,100.3,101.6,100.4
+Ciprofloxacin,E1,MYSWGUAQZAJSOK-UHFFFAOYSA-N,MYSWGUAQZAJSOK,vmost-dili-concern,1,7,Warnings & precautions,LT00178,Ciprofloxacin hydrochloride,inchikey_full,high,agree,0,,12,98.1,100.95,113.3,104.1
+Clofibrate,E1,KNHUKKLJHYUCFP-UHFFFAOYSA-N,KNHUKKLJHYUCFP,vless-dili-concern,1,3,Warnings & precautions,LT00011,Clofibrate,inchikey_full,high,agree,0,,24,99.1,100.1,100.7,100.1
+Clomipramine,E1,GDLIGKIOYRNHDA-UHFFFAOYSA-N,GDLIGKIOYRNHDA,vmost-dili-concern,1,8,Warnings & precautions,LT00185,Clomipramine hydrochloride,inchikey_full,high,agree,0,,12,89.8,95.3,103.7,92.35
+Clozapine,E1,QZUDBNBUXVUHMW-UHFFFAOYSA-N,QZUDBNBUXVUHMW,vmost-dili-concern,1,5,Warnings & precautions,LT00287,Clozapine,inchikey_full,high,agree,0,,6,94.8,101.15,104.3,96.85
+Colchicine,E1,IAKHMKGGTNLKSZ-INIZCTEOSA-N,IAKHMKGGTNLKSZ,ambiguous-dili-concern,,6,Adverse reactions,LT00076,Colchicine,inchikey_full,high,agree,1,Ambiguous-DILI-concern - no binary label assigned,12,97.2,103.2,106.5,103.75
+Coumarin,E1,ZYGHJZDHTFUPRJ-UHFFFAOYSA-N,ZYGHJZDHTFUPRJ,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",24,98.9,100.4,102.0,100.7
+Cycloheximide,E1,YPHMISFOHDHNIV-FSZOTQKASA-N,YPHMISFOHDHNIV,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",16,94.4,99.15,101.4,98.05
+Cyclophosphamide,E1,CMSMOCZEIVJLDB-UHFFFAOYSA-N,CMSMOCZEIVJLDB,vless-dili-concern,1,5,Adverse reactions,LT00013,Cyclophosphamide,inchikey_full,high,agree,0,,24,98.9,100.1,101.8,100.4
+D-Galactosamine,E2,MSWZFWKMSRAUBD-GASJEMHNSA-N,MSWZFWKMSRAUBD,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",16,94.9,99.2,101.3,97.1
+Danazol,E1,POZRVZJJTULAOH-LHZXLZLDSA-N,POZRVZJJTULAOH,vmost-dili-concern,1,8,Box warning,LT00539,Danazol,inchikey_full,high,agree,0,,12,90.5,103.85,121.1,106.3
+Dantrolene,E1,OZOMQRBLCMDCEG-VIZOYTHASA-N,OZOMQRBLCMDCEG,vmost-dili-concern,1,8,Box warning,LT00080,Dantrolene sodium,inchikey_full,high,agree,0,,12,87.5,100.6,105.0,102.6
+Dexamethasone,E1,UREBDLICKHMUKA-CXSFZGCWSA-N,UREBDLICKHMUKA,ambiguous-dili-concern,,3,Adverse reactions,LT00082,Dexamethasone,inchikey_full,high,agree,1,Ambiguous-DILI-concern - no binary label assigned,16,99.4,100.6,101.9,101.7
+Diazepam,E1,AAOVKJBEBIDNHE-UHFFFAOYSA-N,AAOVKJBEBIDNHE,vless-dili-concern,1,4,Adverse reactions,LT00230,Diazepam,inchikey_full,high,agree,0,,24,98.5,100.1,101.1,99.95
+Diclofenac,E1,DCOPUUMXTXDBNB-UHFFFAOYSA-N,DCOPUUMXTXDBNB,vmost-dili-concern,1,8,Warnings & precautions,LT00084,Diclofenac sodium,inchikey_full,high,agree,0,,24,99.7,100.4,102.2,101.1
+Diethyl maleate,E2,IEPRKVQEAMIZSS-WAYWQWQTSA-N,IEPRKVQEAMIZSS,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",16,97.1,100.3,103.9,98.2
+Diltiazem,E1,HSUGRBWQSSZJOP-RTWAWAEBSA-N,HSUGRBWQSSZJOP,vmost-dili-concern,1,4,Warnings & precautions,LT01292,Diltiazem hydrochloride,inchikey_full,high,agree,0,,12,69.7,99.25,106.8,82.4
+Disopyramide,E1,UVTNFZQICZKOEM-UHFFFAOYSA-N,UVTNFZQICZKOEM,vless-dili-concern,1,2,Adverse reactions,LT01302,Disopyramide phosphate,inchikey_full,high,agree,0,,12,73.8,94.35,109.4,83.95
+Disulfiram,E1,AUZONCFQVSMFAP-UHFFFAOYSA-N,AUZONCFQVSMFAP,vmost-dili-concern,1,8,Warnings & precautions,LT00295,Disulfiram,inchikey_full,high,agree,0,,12,91.2,97.65,104.4,97.65
+Doxepin Hydrochloride,E1,MHNSPTUQQIYJOT-SJDTYFKWSA-N,MHNSPTUQQIYJOT,vless-dili-concern,1,4,Adverse reactions,LT01314,Doxepin hydrochloride,inchikey_block1_parent,high,agree,0,,24,98.4,99.9,100.9,98.6
+Doxorubicin,E1,AOJJSUZBOXZQNB-TZSSRYMLSA-N,AOJJSUZBOXZQNB,vless-dili-concern,1,3,Adverse reactions,LT00335,Doxorubicin hydrochloride,inchikey_full,high,agree,0,,16,93.8,104.7,108.0,105.5
+Enalapril,E1,GBXSMTUPTTWBMN-XIRDDKMYSA-N,GBXSMTUPTTWBMN,vless-dili-concern,1,7,Adverse reactions,LT00296,Enalapril maleate,inchikey_full,high,agree,0,,12,68.8,99.45,107.8,85.8
+Erythromycin ethylsuccinate,E1,NSYZCCDSJNWWJL-YXOIYICCSA-N,NSYZCCDSJNWWJL,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,88.1,100.0,110.8,99.15
+Ethambutol Hydrochloride,E1,AUAHHJJRFHRVPV-BZDVOYDHSA-N,AUAHHJJRFHRVPV,vmost-dili-concern,1,8,Warnings & precautions,LT01345,Ethambutol hydrochloride,inchikey_block1_parent,high,agree,0,,12,72.8,100.0,105.4,88.5
+Ethanol,E2,LFQSCWFLJHTTHZ-UHFFFAOYSA-N,LFQSCWFLJHTTHZ,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,95.0,102.5,108.8,101.6
+Ethinyl estradiol,E1,BFPYWIDHMRZLRN-SLHNCBLASA-N,BFPYWIDHMRZLRN,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,100.0,104.1,116.3,112.25
+Ethionamide,E1,AEOCXXJPGCBFJA-UHFFFAOYSA-N,AEOCXXJPGCBFJA,vless-dili-concern,1,3,Warnings & precautions,LT01348,Ethionamide,inchikey_full,high,agree,0,,12,97.2,104.5,116.2,113.3
+Ethionine,E2,GGLZPLKKBSSKCX-YFKPBYRVSA-N,GGLZPLKKBSSKCX,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",24,99.4,100.2,100.9,100.2
+Etoposide,E1,VJJPUSNTGOMMGY-MRVIYFEKSA-N,VJJPUSNTGOMMGY,vless-dili-concern,1,3,Adverse reactions,LT00094,Etoposide,inchikey_full,high,agree,0,,12,97.8,106.5,122.3,109.95
+Fenofibrate,E1,YMTINGFKWWXKFG-UHFFFAOYSA-N,YMTINGFKWWXKFG,vless-dili-concern,1,3,Warnings & precautions,LT00098,Fenofibrate,inchikey_full,high,agree,0,,12,96.4,106.05,117.0,110.45
+Fluoxetine hydrochloride,E1,GIYXAJPCNFJEHY-UHFFFAOYSA-N,GIYXAJPCNFJEHY,vless-dili-concern,1,3,Adverse reactions,LT00018,Fluoxetine hydrochloride,inchikey_block1_parent,high,agree,0,,16,95.7,101.65,103.5,97.55
+Fluphenazine,E1,PLDUPXSUYLZYBN-UHFFFAOYSA-N,PLDUPXSUYLZYBN,ambiguous-dili-concern,,3,Warnings & precautions,LT00400,Fluphenazine hydrochloride,inchikey_full,high,agree,1,Ambiguous-DILI-concern - no binary label assigned,24,99.2,100.3,101.9,100.3
+Flutamide,E1,MKXKFYHWDHIYRV-UHFFFAOYSA-N,MKXKFYHWDHIYRV,vmost-dili-concern,1,8,Box warning,LT00101,Flutamide,inchikey_full,high,agree,0,,24,98.0,100.2,102.3,100.9
+Fungizone,E1,APKFDSVGJQXUKY-INPOYWNPSA-N,APKFDSVGJQXUKY,vless-dili-concern,1,3,Warnings & precautions,LT00048,Amphotericin B,inchikey_full,high,agree,0,,16,94.5,100.2,103.8,97.95
+Furosemide,E1,ZZUFCTLCJUWOSV-UHFFFAOYSA-N,ZZUFCTLCJUWOSV,ambiguous-dili-concern,,2,Adverse reactions,LT00299,Furosemide,inchikey_full,high,agree,1,Ambiguous-DILI-concern - no binary label assigned,12,98.9,106.2,183.6,152.45
+Gemfibrozil,E1,HEMJJKBWTPKOJG-UHFFFAOYSA-N,HEMJJKBWTPKOJG,vmost-dili-concern,1,4,Warnings & precautions,LT00020,Gemfibrozil,inchikey_full,high,agree,0,,24,99.4,100.25,101.1,100.35
+Glyburide,E1,ZNNLBTZKUZBEKO-UHFFFAOYSA-N,ZNNLBTZKUZBEKO,vless-dili-concern,1,3,Adverse reactions,LT00302,Glyburide,inchikey_full,high,agree,0,,24,99.5,100.5,101.8,100.35
+Griseofulvin,E1,DDUHZTYCFQRHIY-RBHXEPJQSA-N,DDUHZTYCFQRHIY,vmost-dili-concern,1,8,Warnings & precautions,LT00558,Griseofulvin,inchikey_full,high,agree,0,,24,98.4,100.05,101.6,100.4
+Haloperidol,E1,LNEPOXFFQSENCJ-UHFFFAOYSA-N,LNEPOXFFQSENCJ,vless-dili-concern,1,5,Adverse reactions,LT00405,Haloperidol lactate,inchikey_full,high,agree,0,,24,99.1,100.5,102.2,100.65
+Hexachlorobenzene,E2,CKAPSXZOOQJIBF-UHFFFAOYSA-N,CKAPSXZOOQJIBF,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",24,99.3,100.0,100.7,99.7
+Hydroxyzine,E1,ZQDWXGKKHFNSQK-UHFFFAOYSA-N,ZQDWXGKKHFNSQK,vno-dili-concern,0,0,No match,LT01437,Hydroxyzine hydrochloride,inchikey_full,high,agree,0,,12,56.6,99.8,103.5,79.3
+Ibuprofen,E1,HEFNNWSXXWATRW-UHFFFAOYSA-N,HEFNNWSXXWATRW,vless-dili-concern,1,3,Warnings & precautions,LT00199,Ibuprofen,inchikey_full,high,agree,0,,12,90.8,99.2,105.2,96.4
+Indomethacin,E1,CGIGDMFJXJATDK-UHFFFAOYSA-N,CGIGDMFJXJATDK,vmost-dili-concern,1,8,Warnings & precautions,LT00022,Indomethacin,inchikey_full,high,agree,0,,24,99.5,100.05,101.0,100.1
+Iproniazid,E1,NYMGNSNKLVNMIA-UHFFFAOYSA-N,NYMGNSNKLVNMIA,vmost-dili-concern,1,8,Withdrawn,LT00109,Iproniazid,inchikey_full,high,agree,0,,12,89.5,101.8,105.7,96.9
+Isoniazid,E1,QRXWMOHMRWLFEY-UHFFFAOYSA-N,QRXWMOHMRWLFEY,vmost-dili-concern,1,8,Box warning,LT00306,Isoniazid,inchikey_full,high,agree,0,,24,98.8,100.35,102.8,102.05
+Labetalol,E1,SGUAFYQXFOLMHL-UHFFFAOYSA-N,SGUAFYQXFOLMHL,vmost-dili-concern,1,8,Warnings & precautions,LT00112,Labetalol hydrochloride,inchikey_full,high,agree,0,,24,98.6,100.25,101.8,100.45
+Lomustine,E2,GQYIWUVLTXOXAJ-UHFFFAOYSA-N,GQYIWUVLTXOXAJ,vless-dili-concern,1,3,Warnings & precautions,LT00575,Lomustine,inchikey_full,high,agree,0,,24,99.2,100.3,101.3,100.8
+Lornoxicam,E2,WLHQHAUOOXYABV-UHFFFAOYSA-N,WLHQHAUOOXYABV,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,89.7,104.3,116.2,109.5
+Mefenamic acid,E1,HYYBABOKPJLUIN-UHFFFAOYSA-N,HYYBABOKPJLUIN,vmost-dili-concern,1,8,Warnings & precautions,LT00116,Mefenamic acid,inchikey_full,high,agree,0,,12,95.7,101.4,106.6,100.45
+Meloxicam,E1,ZRVUJXDFFKFLMG-UHFFFAOYSA-N,ZRVUJXDFFKFLMG,vless-dili-concern,1,3,Warnings & precautions,LT00117,Meloxicam,inchikey_full,high,agree,0,,12,87.6,102.15,112.4,99.05
+Metformin,E1,XZWYZXLIPXDOLR-UHFFFAOYSA-N,XZWYZXLIPXDOLR,vless-dili-concern,1,0,No match,LT00119,Metformin hydrochloride,inchikey_full,high,agree,0,,12,90.2,100.5,114.8,106.4
+Methapyrilene,E1,HNJJXZKZRAWDPF-UHFFFAOYSA-N,HNJJXZKZRAWDPF,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",24,98.9,100.5,102.5,101.55
+Methimazole,E1,PMRYVIKBURPHAH-UHFFFAOYSA-N,PMRYVIKBURPHAH,vmost-dili-concern,1,8,Warnings & precautions,LT00580,Methimazole,inchikey_full,high,agree,0,,10,93.7,142.75,244.7,239.85
+Methyldopa,E1,CJCSPKMFHVPWAR-JTQLQIEISA-N,CJCSPKMFHVPWAR,vmost-dili-concern,1,8,Warnings & precautions,LT00121,Methyldopa,inchikey_full,high,agree,0,,12,89.6,103.35,119.3,104.65
+Methyltestosterone,E1,GCKMFJBGXUYNAG-HLXURNFRSA-N,GCKMFJBGXUYNAG,vless-dili-concern,1,2,Warnings & precautions,LT00222,Methyltestosterone,inchikey_full,high,agree,0,,24,99.0,100.3,101.0,100.55
+Mexiletine,E1,VLPIATFUUWWMKC-UHFFFAOYSA-N,VLPIATFUUWWMKC,vmost-dili-concern,1,3,Box warning,LT01553,Mexiletine hydrochloride,inchikey_full,high,agree,0,,12,69.7,94.45,120.0,80.65
+Monocrotaline,E1,QVCMHGGNRFRMAD-XFGHUUIASA-N,QVCMHGGNRFRMAD,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,90.1,106.9,119.8,112.7
+Moxisylyte,E1,VRYMTAVOXVTQEF-UHFFFAOYSA-N,VRYMTAVOXVTQEF,vmost-dili-concern,1,8,Withdrawn,LT01574,Moxisylyte,inchikey_full,high,agree,0,,12,89.1,99.0,102.6,93.8
+"N,N'-Diphenylmethylenediamine",E2,OHQOKJPHNPUMLN-UHFFFAOYSA-N,OHQOKJPHNPUMLN,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",16,96.1,104.3,107.6,106.25
+N-Methyl-N-nitrosourea,E2,ZRKWMRDKSOPRRS-UHFFFAOYSA-N,ZRKWMRDKSOPRRS,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",16,99.5,100.9,104.3,101.95
+N-Nitrosodiethylamine,E1,WBNQDOYYEUMPFS-UHFFFAOYSA-N,WBNQDOYYEUMPFS,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,93.5,104.5,146.3,126.45
+N-Nitrosomorpholine,E2,ZKXDGKXYMTYWTB-UHFFFAOYSA-N,ZKXDGKXYMTYWTB,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",16,97.8,99.4,100.2,98.25
+N-Phenylanthranilic acid,E2,ZWJINEZUASEZBH-UHFFFAOYSA-N,ZWJINEZUASEZBH,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,91.8,104.7,114.8,108.3
+Naproxen,E1,CMWTZPSULFXXJA-VIFPVBQESA-N,CMWTZPSULFXXJA,vless-dili-concern,1,3,Warnings & precautions,LT00593,Naproxen,inchikey_full,high,agree,0,,12,94.7,100.45,106.9,101.6
+Nefazodone,E1,VRBKIVRKKCLPHA-UHFFFAOYSA-N,VRBKIVRKKCLPHA,vmost-dili-concern,1,8,Box warning,LT00124,Nefazodone hydrochloride,inchikey_full,high,agree,0,,6,94.2,100.0,105.8,94.45
+Nicotinic acid,E1,PVNIIMVLHYAWGP-UHFFFAOYSA-N,PVNIIMVLHYAWGP,vmost-dili-concern,1,7,Warnings & precautions,LT00312,Niacin,inchikey_full,high,differ,1,structure matches DILIrank 'Niacin' but names differ - verify,12,95.8,104.2,109.8,107.65
+Nifedipine,E1,HYIMSNHJOBLJNT-UHFFFAOYSA-N,HYIMSNHJOBLJNT,vless-dili-concern,1,3,Warnings & precautions,LT00313,Nifedipine,inchikey_full,high,agree,0,,12,94.2,99.75,105.8,98.7
+Nimesulide,E1,HYWYRSMBCFDLJT-UHFFFAOYSA-N,HYWYRSMBCFDLJT,vmost-dili-concern,1,8,Withdrawn,LT00314,Nimesulide,inchikey_full,high,agree,0,,12,96.0,105.45,152.2,104.5
+Nitrofurantoin,E2,NXFQHRVNIOXGAQ-YCRREMRBSA-N,NXFQHRVNIOXGAQ,vmost-dili-concern,1,8,Warnings & precautions,LT00125,Nitrofurantoin,inchikey_full,high,agree,0,,24,99.5,100.1,101.4,100.3
+Nitrofurazone,E1,IAIWVQXQOWNYOU-FPYGCLRLSA-N,IAIWVQXQOWNYOU,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,95.5,102.55,105.3,102.4
+Omeprazole,E1,SUBDBMMJDZJVOS-UHFFFAOYSA-N,SUBDBMMJDZJVOS,vless-dili-concern,1,4,Adverse reactions,LT00206,Omeprazole,inchikey_full,high,agree,0,,24,99.8,100.2,103.6,100.6
+Papaverine,E1,XQYZDYMELSJDRZ-UHFFFAOYSA-N,XQYZDYMELSJDRZ,vmost-dili-concern,1,5,Warnings & precautions,LT01637,Papaverine hydrochloride,inchikey_full,high,agree,0,,12,89.2,98.65,104.4,93.2
+Pemoline,E1,NRNCYVBFPDDJNE-UHFFFAOYSA-N,NRNCYVBFPDDJNE,vmost-dili-concern,1,8,Withdrawn,LT00246,Pemoline,inchikey_full,high,agree,0,,12,94.2,102.3,110.5,100.05
+Penicillamine,E2,VVNCNSJFMMFHPL-VKHMYHEASA-N,VVNCNSJFMMFHPL,vless-dili-concern,1,2,Warnings & precautions,LT00488,Penicillamine,inchikey_full,high,agree,0,,12,58.8,98.6,109.8,80.65
+Pepcid,E1,XUFQPHANEAPEMJ-UHFFFAOYSA-N,XUFQPHANEAPEMJ,vless-dili-concern,1,3,Adverse reactions,LT00095,Famotidine,inchikey_full,high,agree,0,,12,96.1,103.15,111.2,106.4
+Perhexiline,E1,CYXKNKQEMFBLER-UHFFFAOYSA-N,CYXKNKQEMFBLER,vmost-dili-concern,1,8,Withdrawn,LT00131,Perhexiline,inchikey_full,high,agree,0,,24,96.8,100.05,100.9,99.3
+Phenacetin,E1,CPJSUEIXXCENMM-UHFFFAOYSA-N,CPJSUEIXXCENMM,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,92.0,106.3,111.7,105.5
+Phenobarbital,E2,DDBREPKUVSBGFI-UHFFFAOYSA-N,DDBREPKUVSBGFI,vless-dili-concern,1,3,Warnings & precautions,LT00030,Phenobarbital sodium,inchikey_full,high,agree,0,,24,99.7,100.6,106.0,101.05
+Phenylbutazone,E1,VYMDGNCVAMGZFE-UHFFFAOYSA-N,VYMDGNCVAMGZFE,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",24,99.6,100.3,101.2,100.8
+Phenytoin,E1,CXOFVDLJLONNDW-UHFFFAOYSA-N,CXOFVDLJLONNDW,vmost-dili-concern,1,8,Warnings & precautions,LT00032,Phenytoin,inchikey_full,high,agree,0,,24,97.9,99.75,101.1,100.1
+Phorone,E2,MTZWHHIREPJPTG-UHFFFAOYSA-N,MTZWHHIREPJPTG,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",14,-6.3,100.3,102.9,24.75
+Pirinixic acid,E1,SZRPDCCEHVWOJX-UHFFFAOYSA-N,SZRPDCCEHVWOJX,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",24,98.2,100.0,101.1,100.4
+Promethazine,E1,PWWVAXIEGOYWEE-UHFFFAOYSA-N,PWWVAXIEGOYWEE,vless-dili-concern,1,5,Adverse reactions,LT00205,Promethazine hydrochloride,inchikey_full,high,agree,0,,12,53.4,99.4,105.8,75.05
+Propylthiouracil,E1,KNAHARQHSZJURB-UHFFFAOYSA-N,KNAHARQHSZJURB,vmost-dili-concern,1,8,Box warning,LT00136,Propylthiouracil,inchikey_full,high,agree,0,,24,99.1,100.1,102.9,101.05
+Quinidine,E1,LOUPRKONTZGTKE-LHHVKLHASA-N,LOUPRKONTZGTKE,vless-dili-concern,1,3,Adverse reactions,LT01725,Quinidine gluconate,inchikey_full,high,agree,0,,12,67.3,95.8,104.2,81.3
+Ranitidine,E1,VMXUWOKSQNHOCA-UKTHLTGXSA-N,VMXUWOKSQNHOCA,vless-dili-concern,1,5,Adverse reactions,LT00138,Ranitidine hydrochloride,inchikey_full,high,agree,0,,12,56.1,102.65,107.5,86.05
+Retinol,E1,FPIPGXGPPPQFEQ-OVSJKPMPSA-N,FPIPGXGPPPQFEQ,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,96.9,103.15,109.5,104.2
+Rifampicin,E1,JQXXHWHPUNPDRT-WLSIYKJHSA-N,JQXXHWHPUNPDRT,vmost-dili-concern,1,8,Warnings & precautions,LT00034,Rifampin,inchikey_full,high,differ,1,structure matches DILIrank 'Rifampin' but names differ - verify,24,99.7,100.1,100.7,99.85
+Rotenone,E1,JUVIOZPCNVVQFO-HBGVWJBISA-N,JUVIOZPCNVVQFO,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",16,97.2,100.5,105.2,102.45
+Simvastatin,E1,RYMZZMVNJRMUDD-HGQWONQESA-N,RYMZZMVNJRMUDD,vless-dili-concern,1,3,Warnings & precautions,LT00142,Simvastatin,inchikey_full,high,agree,0,,12,93.2,101.8,114.4,100.0
+Sulfasalazine,E1,NCEXYHBECQHGNR-UHFFFAOYSA-N,NCEXYHBECQHGNR,vmost-dili-concern,1,5,Warnings & precautions,LT00147,Sulfasalazine,inchikey_full,high,agree,0,,24,99.5,100.2,100.8,100.2
+Sulindac,E1,MLKXDPUZXIRXEP-MFOYZWKCSA-N,MLKXDPUZXIRXEP,vmost-dili-concern,1,8,Warnings & precautions,LT00148,Sulindac,inchikey_full,high,agree,0,,12,94.6,107.85,155.0,124.85
+Sulpiride,E1,BGRJTUBHPOOWDU-UHFFFAOYSA-N,BGRJTUBHPOOWDU,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,97.3,101.7,104.7,102.85
+Tacrine,E1,YLJREFDVOIBQDA-UHFFFAOYSA-N,YLJREFDVOIBQDA,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,95.7,100.0,108.6,98.85
+Tamoxifen,E1,NKANXQFJJICGDU-QPLCGJKRSA-N,NKANXQFJJICGDU,vmost-dili-concern,1,8,Warnings & precautions,LT00152,Tamoxifen citrate,inchikey_full,high,agree,0,,12,97.3,102.05,109.9,102.1
+Terbinafine,E1,DOMXUEMWDBAQBQ-WEVVVXLNSA-N,DOMXUEMWDBAQBQ,vmost-dili-concern,1,8,Warnings & precautions,LT00634,Terbinafine hydrochloride,inchikey_full,high,agree,0,,12,62.7,97.1,116.6,95.0
+Tetracycline,E1,NWXMGUDVXFXRIG-WESIUVDSSA-N,NWXMGUDVXFXRIG,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern; near-miss: DILIrank has 'Tetracycline phosphate complex' [vLess-DILI-concern] but with no structure, so it cannot be matched - left unlabelled for review",24,98.8,100.15,101.2,100.45
+Theophylline,E1,ZFXYFBGIUFBOJW-UHFFFAOYSA-N,ZFXYFBGIUFBOJW,vno-dili-concern,0,0,No match,LT00154,Theophylline sodium glycinate,inchikey_full,high,agree,0,,12,93.2,100.7,105.3,98.4
+Thioacetamide,E2,YUKQRDCYNOVPGJ-UHFFFAOYSA-N,YUKQRDCYNOVPGJ,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",24,99.1,100.3,101.8,100.45
+Thioridazine,E1,KLBQZWRITKRQQV-UHFFFAOYSA-N,KLBQZWRITKRQQV,vless-dili-concern,1,5,Adverse reactions,LT00451,Thioridazine hydrochloride,inchikey_full,high,agree,0,,24,98.2,100.25,101.4,99.85
+Ticlopidine,E1,PHWBOXQYWZNQIN-UHFFFAOYSA-N,PHWBOXQYWZNQIN,vmost-dili-concern,1,4,Warnings & precautions,LT00227,Ticlopidine hydrochloride,inchikey_full,high,agree,0,,12,95.5,99.45,110.9,99.2
+Tiopronin,E2,YTGJWQPHMWSCST-UHFFFAOYSA-N,YTGJWQPHMWSCST,ambiguous-dili-concern,,3,Warnings & precautions,LT01818,Tiopronin,inchikey_full,high,agree,1,Ambiguous-DILI-concern - no binary label assigned,12,91.4,97.5,102.9,100.0
+Tolbutamide,E1,JLRGJRBPOGGCBT-UHFFFAOYSA-N,JLRGJRBPOGGCBT,ambiguous-dili-concern,,2,Adverse reactions,LT00453,Tolbutamide,inchikey_full,high,agree,1,Ambiguous-DILI-concern - no binary label assigned,12,94.0,105.1,139.9,124.4
+Triazolam,E2,JOFWLTCLBGQGBO-UHFFFAOYSA-N,JOFWLTCLBGQGBO,ambiguous-dili-concern,,4,Adverse reactions,LT01834,Triazolam,inchikey_full,high,agree,1,Ambiguous-DILI-concern - no binary label assigned,16,99.3,100.45,102.9,101.2
+Trimethadione,E1,IRYJRGCIQBGHIV-UHFFFAOYSA-N,IRYJRGCIQBGHIV,ambiguous-dili-concern,,5,Warnings & precautions,LT01840,Trimethadione,inchikey_full,high,agree,1,Ambiguous-DILI-concern - no binary label assigned,15,96.6,103.7,104.8,104.0
+Trimipramine,E1,ZSCDBOWYZJWBIY-UHFFFAOYSA-N,ZSCDBOWYZJWBIY,ambiguous-dili-concern,,2,Adverse reactions,LT01844,Trimipramine maleate,inchikey_full,high,agree,1,Ambiguous-DILI-concern - no binary label assigned,12,93.7,103.35,111.4,99.95
+Valproic acid,E1,NIJJYAXOARWZEE-UHFFFAOYSA-N,NIJJYAXOARWZEE,vmost-dili-concern,1,8,Box warning,LT00160,Valproic acid,inchikey_full,high,agree,1,"2 DILIrank entries share this key: Divalproex sodium, Valproic acid",24,99.9,100.85,102.9,101.3
+Venlafaxine,E1,PNVNVHUZROJLTJ-UHFFFAOYSA-N,PNVNVHUZROJLTJ,vless-dili-concern,1,7,Adverse reactions,LT00174,Venlafaxine hydrochloride,inchikey_full,high,agree,0,,6,77.5,99.55,101.9,78.0
+Xolegel,E1,XMAYWYJOQHXEEK-ZEQKJWHPSA-N,XMAYWYJOQHXEEK,vmost-dili-concern,1,8,Box warning,LT00111,Ketoconazole,inchikey_full,high,agree,0,,24,99.4,100.5,102.3,100.9
+acetamidofluorene,E1,CZIHNRWJTSTCEX-UHFFFAOYSA-N,CZIHNRWJTSTCEX,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",12,87.5,100.0,107.9,101.4
+butylated hydroxyanisole,E2,MRBKEAMVRSLQPH-UHFFFAOYSA-N,MRBKEAMVRSLQPH,,,,,,,,,,1,"absent from DILIrank - UNASSESSED, not No-DILI-concern",16,96.7,101.55,106.0,101.1
