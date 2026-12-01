@@ -51,8 +51,16 @@ done the name-to-structure step this task would otherwise require). 1,228 of the
 1,336 DILIrank compounds carry an InChIKey; **108 carry none** and are therefore
 unreachable by structure matching.
 
-`revalia_external.ltkb.dilist` (DILI-positive/negative) was not used. DILIrank's
-four-class scheme was requested because it keeps the binarisation visible.
+### DILIst
+
+`revalia_external.ltkb.dilist` — same LTKB provenance, also a one-time import
+with no version string. 1,279 compounds, 768 DILI-positive / 511 DILI-negative,
+of which **744 are not in DILIrank at all**. Structures come from the same
+`dili_compound_matches` table.
+
+Two rows, `Sulfonamides*` and `Androgenic steroids*`, name a drug *class* rather
+than a compound (trailing `*`, flagged upstream as `class_label`). They are
+excluded before matching so they can never attach to an individual compound.
 
 ## Matching
 
@@ -66,6 +74,32 @@ Structure first, name only as a flagged fallback:
 4. Name, normalised to alphanumerics and lower-cased. Always flagged,
    `match_confidence = low`.
 
+The same four steps run independently against DILIrank and DILIst.
+
+### Two rejection rules
+
+Both were added after a match that looked fine turned out to be the wrong
+compound.
+
+**A connectivity-only match whose names also disagree is rejected.** Block 1
+ignores stereochemistry, so epimers collide: D-Galactosamine and DILIst's
+`GLUCOSAMINE` share a block 1 and are different sugars. A *full-key* or *parent*
+match with a differing name is a synonym and is kept (Rifampicin/Rifampin,
+Nicotinic acid/Niacin). Rejections are recorded in the flag reason, not silently
+dropped.
+
+**The name fallback never consults `dataset_drugid`.** That field is the raw
+TG-GATEs label and is not always the right drug — TG-GATEs records
+Trimipramine's `dataset_drugid` as `imipramine`, a different drug, which a name
+lookup resolved straight to DILIst's imipramine entry. Only the curated `drugid`
+and the structure-derived `resolved_name` are trusted. (This is the same failure
+mode as the brand names in `tggates_compounds.README.md`.)
+
+After both rules, **no label in this file rests on a name match** — every one of
+the 102 DILIrank and 113 DILIst matches is structural.
+
+### DILIrank
+
 Of the 102 matches, **99 landed at step 1** (`inchikey_full`) and **3 at step 3**
 (`inchikey_block1_parent`): Doxepin Hydrochloride, Ethambutol Hydrochloride and
 Fluoxetine hydrochloride, where TG-GATEs supplies the salt and the match is made
@@ -77,6 +111,15 @@ file.
 For every structural match the compound name is cross-checked
 (`dili_name_crosscheck`: `agree` / `differ`). Two differ and are flagged, both
 benign synonym cases: Rifampicin -> `Rifampin`, Nicotinic acid -> `Niacin`.
+
+### DILIst
+
+113 matched: **110** on full InChIKey, **3** on the desalted parent (the same
+three hydrochlorides). None at block 1, none by name. 31 compounds are absent.
+Three name cross-checks differ. Two are synonyms the full key confirms
+(Rifampicin/Rifampin, Nicotinic acid/Niacin) and are kept; the third is
+D-Galactosamine, whose `dilist_name_crosscheck` is retained as the evidence for
+why its block-1 match to `GLUCOSAMINE` was rejected.
 
 ## Binarisation
 
@@ -95,6 +138,30 @@ means the compound was never assessed — DILIrank is built from FDA drug labels
 so withdrawn drugs, non-US drugs and research chemicals are simply out of scope.
 It is not evidence of safety. `dili_class` keeps the original value so the rule
 can be changed without rebuilding.
+
+### The combined label
+
+`dili_binary_combined` is the column to train on; `dili_label_source` records
+which dataset supplied each value.
+
+Precedence is **DILIrank, then DILIst**. DILIrank's verified classes come from
+manual review of FDA label language and are the stronger evidence; DILIst is
+roughly twice as broad and fills the gaps. Ambiguous-DILI-concern is not treated
+as evidence either way, so a DILIrank-Ambiguous compound still takes a DILIst
+call if it has one — which is where 6 of the 11 negatives come from.
+
+| | labelled | 1 | 0 | unlabelled |
+|---|---|---|---|---|
+| DILIrank alone | 92 | 87 | 5 | 52 |
+| DILIst alone | 113 | 102 | 11 | 31 |
+| **combined** | **114** | **103** | **11** | **30** |
+
+DILIst rescues 22 compounds DILIrank could not label and more than doubles the
+negatives, from 5 to 11.
+
+**One disagreement in the 91 compounds both assess** (90 agree): Diazepam, DILIrank
+vLess-DILI-concern (binary 1) against DILIst 0. The combined label takes
+DILIrank's 1. It is flagged in `dili_flag_reason`.
 
 ## Known near-miss, deliberately unlabelled
 
@@ -131,3 +198,20 @@ alignment gives one row per array.
   is a modelling choice, deliberately not made here.
 - `$profiles` (`slope_recomputed`, `auc_recomputed`) was not used — those are
   derived from the same four points and collapse the dose axis.
+
+## Class balance before splitting
+
+Combined label, `dili_binary_combined`:
+
+| | n | 1 | 0 | unlabelled |
+|---|---|---|---|---|
+| All | 144 | 103 | 11 | 30 |
+| E1 | 115 | 91 | 10 | 14 |
+| E2 | 29 | 12 | 1 | 16 |
+
+E2 has a single negative (Triazolam, via DILIst, DILIrank-Ambiguous) and 16 of
+its 29 compounds carry no label at all. Any E2 metric needing both classes is
+effectively undefined. This is structural, not a binarisation artefact: the
+compounds absent from LINCS pretraining are disproportionately the non-drug
+chemicals that neither LTKB dataset covers, because both are built from drugs
+with regulatory labels.
