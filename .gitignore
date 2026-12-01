@@ -12,5 +12,9 @@ __pycache__/
 # Run outputs
 results/
 
+# Generated datasets (data/ is also the Python package dir, so ignore the
+# built .h5ad only -- rebuild with scripts/build_tggates_h5ad.py)
+data/*.h5ad
+
 # OS
 .DS_Store
