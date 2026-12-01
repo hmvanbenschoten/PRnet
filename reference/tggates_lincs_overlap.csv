@@ -1,0 +1,145 @@
+drugid,dataset_drugid,inchikey,inchikey_block1,inchikey_parent_block1,in_lincs,lincs_identifier,lincs_pert_iname,lincs_series,lincs_n_entries,match_method,match_confidence,structure_match,name_match,methods_disagree,disagree_reason,stratum,stratum_reason
+2-Nitrofluorene,2-nitrofluorene,XFOHWECQTFIEIX-UHFFFAOYSA-N,XFOHWECQTFIEIX,,True,BRD-K88965984,BRD-K88965984,GSE92742,1,inchikey_full,high,1,0,1,structure matches LINCS BRD-K88965984 but names differ,E1,exact full InChIKey match
+Acetamide,acetamide,DLFVBJFMPXGRIB-UHFFFAOYSA-N,DLFVBJFMPXGRIB,,True,BRD-K87070823,acetamide,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Acetaminophen,acetaminophen,RZVAJINKPMORJF-UHFFFAOYSA-N,RZVAJINKPMORJF,,True,BRD-K41524689,paracetamol,"GSE70138,GSE92742",2,inchikey_full,high,1,0,1,structure matches LINCS paracetamol but names differ,E1,exact full InChIKey match
+Acetazolamide,acetazolamide,BZKPWHYZMXOIDC-UHFFFAOYSA-N,BZKPWHYZMXOIDC,,True,BRD-K43457670,acetazolamide,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Allopurinol,allopurinol,OFCNXPDARWKPPY-UHFFFAOYSA-N,OFCNXPDARWKPPY,,True,BRD-K86307448,allopurinol,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Amiodarone,amiodarone,IYIKLHRQXLHMJQ-UHFFFAOYSA-N,IYIKLHRQXLHMJQ,,True,BRD-K17561142,amiodarone,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Amitriptyline,amitriptyline,KRMDCWKBEZIMAB-UHFFFAOYSA-N,KRMDCWKBEZIMAB,,True,BRD-K53737926,amitriptyline,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Aspirin,aspirin,BSYNRYMUTXBXSQ-UHFFFAOYSA-N,BSYNRYMUTXBXSQ,,True,BRD-K11433652,aspirin,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Azathioprine,azathioprine,LMEKQMALGUDUQG-UHFFFAOYSA-N,LMEKQMALGUDUQG,,True,BRD-K32821942,azathioprine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Benzbromarone,benzbromarone,WHQCHUCQKNIQEC-UHFFFAOYSA-N,WHQCHUCQKNIQEC,,True,BRD-K11717138,benzbromarone,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Buspirone,buspirone,QWCRAEMEVRGPNT-UHFFFAOYSA-N,QWCRAEMEVRGPNT,,True,BRD-K93461745,buspirone,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Buthionine sulfoximine,buthionine sulfoximine,KJQFBVYMGADDTQ-UHFFFAOYSA-N,KJQFBVYMGADDTQ,,True,BRD-A04020513,l-buthionine-sulfoximine,GSE92742,1,inchikey_full,high,1,1,0,block1 maps to 2 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Caffeine,caffeine,RYYVLZVUVIJVGH-UHFFFAOYSA-N,RYYVLZVUVIJVGH,,True,BRD-K02404261,caffeine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Captopril,captopril,FAKRSMQSSFJEIM-RQJHMYQMSA-N,FAKRSMQSSFJEIM,,True,BRD-K54529596,captopril,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Carbamazepine,carbamazepine,FFGPTBGBLSHEPO-UHFFFAOYSA-N,FFGPTBGBLSHEPO,,True,BRD-K71799949,carbamazepine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Carbon tetrachloride,carbon tetrachloride,VZGDMQKNWNREIO-UHFFFAOYSA-N,VZGDMQKNWNREIO,,True,BRD-K24169676,carbon-tetrachloride,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Chloramphenicol,chloramphenicol,WIIZWVCIJKGZOK-RKDXNWHRSA-N,WIIZWVCIJKGZOK,,True,BRD-K08111712,chloramphenicol,GSE92742,1,inchikey_full,high,1,1,0,block1 maps to 3 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Chlormezanone,chlormezanone,WEQAYVWKMWHEJO-UHFFFAOYSA-N,WEQAYVWKMWHEJO,,True,BRD-A20348246,chlormezanone,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Chlorpheniramine,chlorpheniramine,SOYKEARSMXGVTM-UHFFFAOYSA-N,SOYKEARSMXGVTM,,True,BRD-A04553218,chlorphenamine,"GSE70138,GSE92742",2,inchikey_full,high,1,0,1,structure matches LINCS chlorphenamine but names differ; block1 maps to 4 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Chlorpromazine,chlorpromazine,ZPEIMTDSQAKGNT-UHFFFAOYSA-N,ZPEIMTDSQAKGNT,,True,BRD-K89997465,chlorpromazine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Chlorpropamide,chlorpropamide,RKWGIWYCVPQPMF-UHFFFAOYSA-N,RKWGIWYCVPQPMF,,True,BRD-K97746869,chlorpropamide,GSE70138,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Cimetidine,cimetidine,AQIXAKUUQRKLND-UHFFFAOYSA-N,AQIXAKUUQRKLND,,True,BRD-K18618618,cimetidine,"GSE70138,GSE92742",3,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Ciprofloxacin,ciprofloxacin,MYSWGUAQZAJSOK-UHFFFAOYSA-N,MYSWGUAQZAJSOK,,True,BRD-K04804440,ciprofloxacin,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Clofibrate,clofibrate,KNHUKKLJHYUCFP-UHFFFAOYSA-N,KNHUKKLJHYUCFP,,True,BRD-K45252063,clofibrate,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Clomipramine,clomipramine,GDLIGKIOYRNHDA-UHFFFAOYSA-N,GDLIGKIOYRNHDA,,True,BRD-K52989797,clomipramine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Clozapine,clozapine,QZUDBNBUXVUHMW-UHFFFAOYSA-N,QZUDBNBUXVUHMW,,True,BRD-K37289225,clozapine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Colchicine,colchicine,IAKHMKGGTNLKSZ-INIZCTEOSA-N,IAKHMKGGTNLKSZ,,True,BRD-K00259736,colchicine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Coumarin,coumarin,ZYGHJZDHTFUPRJ-UHFFFAOYSA-N,ZYGHJZDHTFUPRJ,,True,BRD-K23913458,coumarin,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Cycloheximide,cycloheximide,YPHMISFOHDHNIV-FSZOTQKASA-N,YPHMISFOHDHNIV,,True,BRD-K36055864,cycloheximide,GSE92742,1,inchikey_full,high,1,1,0,block1 maps to 2 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Cyclophosphamide,cyclophosphamide,CMSMOCZEIVJLDB-UHFFFAOYSA-N,CMSMOCZEIVJLDB,,True,BRD-A09722536,cyclophosphamide,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Danazol,danazol,POZRVZJJTULAOH-LHZXLZLDSA-N,POZRVZJJTULAOH,,True,BRD-K48970916,danazol,GSE92742,1,inchikey_full,high,1,1,0,block1 maps to 5 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Dantrolene,dantrolene,OZOMQRBLCMDCEG-VIZOYTHASA-N,OZOMQRBLCMDCEG,,True,BRD-K81272440,dantrolene,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,block1 maps to 3 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Dexamethasone,dexamethasone,UREBDLICKHMUKA-CXSFZGCWSA-N,UREBDLICKHMUKA,,True,BRD-K38775274,dexamethasone,GSE92742,1,inchikey_full,high,1,1,0,block1 maps to 9 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Diazepam,diazepam,AAOVKJBEBIDNHE-UHFFFAOYSA-N,AAOVKJBEBIDNHE,,True,BRD-K16508793,diazepam,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Diclofenac,diclofenac,DCOPUUMXTXDBNB-UHFFFAOYSA-N,DCOPUUMXTXDBNB,,True,BRD-K08252256,diclofenac,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Diltiazem,diltiazem,HSUGRBWQSSZJOP-RTWAWAEBSA-N,HSUGRBWQSSZJOP,,True,BRD-K24023109,diltiazem,GSE92742,1,inchikey_full,high,1,1,0,block1 maps to 4 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Disopyramide,disopyramide,UVTNFZQICZKOEM-UHFFFAOYSA-N,UVTNFZQICZKOEM,,True,BRD-A29734509,disopyramide,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Disulfiram,disulfiram,AUZONCFQVSMFAP-UHFFFAOYSA-N,AUZONCFQVSMFAP,,True,BRD-K32744045,disulfiram,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Doxepin Hydrochloride,adapin,MHNSPTUQQIYJOT-SJDTYFKWSA-N,MHNSPTUQQIYJOT,ODQWQRRAPPTVAG,True,BRD-K36616567,doxepin,"GSE70138,GSE92742",4,inchikey_block1_parent,high,1,1,0,,E1,InChIKey block1 match corroborated by name
+Doxorubicin,doxorubicin,AOJJSUZBOXZQNB-TZSSRYMLSA-N,AOJJSUZBOXZQNB,,True,BRD-K92093830,doxorubicin,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,block1 maps to 7 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Enalapril,enalapril,GBXSMTUPTTWBMN-XIRDDKMYSA-N,GBXSMTUPTTWBMN,,True,BRD-K57545991,enalapril,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,block1 maps to 3 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Erythromycin ethylsuccinate,erythromycin ethylsuccinate,NSYZCCDSJNWWJL-YXOIYICCSA-N,NSYZCCDSJNWWJL,,True,BRD-K51677086,erythromycin-ethylsuccinate,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,block1 maps to 3 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Ethambutol Hydrochloride,ethambutol,AUAHHJJRFHRVPV-BZDVOYDHSA-N,AUAHHJJRFHRVPV,AEUTYOVWOVBAKS,True,BRD-A74500471,ethambutol,GSE92742,2,inchikey_block1_parent,high,1,1,0,,E1,InChIKey block1 match corroborated by name
+Ethinyl estradiol,ethinylestradiol,BFPYWIDHMRZLRN-SLHNCBLASA-N,BFPYWIDHMRZLRN,,True,BRD-K48195008,ethinylestradiol,GSE92742,1,inchikey_full,high,1,1,0,block1 maps to 5 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Ethionamide,ethionamide,AEOCXXJPGCBFJA-UHFFFAOYSA-N,AEOCXXJPGCBFJA,,True,BRD-K51207550,ethionamide,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Etoposide,etoposide,VJJPUSNTGOMMGY-MRVIYFEKSA-N,VJJPUSNTGOMMGY,,True,BRD-K37798499,etoposide,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,block1 maps to 5 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Fenofibrate,fenofibrate,YMTINGFKWWXKFG-UHFFFAOYSA-N,YMTINGFKWWXKFG,,True,BRD-K50388907,fenofibrate,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Fluoxetine hydrochloride,fluoxetine hydrochloride,GIYXAJPCNFJEHY-UHFFFAOYSA-N,GIYXAJPCNFJEHY,RTHCYVBBDHJXIQ,True,BRD-A31159102,fluoxetine,"GSE70138,GSE92742",2,inchikey_block1_parent,high,1,1,0,,E1,InChIKey block1 match corroborated by name
+Fluphenazine,fluphenazine,PLDUPXSUYLZYBN-UHFFFAOYSA-N,PLDUPXSUYLZYBN,,True,BRD-K55127134,fluphenazine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Flutamide,flutamide,MKXKFYHWDHIYRV-UHFFFAOYSA-N,MKXKFYHWDHIYRV,,True,BRD-K28307902,flutamide,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Fungizone,amphotericin B,APKFDSVGJQXUKY-INPOYWNPSA-N,APKFDSVGJQXUKY,,True,BRD-K30600766,amphotericin-b,GSE92742,1,inchikey_block1,high,1,1,0,,E1,InChIKey block1 match corroborated by name
+Furosemide,furosemide,ZZUFCTLCJUWOSV-UHFFFAOYSA-N,ZZUFCTLCJUWOSV,,True,BRD-K78010432,furosemide,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Gemfibrozil,gemfibrozil,HEMJJKBWTPKOJG-UHFFFAOYSA-N,HEMJJKBWTPKOJG,,True,BRD-K11129031,gemfibrozil,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Glyburide,glibenclamide,ZNNLBTZKUZBEKO-UHFFFAOYSA-N,ZNNLBTZKUZBEKO,,True,BRD-K36927236,glibenclamide,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Griseofulvin,griseofulvin,DDUHZTYCFQRHIY-RBHXEPJQSA-N,DDUHZTYCFQRHIY,,True,BRD-K08273968,griseofulvin,GSE92742,1,inchikey_full,high,1,1,0,block1 maps to 2 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Haloperidol,haloperidol,LNEPOXFFQSENCJ-UHFFFAOYSA-N,LNEPOXFFQSENCJ,,True,BRD-K67783091,haloperidol,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Hydroxyzine,hydroxyzine,ZQDWXGKKHFNSQK-UHFFFAOYSA-N,ZQDWXGKKHFNSQK,,True,BRD-A62428732,hydroxyzine,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Ibuprofen,ibuprofen,HEFNNWSXXWATRW-UHFFFAOYSA-N,HEFNNWSXXWATRW,,True,BRD-A17655518,ibuprofen,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,block1 maps to 3 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Indomethacin,indomethacin,CGIGDMFJXJATDK-UHFFFAOYSA-N,CGIGDMFJXJATDK,,True,BRD-K57222227,indometacin,"GSE70138,GSE92742",2,inchikey_full,high,1,0,1,structure matches LINCS indometacin but names differ,E1,exact full InChIKey match
+Iproniazid,iproniazid,NYMGNSNKLVNMIA-UHFFFAOYSA-N,NYMGNSNKLVNMIA,,True,BRD-K88568253,iproniazid,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Isoniazid,isoniazid,QRXWMOHMRWLFEY-UHFFFAOYSA-N,QRXWMOHMRWLFEY,,True,BRD-K87202646,isoniazid,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Labetalol,labetalol,SGUAFYQXFOLMHL-UHFFFAOYSA-N,SGUAFYQXFOLMHL,,True,BRD-A07440155,labetalol,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,block1 maps to 3 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Mefenamic acid,mefenamic acid,HYYBABOKPJLUIN-UHFFFAOYSA-N,HYYBABOKPJLUIN,,True,BRD-K92778217,mefenamic-acid,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Metformin,metformin,XZWYZXLIPXDOLR-UHFFFAOYSA-N,XZWYZXLIPXDOLR,,True,BRD-K79602928,metformin,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Methapyrilene,methapyrilene,HNJJXZKZRAWDPF-UHFFFAOYSA-N,HNJJXZKZRAWDPF,,True,BRD-K47323024,methapyrilene,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Methimazole,methimazole,PMRYVIKBURPHAH-UHFFFAOYSA-N,PMRYVIKBURPHAH,,True,BRD-K54416256,methimazole,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Methyldopa,methyldopa,CJCSPKMFHVPWAR-JTQLQIEISA-N,CJCSPKMFHVPWAR,,True,BRD-K48578705,methyldopa,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Methyltestosterone,methyltestosterone,GCKMFJBGXUYNAG-HLXURNFRSA-N,GCKMFJBGXUYNAG,,True,BRD-K84036904,testosterone,GSE92742,1,inchikey_full,high,1,1,0,block1 maps to 2 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Mexiletine,mexiletine,VLPIATFUUWWMKC-UHFFFAOYSA-N,VLPIATFUUWWMKC,,True,BRD-A64092382,mexiletine,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Monocrotaline,monocrotaline,QVCMHGGNRFRMAD-XFGHUUIASA-N,QVCMHGGNRFRMAD,,True,BRD-A43392971,monocrotaline,GSE92742,1,inchikey_block1,high,1,1,0,,E1,InChIKey block1 match corroborated by name
+Moxisylyte,moxisylyte,VRYMTAVOXVTQEF-UHFFFAOYSA-N,VRYMTAVOXVTQEF,,True,BRD-K81144366,moxisylyte,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+N-Nitrosodiethylamine,nitrosodiethylamine,WBNQDOYYEUMPFS-UHFFFAOYSA-N,WBNQDOYYEUMPFS,,True,BRD-K24610782,n-nitrosodiethylamine,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Naproxen,naproxen,CMWTZPSULFXXJA-VIFPVBQESA-N,CMWTZPSULFXXJA,,True,BRD-K59197931,naproxen,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,block1 maps to 4 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Nefazodone,nefazodone,VRBKIVRKKCLPHA-UHFFFAOYSA-N,VRBKIVRKKCLPHA,,True,BRD-K90789829,nefazodone,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Nicotinic acid,nicotinic acid,PVNIIMVLHYAWGP-UHFFFAOYSA-N,PVNIIMVLHYAWGP,,True,BRD-K60237333,niacin,"GSE70138,GSE92742",2,inchikey_full,high,1,0,1,structure matches LINCS niacin but names differ,E1,exact full InChIKey match
+Nifedipine,nifedipine,HYIMSNHJOBLJNT-UHFFFAOYSA-N,HYIMSNHJOBLJNT,,True,BRD-K96354014,nifedipine,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Nimesulide,nimesulide,HYWYRSMBCFDLJT-UHFFFAOYSA-N,HYWYRSMBCFDLJT,,True,BRD-K76775527,nimesulide,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Nitrofurazone,nitrofurazone,IAIWVQXQOWNYOU-FPYGCLRLSA-N,IAIWVQXQOWNYOU,,True,BRD-K79092138,nitrofural,GSE92742,1,inchikey_full,high,1,0,1,structure matches LINCS nitrofural but names differ; block1 maps to 2 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Omeprazole,omeprazole,SUBDBMMJDZJVOS-UHFFFAOYSA-N,SUBDBMMJDZJVOS,,True,BRD-A55962179,omeprazole,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Papaverine,papaverine,XQYZDYMELSJDRZ-UHFFFAOYSA-N,XQYZDYMELSJDRZ,,True,BRD-K15567136,papaverine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Pemoline,pemoline,NRNCYVBFPDDJNE-UHFFFAOYSA-N,NRNCYVBFPDDJNE,,True,BRD-A80793822,pemoline,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Pepcid,famotidine,XUFQPHANEAPEMJ-UHFFFAOYSA-N,XUFQPHANEAPEMJ,,True,BRD-K00673382,famotidine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Perhexiline,perhexiline,CYXKNKQEMFBLER-UHFFFAOYSA-N,CYXKNKQEMFBLER,,True,BRD-A19633847,perhexiline,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Phenacetin,phenacetin,CPJSUEIXXCENMM-UHFFFAOYSA-N,CPJSUEIXXCENMM,,True,BRD-K38323065,phenacetin,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Phenylbutazone,phenylbutazone,VYMDGNCVAMGZFE-UHFFFAOYSA-N,VYMDGNCVAMGZFE,,True,BRD-K10843433,phenylbutazone,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Phenytoin,phenytoin,CXOFVDLJLONNDW-UHFFFAOYSA-N,CXOFVDLJLONNDW,,True,BRD-K55930204,phenytoin,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Pirinixic acid,WY-14643,SZRPDCCEHVWOJX-UHFFFAOYSA-N,SZRPDCCEHVWOJX,,True,BRD-K01902415,pirinixic-acid,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Promethazine,promethazine,PWWVAXIEGOYWEE-UHFFFAOYSA-N,PWWVAXIEGOYWEE,,True,BRD-A46335897,promethazine,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Propylthiouracil,propylthiouracil,KNAHARQHSZJURB-UHFFFAOYSA-N,KNAHARQHSZJURB,,True,BRD-K48168960,propylthiouracil,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Quinidine,quinidine,LOUPRKONTZGTKE-LHHVKLHASA-N,LOUPRKONTZGTKE,,True,BRD-K59632282,quinidine,"GSE70138,GSE92742",3,inchikey_full,high,1,1,0,block1 maps to 7 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Ranitidine,ranitidine,VMXUWOKSQNHOCA-UKTHLTGXSA-N,VMXUWOKSQNHOCA,,True,BRD-K70505054,ranitidine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,block1 maps to 4 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Retinol,vitamin A,FPIPGXGPPPQFEQ-OVSJKPMPSA-N,FPIPGXGPPPQFEQ,,True,BRD-K22429181,retinol,GSE92742,1,inchikey_full,high,1,1,0,block1 maps to 4 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Rifampicin,rifampicin,JQXXHWHPUNPDRT-WLSIYKJHSA-N,JQXXHWHPUNPDRT,,True,BRD-A83892713,rifampicin,GSE92742,2,inchikey_full,high,1,1,0,block1 maps to 3 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Rotenone,rotenone,JUVIOZPCNVVQFO-HBGVWJBISA-N,JUVIOZPCNVVQFO,,True,BRD-K08316444,rotenone,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Simvastatin,simvastatin,RYMZZMVNJRMUDD-HGQWONQESA-N,RYMZZMVNJRMUDD,,True,BRD-K22134346,simvastatin,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,block1 maps to 4 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Sulfasalazine,sulfasalazine,NCEXYHBECQHGNR-UHFFFAOYSA-N,NCEXYHBECQHGNR,,True,BRD-K10670311,sulfasalazine,"GSE70138,GSE92742",2,inchikey_block1,high,1,1,0,,E1,InChIKey block1 match corroborated by name
+Sulindac,sulindac,MLKXDPUZXIRXEP-MFOYZWKCSA-N,MLKXDPUZXIRXEP,,True,BRD-A13946108,sulindac,GSE92742,1,inchikey_full,high,1,1,0,block1 maps to 2 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Sulpiride,sulpiride,BGRJTUBHPOOWDU-UHFFFAOYSA-N,BGRJTUBHPOOWDU,,True,BRD-A55272860,sulpiride,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,block1 maps to 3 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Tacrine,tacrine,YLJREFDVOIBQDA-UHFFFAOYSA-N,YLJREFDVOIBQDA,,True,BRD-K81473089,tacrine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Tamoxifen,tamoxifen,NKANXQFJJICGDU-QPLCGJKRSA-N,NKANXQFJJICGDU,,True,BRD-K93754473,tamoxifen,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,block1 maps to 3 LINCS entries (salt/stereo variants),E1,exact full InChIKey match
+Terbinafine,terbinafine,DOMXUEMWDBAQBQ-WEVVVXLNSA-N,DOMXUEMWDBAQBQ,,True,BRD-K68132782,terbinafine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Theophylline,theophylline,ZFXYFBGIUFBOJW-UHFFFAOYSA-N,ZFXYFBGIUFBOJW,,True,BRD-K97799481,theophylline,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Thioridazine,thioridazine,KLBQZWRITKRQQV-UHFFFAOYSA-N,KLBQZWRITKRQQV,,True,BRD-A84481105,thioridazine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Ticlopidine,ticlopidine,PHWBOXQYWZNQIN-UHFFFAOYSA-N,PHWBOXQYWZNQIN,,True,BRD-K00603606,ticlopidine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Tolbutamide,tolbutamide,JLRGJRBPOGGCBT-UHFFFAOYSA-N,JLRGJRBPOGGCBT,,True,BRD-K85119730,tolbutamide,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Trimethadione,trimethadione,IRYJRGCIQBGHIV-UHFFFAOYSA-N,IRYJRGCIQBGHIV,,True,BRD-K16606819,trimethadione,GSE92742,1,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Trimipramine,imipramine,ZSCDBOWYZJWBIY-UHFFFAOYSA-N,ZSCDBOWYZJWBIY,,True,BRD-A19195498,trimipramine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Valproic acid,valproic acid,NIJJYAXOARWZEE-UHFFFAOYSA-N,NIJJYAXOARWZEE,,True,BRD-K41260949,valproic-acid,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Venlafaxine,venlafaxine,PNVNVHUZROJLTJ-UHFFFAOYSA-N,PNVNVHUZROJLTJ,,True,BRD-A51714012,venlafaxine,"GSE70138,GSE92742",2,inchikey_full,high,1,1,0,,E1,exact full InChIKey match
+Xolegel,ketoconazole,XMAYWYJOQHXEEK-ZEQKJWHPSA-N,XMAYWYJOQHXEEK,,True,BRD-A76019558,ketoconazole,"GSE70138,GSE92742",3,inchikey_block1,high,1,1,0,,E1,InChIKey block1 match corroborated by name
+acetamidofluorene,acetamidofluorene,CZIHNRWJTSTCEX-UHFFFAOYSA-N,CZIHNRWJTSTCEX,,True,BRD-K63993117,BRD-K63993117,GSE92742,1,inchikey_full,high,1,0,1,structure matches LINCS BRD-K63993117 but names differ,E1,exact full InChIKey match
+1-Naphthyl isothiocyanate,naphthyl isothiocyanate,JBDOSUUXMYMWQH-UHFFFAOYSA-N,JBDOSUUXMYMWQH,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+"2,4-Dinitrophenol","2,4-dinitrophenol",UFBJCMHMOXMLKC-UHFFFAOYSA-N,UFBJCMHMOXMLKC,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+2-Bromoethylamine,bromoethylamine,IZQAUUVBKYXMET-UHFFFAOYSA-N,IZQAUUVBKYXMET,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Ajmalin,ajmaline,CJDRUOGAGYHKKD-RQBLFBSQSA-N,CJDRUOGAGYHKKD,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Allyl alcohol,allyl alcohol,XXROGKLTLUQVRX-UHFFFAOYSA-N,XXROGKLTLUQVRX,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Alpidem,alpidem,JRTIDHTUMYMPRU-UHFFFAOYSA-N,JRTIDHTUMYMPRU,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Bendazac,bendazac,BYFMCKSPFYVMOU-UHFFFAOYSA-N,BYFMCKSPFYVMOU,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Benziodarone,benziodarone,CZCHIEJNWPNBDE-UHFFFAOYSA-N,CZCHIEJNWPNBDE,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Bromobenzene,bromobenzene,QARVLSVVCXYDNA-UHFFFAOYSA-N,QARVLSVVCXYDNA,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Bucetin,bucetin,LIAWQASKBFCRNR-UHFFFAOYSA-N,LIAWQASKBFCRNR,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Diethyl maleate,diethyl maleate,IEPRKVQEAMIZSS-WAYWQWQTSA-N,IEPRKVQEAMIZSS,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Ethanol,ethanol,LFQSCWFLJHTTHZ-UHFFFAOYSA-N,LFQSCWFLJHTTHZ,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Ethionine,ethionine,GGLZPLKKBSSKCX-YFKPBYRVSA-N,GGLZPLKKBSSKCX,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Hexachlorobenzene,hexachlorobenzene,CKAPSXZOOQJIBF-UHFFFAOYSA-N,CKAPSXZOOQJIBF,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Lomustine,lomustine,GQYIWUVLTXOXAJ-UHFFFAOYSA-N,GQYIWUVLTXOXAJ,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Lornoxicam,lornoxicam,WLHQHAUOOXYABV-UHFFFAOYSA-N,WLHQHAUOOXYABV,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+"N,N'-Diphenylmethylenediamine",methylene dianiline,OHQOKJPHNPUMLN-UHFFFAOYSA-N,OHQOKJPHNPUMLN,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+N-Methyl-N-nitrosourea,N-methyl-N-nitrosourea,ZRKWMRDKSOPRRS-UHFFFAOYSA-N,ZRKWMRDKSOPRRS,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+N-Nitrosomorpholine,N-nitrosomorpholine,ZKXDGKXYMTYWTB-UHFFFAOYSA-N,ZKXDGKXYMTYWTB,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+N-Phenylanthranilic acid,phenylanthranilic acid,ZWJINEZUASEZBH-UHFFFAOYSA-N,ZWJINEZUASEZBH,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Nitrofurantoin,nitrofurantoin,NXFQHRVNIOXGAQ-YCRREMRBSA-N,NXFQHRVNIOXGAQ,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Penicillamine,penicillamine,VVNCNSJFMMFHPL-VKHMYHEASA-N,VVNCNSJFMMFHPL,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Phenobarbital,phenobarbital,DDBREPKUVSBGFI-UHFFFAOYSA-N,DDBREPKUVSBGFI,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Phorone,phorone,MTZWHHIREPJPTG-UHFFFAOYSA-N,MTZWHHIREPJPTG,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Thioacetamide,thioacetamide,YUKQRDCYNOVPGJ-UHFFFAOYSA-N,YUKQRDCYNOVPGJ,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Tiopronin,tiopronin,YTGJWQPHMWSCST-UHFFFAOYSA-N,YTGJWQPHMWSCST,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Triazolam,triazolam,JOFWLTCLBGQGBO-UHFFFAOYSA-N,JOFWLTCLBGQGBO,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+butylated hydroxyanisole,butylated hydroxyanisole,MRBKEAMVRSLQPH-UHFFFAOYSA-N,MRBKEAMVRSLQPH,,False,,,,0,,high,0,0,0,,E2,no structure or name match in LINCS
+Acarbose,acarbose,CEMXHAPUFJOOSV-XGWNLRGSSA-N,CEMXHAPUFJOOSV,,False,BRD-A16444946,acarbose,"GSE70138,GSE92742",3,name_only,low,0,1,1,name matches LINCS acarbose but no structure match - verify one of the two structures,review_required,"name matches LINCS 'acarbose' but connectivity differs - likely a tautomer/ester/alternate registration, not necessarily absent"
+Chlormadinone,chlormadinone,VUHJZBBCZGVNDZ-TTYLFXKOSA-N,VUHJZBBCZGVNDZ,,False,BRD-K90241462,chlormadinone,GSE92742,1,name_only,low,0,1,1,name matches LINCS chlormadinone but no structure match - verify one of the two structures,review_required,"name matches LINCS 'chlormadinone' but connectivity differs - likely a tautomer/ester/alternate registration, not necessarily absent"
+D-Galactosamine,galactosamine,MSWZFWKMSRAUBD-GASJEMHNSA-N,MSWZFWKMSRAUBD,,False,BRD-K70131229,glucosamine,GSE92742,1,inchikey_block1,low,1,0,1,structure matches LINCS glucosamine but names differ,review_required,"block1 matches LINCS 'glucosamine' but names differ - block1 ignores stereochemistry, so this may be a different stereoisomer/epimer"
+Meloxicam,meloxicam,ZRVUJXDFFKFLMG-UHFFFAOYSA-N,ZRVUJXDFFKFLMG,,False,BRD-A84174393,meloxicam,"GSE70138,GSE92742",2,name_only,low,0,1,1,name matches LINCS meloxicam but no structure match - verify one of the two structures,review_required,"name matches LINCS 'meloxicam' but connectivity differs - likely a tautomer/ester/alternate registration, not necessarily absent"
+Tetracycline,tetracycline,NWXMGUDVXFXRIG-WESIUVDSSA-N,NWXMGUDVXFXRIG,,False,BRD-A15493168,tetracycline,GSE92742,3,name_only,low,0,1,1,name matches LINCS tetracycline but no structure match - verify one of the two structures,review_required,"name matches LINCS 'tetracycline' but connectivity differs - likely a tautomer/ester/alternate registration, not necessarily absent"
